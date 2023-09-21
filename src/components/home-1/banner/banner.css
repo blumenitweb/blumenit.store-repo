@@ -1,0 +1,43 @@
+[data-banner] {
+    --bottomMargin: 4rem;
+    --maxHeight: calc(var(--bottomMargin) * 10);
+    max-height: var(--maxHeight);
+    min-height: var(--maxHeight);
+    display: flex;
+    flex-direction: column;
+    background-repeat: no-repeat;
+    overflow: hidden;
+    background-position: center;
+    background-color: var(--nuetral);
+    object-fit: cover;
+  }
+  
+  [data-banner-image] {
+    width: 100%;
+    max-height: var(--maxHeight);
+    padding: 0;
+    margin: 0;
+    background-color: var(--nuetral);
+  }
+  [data-banner-greeting] {
+    background-color: transparent;
+    padding: 0;
+    margin: 0;
+  }
+  [data-banner-search] {
+    background-color: transparent;
+    padding: 0;
+    margin: 0 auto var(--bottomMargin) auto;
+  }
+  [data-banner-search] input {
+    background-color: var(--light);
+    color: var(--dark);
+  }
+  
+  [data-banner-filler] {
+    background-color: transparent;
+    padding: 0;
+    margin: 0;
+    flex: 1;
+  }
+  
