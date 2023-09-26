@@ -9,7 +9,7 @@ export const StyledNavbar = styled.div`
   padding-Top: 10px;
 
   .desktop-nav{
-    margin-right:120px;
+    /* margin-right:120px; */
   }
 
 

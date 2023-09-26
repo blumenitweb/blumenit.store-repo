@@ -115,11 +115,11 @@ const Topbar: React.FC = () => {
         </FlexBox>
         <Typography  className="topbarCall" >
           <FlexBox  >
-            <img width="11%" src="/assets/images/call.png" alt="phone" />
+            <img height="20px" src="/assets/images/call.png" alt="phone" />
 
             <Span  className="callus CallBut">
               {homeinfo && (
-                <a href= {`tel:${homeinfo[0]?.phone && homeinfo[0]?.phone}`}> Call us  <span>:  {homeinfo[0]?.phone && homeinfo[0]?.phone}</span>   </a>
+                <a href= {`tel:${homeinfo[0]?.phone && homeinfo[0]?.phone}`}>{homeinfo[0]?.phone && homeinfo[0]?.phone}<span style={{visibility:"hidden"}}>23456</span></a>
               )}
             </Span>
           </FlexBox>

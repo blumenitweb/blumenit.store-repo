@@ -315,7 +315,7 @@ const Header: React.FC<HeaderProps> = ({ isFixed, className }) => {
                 >
                   {homeinfo && (
                     <>
-                   {homeinfo[0]?.whats_app_number && homeinfo[0]?.whats_app_number}
+                   +{homeinfo[0]?.whats_app_number && homeinfo[0]?.whats_app_number}
                     </>
                   )}
                 </a>
