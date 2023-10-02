@@ -140,7 +140,7 @@ const Footer: React.FC = () => {
                   fontWeight="600"
                   mb="1.25rem"
                   lineHeight="1"
-                  // fontFamily="Roboto"
+                  // fontFamily="Montserrat"
                   fontSize="23px"
                 >
                   Information

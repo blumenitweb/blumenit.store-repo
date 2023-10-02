@@ -305,7 +305,7 @@ export const PriceColor = styled.p`
 color: #f26623;
 font-size: 18px;
 font-weight: regular;
-font-family: "Roboto";
+font-family: "Montserrat";
 `;
 
 export const AddtoCart = styled.div`
@@ -323,7 +323,7 @@ hover-effect: true;
 cursor: pointer;
 font-size: 14px;
 font-weight: meidum;
-font-family: "Roboto"; 
+font-family: "Montserrat"; 
 `;
 
 export const Pwrapper = styled.div`
@@ -335,7 +335,7 @@ export const Ptitle = styled.p`
 margin: 8px 12px 8px 12px;
 font-size: 14px;
 height: 60px;
-font-family: "Roboto";
+font-family: "Montserrat";
 font-weight: medium;
 color: #000000;
 display: -webkit-box;

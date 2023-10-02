@@ -323,7 +323,7 @@ export const Ptitle = styled.h3`
   margin: 8px 12px 8px 12px;
   font-size: 12px;
   height: 60px;
-  font-family:"Roboto";
+  font-family:"Montserrat";
 `;
 
 export const Pheader = styled.div`

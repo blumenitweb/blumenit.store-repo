@@ -17,7 +17,7 @@ export const StyledCategoryMenuItem = styled.div`
       padding-left: 0.75rem;
       flex-grow: 1;
       font-size: 14px;
-      font-family: roboto;
+      font-family: montserrat;
     }
   }
 

@@ -8,7 +8,7 @@ export const GlobalStyles = createGlobalStyle`
     background: ${({ theme }: any) => theme.colors.body.default};
     color: ${({ theme }: any) => theme.colors.body.text};
     transition: all 0.50s linear;
-    font-family: Roboto, -apple-system, BlinkMacSystemFont, Segoe UI,
+    font-family: Montserrat, -apple-system, BlinkMacSystemFont, Segoe UI,
     Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue,
     sans-serif;
     line-height: 1.5;
