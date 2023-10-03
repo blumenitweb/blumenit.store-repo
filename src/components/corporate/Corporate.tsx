@@ -107,7 +107,7 @@ const Corporate: React.FC = () => {
             <Grid container spacing={6}>
               <Grid item lg={6} md={6} sm={12} xs={12}>
                 <Typography pr="9%" style={{ padding: "20px" }} >
-                  <Paragraph fontFamily="Roboto" color="#2C5DAA" fontWeight={800} fontSize={35}>Share your idea for<br /><span style={{ color: "#1CAB8F" }}>Corporate Deal</span></Paragraph>
+                  <Paragraph fontFamily="Montserrat" color="#2C5DAA" fontWeight={800} fontSize={35}>Share your idea for<br /><span style={{ color: "#1CAB8F" }}>Corporate Deal</span></Paragraph>
                   <Paragraph>Let’s explore how Blumen IT can work with you.</Paragraph>
                   <Typography style={{ backgroundColor: "#CDF3EC", marginTop: "30px" }}>
                     <Typography style={{ padding: "20px" }}>

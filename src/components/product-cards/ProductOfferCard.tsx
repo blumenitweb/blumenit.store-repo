@@ -78,7 +78,7 @@ export const OfferDes = styled.p`
 text-align: center;
 height: 90px;
 margin-top: 10px;
-   font-family: "Roboto";
+   font-family: "Montserrat";
    display: -webkit-box;
   -webkit-line-clamp: 6;
   -webkit-box-orient: vertical;  

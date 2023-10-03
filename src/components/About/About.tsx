@@ -52,7 +52,7 @@ const AboutUs: React.FC<any> = ({ data }) => {
                 }}
               ></div>
               {/* <Paragraph width="150px" borderBottom="1px solid #CCCCE3"></Paragraph>
-                    <Paragraph fontFamily="Roboto" color="#2C5DAA" fontWeight={800} fontSize={25}>Welcome To Our<br/><span style={{color:"#1CAB8F"}}>Blumen Computers</span></Paragraph>
+                    <Paragraph fontFamily="Montserrat" color="#2C5DAA" fontWeight={800} fontSize={25}>Welcome To Our<br/><span style={{color:"#1CAB8F"}}>Blumen Computers</span></Paragraph>
                     <Typography fontSize={16} >Blumen started in the month of September 2015.</Typography>
                     <div style={{width:"95%"}}>
                     <Typography color="#012147" mt={2} fontSize={22} fontWeight="bold" >Our Values:</Typography>
@@ -77,7 +77,7 @@ const AboutUs: React.FC<any> = ({ data }) => {
                 <img width="40%" src="/assets/images/about/Our Vision.png" />
                 <Paragraph
                   mt={1}
-                  fontFamily="Roboto"
+                  fontFamily="Montserrat"
                   color="#2C5DAA"
                   fontWeight={800}
                   fontSize={20}
@@ -97,7 +97,7 @@ const AboutUs: React.FC<any> = ({ data }) => {
 
                 <Paragraph
                   mt={1}
-                  fontFamily="Roboto"
+                  fontFamily="Montserrat"
                   color="#2C5DAA"
                   fontWeight={800}
                   fontSize={20}
@@ -116,7 +116,7 @@ const AboutUs: React.FC<any> = ({ data }) => {
 
                 <Paragraph
                   mt={1}
-                  fontFamily="Roboto"
+                  fontFamily="Montserrat"
                   color="#2C5DAA"
                   fontWeight={800}
                   fontSize={20}
@@ -164,7 +164,7 @@ const AboutUs: React.FC<any> = ({ data }) => {
                   <Paragraph
                     fontSize={16}
                     mt={2}
-                    fontFamily="Roboto"
+                    fontFamily="Montserrat"
                     color="#2C5DAA"
                   >
                     Customer{" "}
@@ -186,7 +186,7 @@ const AboutUs: React.FC<any> = ({ data }) => {
                   <Paragraph
                     fontSize={16}
                     mt={2}
-                    fontFamily="Roboto"
+                    fontFamily="Montserrat"
                     color="#2C5DAA"
                   >
                     Our Target <span style={{ color: "#1CAB8F" }}> Market</span>
@@ -208,7 +208,7 @@ const AboutUs: React.FC<any> = ({ data }) => {
                   <Paragraph
                     fontSize={16}
                     mt={2}
-                    fontFamily="Roboto"
+                    fontFamily="Montserrat"
                     color="#2C5DAA"
                   >
                     Retail &{" "}

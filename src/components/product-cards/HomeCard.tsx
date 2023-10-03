@@ -288,7 +288,7 @@ export const Wrapper = styled.div`
 export const PriceBold = styled.span`
   font-weight: bold;
   font-size: 18px;
-  font-family: "Roboto";
+  font-family: "Montserrat";
 `;
 export const SubPrice = styled.p`
   color: #bdbdbd;
@@ -300,7 +300,7 @@ export const PriceColor = styled.p`
   color: #f26623;
   font-size: 18px;
   font-weight: regular;
-  font-family: "Roboto";
+  font-family: "Montserrat";
   margin-bottom: 10px;
 `;
 
@@ -319,7 +319,7 @@ export const AddButton = styled.button`
   cursor: pointer;
   font-size: 14px;
   font-weight: meidum;
-  font-family: "Roboto";    
+  font-family: "Montserrat";    
 `;
 
 export const Pwrapper = styled.div`
@@ -331,7 +331,7 @@ export const Ptitle = styled.p`
   margin: 8px 15px 8px 15px;
   font-size: 14px;
   height: 60px;
-  font-family: "Roboto";
+  font-family: "Montserrat";
   font-weight: medium;
   color: #000000;
   display: -webkit-box;

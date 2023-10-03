@@ -14,7 +14,7 @@ const Faq = () => {
   
   return (
     <Typography>
-        <Typography mb={2} color="#00000" fontFamily="Roboto" fontWeight="bold" fontSize={30}>FAQ <SemiSpan color="#00000"  fontSize={25}>(Frequently Asked Questions)</SemiSpan></Typography>
+        <Typography mb={2} color="#00000" fontFamily="Montserrat" fontWeight="bold" fontSize={30}>FAQ <SemiSpan color="#00000"  fontSize={25}>(Frequently Asked Questions)</SemiSpan></Typography>
         <FaqItem/>
            
     </Typography>

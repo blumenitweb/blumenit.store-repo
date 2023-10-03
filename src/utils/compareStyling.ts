@@ -46,7 +46,7 @@ font-size: 14px;
 text-align: center ;
 line-height: 1px;
 font-weight:regular;
-font-family:'Roboto';
+font-family:'Montserrat';
 color:#010C44;
 
 

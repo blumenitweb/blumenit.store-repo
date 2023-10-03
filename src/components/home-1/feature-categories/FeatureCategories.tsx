@@ -19,10 +19,10 @@ const FeatureCategories: React.FC<any> = (data) => {
     <Container pt={1} mt="40px" mb="40px">
        
       <Category style={{ textAlign: "center" }}>
-        <h2 style={{ lineHeight: "1px",fontSize:"25px",fontFamily:"roboto",fontWeight:"bold" }} className="featureHEader">
+        <h2 style={{ lineHeight: "1px",fontSize:"25px",fontFamily:"montserrat",fontWeight:"bold" }} className="featureHEader">
           Featured Categories
         </h2>
-        <p style={{ marginBottom: "40px",fontFamily:"roboto",fontSize:"14px",color:"#333E48" }}>
+        <p style={{ marginBottom: "40px",fontFamily:"montserrat",fontSize:"14px",color:"#333E48" }}>
           Select Your Desired Product From Your Featured Category !
         </p>
       </Category>
