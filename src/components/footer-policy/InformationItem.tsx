@@ -11,7 +11,7 @@ import { API_BASE_URL } from "pages/api/hello";
   const [loading, setLoading] = useState(true);
 
     const router = useRouter();
-    const { id } = router.query;
+    // const { id } = router.query;
 
     
   
@@ -22,7 +22,7 @@ import { API_BASE_URL } from "pages/api/hello";
           ]);
       
           const data: any = await informationIte.json();    
-          const obj = data?.info_pages?.find(item => item.id == id);      
+          const obj = data?.info_pages?.find(item => item.id == 2);      
           if (obj) {
             setLoading(false);
             setInformation(obj);
@@ -34,7 +34,7 @@ import { API_BASE_URL } from "pages/api/hello";
       
       useEffect(() => {
         callApis();
-      }, [id]);
+      }, []);
 
   if (loading) return<Typography  style={{display:"flex",justifyContent:"center"}}>
     <Spinner />
