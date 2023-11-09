@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
- import { useAppSelector } from "@redux/hooks";
- // import BackgroundPoster from "@component/BackgroundPoster";
+import { useAppSelector } from "@redux/hooks";
+// import BackgroundPoster from "@component/BackgroundPoster";
 import Button from "@component/buttons/Button";
 // import IconButton from "@component/buttons/IconButton";
 import Image from "@component/Image";
@@ -9,8 +9,8 @@ import TextField from "@component/text-field/TextField";
 import { useRouter } from "next/dist/client/router";
 import Link from "next/link";
 import { API_BASE_URL } from "pages/api/hello";
- import { toast } from "react-toastify";
- import styled from "styled-components";
+import { toast } from "react-toastify";
+import styled from "styled-components";
 // import { getTheme } from "../../utils/utils";
 import Box from "../Box";
 import Container from "../Container";
@@ -38,36 +38,27 @@ const Footer: React.FC = () => {
   const [customerService, setCustomerService] = useState([]);
   const [information, setInformation] = useState([]);
 
-   const callApis = async () => {
+  const callApis = async () => {
     try {
       const [footer] = await Promise.all([
         fetch(`${API_BASE_URL}/footer-data/`),
       ]);
 
-       const data: any = await footer.json();
-       setCustomerService(data?.customer_service);
-       setInformation(data?.info_pages);
-      } catch (error) {
+      const data: any = await footer.json();
+      setCustomerService(data?.customer_service);
+      setInformation(data?.info_pages);
+    } catch (error) {
       console.log(error);
     }
   };
 
-
- 
   useEffect(() => {
     callApis();
   }, []);
 
-
-
-
-
-
-
   const homeInfo = useAppSelector((state) => state.homeData.homeInfo);
 
-  const emaiLlink = `https://mail.google.com/mail/?view=cm&fs=1&to=${homeInfo[0]?.email}&su=SUBJECT&body=BODY`
-
+  const emaiLlink = `https://mail.google.com/mail/?view=cm&fs=1&to=${homeInfo[0]?.email}&su=SUBJECT&body=BODY`;
 
   let date = new Date();
   const subscribeHandler = async (e) => {
@@ -185,9 +176,8 @@ const Footer: React.FC = () => {
                     </div>
                   </a>
 
-                  {
-                    information.map((item, index) => (
-                      <a key={index} href={`/informations/${item?.id}`}>
+                  {information.map((item, index) => (
+                    <Link key={index} href={`/informations?id=${item?.id}`}>
                       <div
                         style={{
                           color: "white",
@@ -198,9 +188,8 @@ const Footer: React.FC = () => {
                       >
                         {item?.title}
                       </div>
-                    </a>
-                    ))
-                  }
+                    </Link>
+                  ))}
                 </div>
               </Grid>
 
@@ -215,11 +204,8 @@ const Footer: React.FC = () => {
                 </Typography>
 
                 <div>
-
-
-                {
-                    customerService.map((item, index) => (
-                      <a key={index} href={`/customer-services/${item?.id}`}>
+                  {customerService.map((item, index) => (
+                    <a key={index} href={`/customer-services/${item?.id}`}>
                       <div
                         style={{
                           color: "white",
@@ -231,11 +217,7 @@ const Footer: React.FC = () => {
                         {item?.title}
                       </div>
                     </a>
-                    ))
-                  }
-
-
-                 
+                  ))}
 
                   <Link href="/vendor-list">
                     <div
@@ -276,7 +258,6 @@ const Footer: React.FC = () => {
                         }}
                       >
                         {homeInfo[0]?.shop_address}
-                        
                       </div>
                     </Grid>
                   </Grid>
@@ -288,20 +269,19 @@ const Footer: React.FC = () => {
                       <img src="/assets/images/phone.png" alt="phone" />
                     </Grid>
                     <Grid item lg={10} md={10} sm={10} xs={10}>
-
-                    <a href= {`tel:${homeInfo[0]?.phone && homeInfo[0]?.phone}`}>
-
-                       <div
-                        style={{
-                          color: "#FF5300",
-                          fontWeight: "Medium",
-                          fontSize: "20px",
-                        }}
+                      <a
+                        href={`tel:${homeInfo[0]?.phone && homeInfo[0]?.phone}`}
                       >
-                        {homeInfo[0]?.phone}
-                      </div>
-                    </a>
-                     
+                        <div
+                          style={{
+                            color: "#FF5300",
+                            fontWeight: "Medium",
+                            fontSize: "20px",
+                          }}
+                        >
+                          {homeInfo[0]?.phone}
+                        </div>
+                      </a>
                     </Grid>
                   </Grid>
                 </Typography>
@@ -312,20 +292,21 @@ const Footer: React.FC = () => {
                       <img src="/assets/images/email.png" alt="email" />
                     </Grid>
                     <Grid item lg={10} md={10} sm={10} xs={10}>
-                    <a href={emaiLlink} target="_blank" rel="noopener noreferrer">
-
-                       <div
-                        style={{
-                          color: "#FF5300",
-                          fontWeight: "Medium",
-                          fontSize: "16px",
-                        }}
+                      <a
+                        href={emaiLlink}
+                        target="_blank"
+                        rel="noopener noreferrer"
                       >
-                        E-mail: {homeInfo[0]?.email}{" "}
-                      </div>
-                    </a>
-
-                     
+                        <div
+                          style={{
+                            color: "#FF5300",
+                            fontWeight: "Medium",
+                            fontSize: "16px",
+                          }}
+                        >
+                          E-mail: {homeInfo[0]?.email}{" "}
+                        </div>
+                      </a>
                       9AM-5PM, Mon-Sat, GMT+3
                     </Grid>
                   </Grid>
@@ -340,8 +321,8 @@ const Footer: React.FC = () => {
             height: "10%",
             width: "100%",
             backgroundPosition: "center",
-             margin: "0 auto", // Added margin to center the component
-           }}
+            margin: "0 auto", // Added margin to center the component
+          }}
           // justifyContent="center"
           // alignItems="center"
         >
