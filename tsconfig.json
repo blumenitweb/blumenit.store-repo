@@ -25,7 +25,9 @@
       "@hook/*": ["hooks/*"],
       "@utils/*": ["utils/*"],
       "@reducer/*": ["reducers/*"],
-      "@redux/*": ["redux/*"]
+      "@redux/*": ["redux/*"],
+      "@sections/*": ["page-sections/*"],
+      "@models/*": ["models/*"]
     },
     "incremental": true
   },
