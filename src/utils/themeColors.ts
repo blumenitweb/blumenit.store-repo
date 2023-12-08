@@ -26,12 +26,19 @@ const bodyColor = {
 };
 
 const primaryColor = {
-  light: "#fae4d9",
-  main: "#F26623",
-  // dark: "#D23F57",
+  light: "#FFE1E6",
+  main: "#F73F00",
   dark: "#4F4CB6",
   text: "#ffffff",
-  // 100: "#FCE9EC",
+  100: "#FCE9EC",
+  200: "#F8C7CF",
+  300: "#F07D90",
+  400: "#EC6178",
+  500: "#D23F57",
+  600: "#E63E58",
+  700: "#E3364E",
+  800: "#DF2E44",
+  900: "#D91F33",
 };
 
 const secondaryColor = {
@@ -42,13 +49,13 @@ const secondaryColor = {
   900: "#041533",
   100: "#F3F6F9",
 };
-
+const dark = { main: "#222" };
 const warningColor = {
   main: "#FFCD4E",
   text: textColor.primary,
 };
 const errorColor = {
-  main: "#E94560",
+  main: "#F73F00",
   light: "#FFE1E6",
   text: textColor.primary,
 };
@@ -62,6 +69,32 @@ const defaultColor = {
   main: textColor.primary,
   dark: textColor.primary,
   text: textColor.primary,
+};
+
+const paste = {
+  50: "#F5F5F5",
+  100: "#DDFBF1",
+  main: "#4BB4B4",
+};
+
+const marron = {
+  50: "#f3f5f9",
+  100: "#F6F2ED",
+  main: "#BE7374",
+};
+
+export const blue = {
+  50: "#f3f5f9",
+  100: "#DBF0FE",
+  200: "#B8DEFE",
+  300: "#94C9FE",
+  400: "#7AB6FD",
+  500: "#4E97FD",
+  600: "#3975D9",
+  700: "#2756B6",
+  800: "#183C92",
+  900: "#0E2979",
+  main: "#4E97FD",
 };
 
 const customColors = {
@@ -88,4 +121,8 @@ export const colors = {
   body: bodyColor,
   gray,
   customColors,
+  dark,
+  paste,
+  marron,
+  blue,
 };

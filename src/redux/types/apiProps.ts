@@ -96,6 +96,7 @@ export interface FeaturedCategory {
   title: string;
   logo?: any;
   cover?: any;
+  icon?: any;
 }
 
 export interface Seller {

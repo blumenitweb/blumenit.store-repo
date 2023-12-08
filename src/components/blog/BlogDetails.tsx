@@ -1,5 +1,5 @@
 import React from "react";
-import { H2, H5 } from "@component/Typography";
+import { H1, H2, H5 } from "@component/Typography";
 import Typography from "@component/Typography";
 import Grid from "@component/grid/Grid";
 import { Paragraph } from "@component/Typography";
@@ -18,7 +18,6 @@ const BlogDetails: React.FC<any> = (blogDetail) => {
   const router = useRouter();
   const shareUrl = `${APP_URL}/blogs/detail?${router.query.slug}`;
 
-
   return (
     <Typography>
       <FlexBox mt={4}>
@@ -27,27 +26,26 @@ const BlogDetails: React.FC<any> = (blogDetail) => {
             <Grid item lg={7} sm={12} xs={12}>
               <Card pb={3}>
                 <Typography mt="10px">
-                  
-              <img
+                  <img
                     width="100%"
                     height="100%"
                     src={blogDetails?.banner}
                     alt=""
                   />
                 </Typography>
- 
-                <Typography px={3}>
-                  
 
+                <Typography px={3}>
                   <Typography>
-                    <H2 color="#000000" m="10px">
+                    <H1 color="#000000" m="10px" fontSize="25px">
                       {blogDetails?.title}
-                    </H2>
+                    </H1>
 
                     <FlexBox m="10px" justifyContent="">
                       {blogDetails?.created_by_email && (
                         <Typography display="flex">
-                          <Icon mt={1}  size="25px">user</Icon>
+                          <Icon mt={1} size="25px">
+                            user
+                          </Icon>
                           <Small mt={2} fontSize={13} ml={1}>
                             {blogDetails?.created_by_email}{" "}
                           </Small>
@@ -88,7 +86,6 @@ const BlogDetails: React.FC<any> = (blogDetail) => {
                       whatapp
                     </Icon>
                   </a>
-
                 </FlexBox>
                 <Paragraph
                   m="10px"
@@ -96,12 +93,16 @@ const BlogDetails: React.FC<any> = (blogDetail) => {
                 ></Paragraph>
 
                 <Typography px={3} m="10px">
-                  <H5 color="#000000">
-                    {blogDetails?.title}
-                  </H5>
+                  <H5 color="#000000">{blogDetails?.title}</H5>
                   <Paragraph>
                     {/* {blogDetails?.full_description} */}
-                    <div dangerouslySetInnerHTML={{ __html: blogDetails?.full_description && blogDetails?.full_description.trim() }}></div>
+                    <div
+                      dangerouslySetInnerHTML={{
+                        __html:
+                          blogDetails?.full_description &&
+                          blogDetails?.full_description.trim(),
+                      }}
+                    ></div>
                   </Paragraph>
                 </Typography>
               </Card>
@@ -118,23 +119,25 @@ const BlogDetails: React.FC<any> = (blogDetail) => {
                           <img
                             width="30%"
                             height="100px"
-                            src={item?.thumbnail}                    
+                            src={item?.thumbnail}
                             alt=""
                           />
 
                           <H5 ml={2} color="#000000">
-                           {item?.title}
+                            {item?.title}
                           </H5>
                         </FlexBox>
 
                         <FlexBox mt={2} justifyContent="space-between">
                           {item?.created_by_email && (
                             <Typography display="flex">
-                            <Icon mt={1} size="25px">user</Icon>
-                            <Small mt={2} fontSize={13} ml={1}>
-                          {item?.created_by_email}{" "}
-                            </Small>
-                          </Typography>
+                              <Icon mt={1} size="25px">
+                                user
+                              </Icon>
+                              <Small mt={2} fontSize={13} ml={1}>
+                                {item?.created_by_email}{" "}
+                              </Small>
+                            </Typography>
                           )}
                           <Typography m="10px" mt={2} display="flex">
                             <Icon size="14px">calender</Icon>
@@ -166,15 +169,13 @@ const BlogDetails: React.FC<any> = (blogDetail) => {
                       </>
                     ))}
                   </Typography>
-                  
                 </Typography>
               </Card>
             </Grid>
           </Grid>
 
           <Card mt={4}>
-            <BlogComment {...blogDetails}/>
-             
+            <BlogComment {...blogDetails} />
           </Card>
         </Box>
       </FlexBox>

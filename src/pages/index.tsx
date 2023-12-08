@@ -1,21 +1,3 @@
-import Section1 from "../components/home-1/Section1";
-// import Section12 from "../components/home-1/Section12";
-//feature Categories Page import
-import FeatureCategories from "../components/home-1/feature-categories/FeatureCategories";
-// popular products
-import PopularProducts from "../components/home-1/PopularProducts";
-// Product Banner
-import ProductBanner from "../components/home-1/ProductBanner";
-// featured Product
-import FeaturedProducts from "@component/home-1/FeaturedProducts";
-// product Banner2
-import ProductBanner2 from "@component/home-1/ProductBanner2";
-// All Featured Product
-import AllFeaturedProducts from "@component/home-1/AllFeaturedProducts";
-// All Brands
-import AllBrands from "../components/home-1/AllBrands";
-// productBanner 3
-import ProductBanner3 from "@component/home-1/ProductBanner3";
 import AppLayout from "../components/layout/AppLayout";
 import { GetServerSideProps, InferGetServerSidePropsType } from "next";
 import { API_BASE_URL } from "./api/hello";
@@ -28,17 +10,32 @@ import {
 import { useDispatch } from "react-redux";
 import { storeCategoryList } from "@redux/reducers/categoryReducer";
 import { useEffect } from "react";
-import { getselectedPopularProduct, setCompares, setHomeInfo, storePopularProducts } from "@redux/reducers/homeReducer";
+import {
+  getselectedPopularProduct,
+  setCompares,
+  setHomeInfo,
+  storePopularProducts,
+} from "@redux/reducers/homeReducer";
 import { useAppSelector } from "@redux/hooks";
+import Box from "@component/Box";
+import HomeSlider from "@sections/home-page/HomeSlider";
+import HomeSliderBottomSection from "@sections/home-page/HomeSliderBottomSection";
+import CategoriesSection from "@sections/home-page/CategoriesSection";
+import OfferBanner from "@sections/home-page/offerBanner";
+import MoreProducts from "@sections/home-page/moreProducts";
+import SelectedProducts from "@sections/home-page/selectedProducts";
+import FeatureBrands from "@sections/home-page/FeatureBrands";
+import PopularProducts from "@sections/home-page/popularProducts";
+import NavbarLayout from "@component/layout/NavbarLayout";
 
 const IndexPage = ({
   data,
 }: // dataComPro,
-  InferGetServerSidePropsType<typeof getServerSideProps>) => {
+InferGetServerSidePropsType<typeof getServerSideProps>) => {
   const dispatch = useDispatch();
 
   const selectedId1 = useAppSelector(getselectedPopularProduct);
-  const popular_productData = useAppSelector((state)=>state.homeData.popularProducts)
+  // const popular_productData = useAppSelector((state)=>state.homeData.popularProducts)
 
   const callApis = async () => {
     try {
@@ -60,28 +57,30 @@ const IndexPage = ({
   };
 
   useEffect(() => {
-    if (selectedId1 !== 0 && selectedId1 !== undefined && selectedId1 !== null) {
+    if (
+      selectedId1 !== 0 &&
+      selectedId1 !== undefined &&
+      selectedId1 !== null
+    ) {
       const fetchPopularProducts = async () => {
         try {
           const res = await fetch(
             `${API_BASE_URL}/product-list-by-category-popular-products/${selectedId1}/category/1/`
           );
-          const data= await res.json();
+          const data = await res.json();
           dispatch(storePopularProducts(data?.results));
         } catch (error) {
           dispatch(storePopularProducts(data?.popular_product));
         }
-        
-      }
+      };
       fetchPopularProducts();
-    }else{
+    } else {
       dispatch(storePopularProducts(data?.popular_product));
     }
   }, [selectedId1]);
 
   useEffect(() => {
-
-    dispatch(setHomeInfo(data?.single_row_data_serializer))
+    dispatch(setHomeInfo(data?.single_row_data_serializer));
     callApis();
   }, [data?.single_row_data_serializer]);
 
@@ -90,46 +89,64 @@ const IndexPage = ({
   //   JSON.stringify(data?.single_row_data_serializer)
   // );
   // localStorage.setItem("colorOptions", JSON.stringify(dataComPro));
-  const featured_products_length = data?.featured_products?.length;
-  const first_half_featured_products = data?.featured_products?.slice(
-    0,
-    featured_products_length / 2
+  // const featured_products_length = data?.featured_products?.length;
+  // const first_half_featured_products = data?.featured_products?.slice(
+  //   0,
+  //   featured_products_length / 2
+  // );
+  // const last_half_featured_products = data?.featured_products?.slice(
+  //   featured_products_length / 2,
+  //   featured_products_length
+  // );
+  const popular_productData = useAppSelector(
+    (state) => state.homeData.popularProducts
   );
-  const last_half_featured_products = data?.featured_products?.slice(
-    featured_products_length / 2,
-    featured_products_length
-  );
+
   return (
     <main>
       <link rel="stylesheet" type="text/css" href="/css/style.css" />
-      <Section1
-        data={data?.slider_images}
-        data2={data?.poster_under_static_data_serializer}
-        data3={data?.poster_under_carousel_data_serializer}
-      />
-      {/* <ToastContainer containerId="Home" draggable={false} /> */}
 
-      <FeatureCategories data={data?.featured_categories} />
-      <PopularProducts data={popular_productData} />
-      <ProductBanner
-        data={data?.poster_under_popular_products_data_serializer}
-      />
-      <FeaturedProducts
-        data={first_half_featured_products && first_half_featured_products}
-      />
-      <ProductBanner2
-        data={data?.poster_under_featured_products_data_serializer}
-      />
-      <AllFeaturedProducts
-        data={last_half_featured_products && last_half_featured_products}
-      />
-      <ProductBanner3 data={data?.single_row_data_serializer} />
-      <AllBrands data={data?.brand_list && data?.brand_list} />
+      <Box bg="#F6F9FC">
+        {/* HERO CAROUSEL AREA */}
+        <HomeSlider carouselData={data?.slider_images} />
+
+        <HomeSliderBottomSection />
+
+        {/* featured categories  */}
+
+        {/* CATEGORIES AREA */}
+        <Box pt="4rem">
+          <CategoriesSection data={data?.featured_categories} />
+        </Box>
+
+        {/* SELECTED PRODUCTS AREA */}
+        <PopularProducts products={popular_productData} />
+
+        {/* SALE OFFER BANNERS AREA */}
+        <OfferBanner img="/assets/images/offer-banner1.jpg" />
+
+        {/* MORE PRODUCTS AREA */}
+        <MoreProducts products={data.featured_products} />
+
+        {/* SALE OFFER BANNERS AREA */}
+        <OfferBanner img="/assets/images/offer-banner2.png" />
+
+        {/* SELECTED PRODUCTS AREA */}
+        <SelectedProducts products={data.featured_products} />
+
+        {/* DISCOUNT OFFER BANNER AREA */}
+        <OfferBanner img="https://apis.blumenit.com/mediafiles/HomeImage/banner1.png" />
+        {/* FEATURES BRAND LIST AREA */}
+        <FeatureBrands brands={data?.brand_list && (data?.brand_list as any)} />
+
+        {/* SERVICES AREA */}
+        {/* <ServiceList /> */}
+      </Box>
     </main>
   );
 };
 
-IndexPage.layout = AppLayout;
+IndexPage.layout = NavbarLayout;
 
 export default IndexPage;
 

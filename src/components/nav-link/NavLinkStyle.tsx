@@ -1,4 +1,4 @@
-import styled,{css} from "styled-components";
+import styled, { css } from "styled-components";
 import { color, ColorProps, compose, space, SpaceProps } from "styled-system";
 
 interface StyledNavLinkProps {
@@ -13,6 +13,7 @@ const StyledNavLink = styled.a<StyledNavLinkProps & SpaceProps & ColorProps>(
       position: "relative",
       color: isCurrentRoute ? theme.colors.primary.main : "auto",
       transition: "all 150ms ease-in-out",
+      textTransform: "uppercase",
       "&:hover": {
         color: `${theme.colors.primary.main} !important`,
       },

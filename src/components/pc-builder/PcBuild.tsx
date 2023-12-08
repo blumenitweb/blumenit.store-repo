@@ -59,8 +59,7 @@ const PcBuild: React.FC = () => {
   if (!userInfo?.access_token) {
     token = userInfo?.data?.access_token;
   }
-  
-  
+
   const handleSave = async () => {
     if (stateAuth?.isLoggedIn) {
       var formdata = new FormData();
@@ -87,7 +86,7 @@ const PcBuild: React.FC = () => {
           toastId: "pcbuilder",
         });
       }
-    }else{
+    } else {
       toast.error("Please Login to Save", {
         position: "top-right",
         autoClose: 5000,
@@ -119,7 +118,7 @@ const PcBuild: React.FC = () => {
                       <Icon
                         size="25px"
                         style={{
-                          color: "#F26623",
+                          color: "#F73F00",
                           marginLeft: "25px",
                         }}
                       >
@@ -131,7 +130,7 @@ const PcBuild: React.FC = () => {
                       <Icon
                         size="25px"
                         style={{
-                          color: "#F26623",
+                          color: "#F73F00",
                           marginLeft: "10px",
                         }}
                       >
@@ -143,7 +142,7 @@ const PcBuild: React.FC = () => {
                       <Icon
                         size="25px"
                         style={{
-                          color: "#F26623",
+                          color: "#F73F00",
                           marginLeft: "8px",
                         }}
                       >
@@ -155,7 +154,7 @@ const PcBuild: React.FC = () => {
                       <Icon
                         size="25px"
                         style={{
-                          color: "#F26623",
+                          color: "#F73F00",
                           marginLeft: "20px",
                         }}
                       >
@@ -219,7 +218,7 @@ const PcBuild: React.FC = () => {
 
             {showResults ? (
               <>
-               <Header2>
+                <Header2>
                   <Paragraph mb={3} pl={3} color="#ffff" bg="#1CAB8F">
                     Core Components
                   </Paragraph>
@@ -227,14 +226,13 @@ const PcBuild: React.FC = () => {
                     pcBuilderItems?.map((pc) =>
                       !pc.item ? (
                         <></>
-                        // <SingleItemSelect item={pc} key={pc.id.toString()} />
                       ) : (
-                        
-                         <SingleItem item={pc} key={pc.id.toString()} />
+                        // <SingleItemSelect item={pc} key={pc.id.toString()} />
+                        <SingleItem item={pc} key={pc.id.toString()} />
                       )
                     )}
                 </Header2>
-                </>
+              </>
             ) : (
               <>
                 <Header2>

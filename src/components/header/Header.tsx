@@ -31,7 +31,6 @@ type HeaderProps = {
   className?: string;
 };
 
- 
 const Header: React.FC<HeaderProps> = ({ isFixed, className }) => {
   const [open, setOpen] = useState(false);
   const isLoggedIn = useAppSelector((state: any) => state.auth.isLoggedIn);
@@ -56,13 +55,13 @@ const Header: React.FC<HeaderProps> = ({ isFixed, className }) => {
   const compareList = useAppSelector(compareState);
   const wishList = useAppSelector(wishlistState);
 
-  const link = `https://api.whatsapp.com/send?phone=${homeinfo[0]?.whats_app_number }`
+  const link = `https://api.whatsapp.com/send?phone=${homeinfo[0]?.whats_app_number}`;
 
-  const emaiLlink = `https://mail.google.com/mail/?view=cm&fs=1&to=${homeinfo[0]?.email}&su=SUBJECT&body=BODY`
+  const emaiLlink = `https://mail.google.com/mail/?view=cm&fs=1&to=${homeinfo[0]?.email}&su=SUBJECT&body=BODY`;
 
   const cartHandle = (
     <FlexBox mx={2} alignItems="flex-start">
-      <IconButton bg="#ebc549" p="11px">
+      <IconButton bg="#f3f5f9" p="11px" style={{ borderRadius: "100%" }}>
         <Icon size="20px">bag</Icon>
       </IconButton>
 
@@ -91,17 +90,16 @@ const Header: React.FC<HeaderProps> = ({ isFixed, className }) => {
         display="flex"
         alignItems="center"
         justifyContent="space-between"
-         height="100%"
+        height="100%"
       >
         <FlexBox className="logo" alignItems="center" mr="4rem">
           <Link href="/">
             <a>
-              <Image src={homeinfo[0]?.header_logo} alt="logo" />
+              <Image src={"/assets/images/brands/logo.png"} alt="logo" />
             </a>
           </Link>
 
           {isFixed && (
-            
             <div className="category-holder">
               <Categories>
                 <FlexBox color="text.hint" alignItems="center" ml="1rem">
@@ -109,20 +107,22 @@ const Header: React.FC<HeaderProps> = ({ isFixed, className }) => {
                   <Icon>arrow-down-filled</Icon>
                 </FlexBox>
               </Categories>
-
             </div>
           )}
         </FlexBox>
 
-        <FlexBox  mx="15px" flex="1 1 0">
+        <FlexBox mx="15px" flex="1 1 0">
           <SearchBox />
         </FlexBox>
 
-        <Hidden mr={4} down="md">
-          <FlexBox  className="header-center" alignItems="center">
-          
-          
-            <IconButton ml="0.5rem" bg="#ebc549" p="7px">
+        <Hidden down="md">
+          <FlexBox className="header-center" alignItems="center">
+            <IconButton
+              ml="0.5rem"
+              bg="#f3f5f9"
+              p="7px"
+              style={{ borderRadius: "100%" }}
+            >
               {!isLoggedIn ? (
                 <Link href="/login">
                   <a>
@@ -139,7 +139,11 @@ const Header: React.FC<HeaderProps> = ({ isFixed, className }) => {
             </IconButton>
             <Link href="/wish-list">
               <FlexBox ml="0.5rem" alignItems="flex-start">
-                <IconButton bg="#ebc549" p="11px">
+                <IconButton
+                  bg="#f3f5f9"
+                  p="11px"
+                  style={{ borderRadius: "100%" }}
+                >
                   <Icon size="20px">heart</Icon>
                 </IconButton>
 
@@ -164,7 +168,11 @@ const Header: React.FC<HeaderProps> = ({ isFixed, className }) => {
 
             <Link href="/product-compare">
               <FlexBox ml="0.5rem" alignItems="flex-start">
-                <IconButton bg="#ebc549" p="11px">
+                <IconButton
+                  bg="#f3f5f9"
+                  p="11px"
+                  style={{ borderRadius: "100%" }}
+                >
                   <Icon size="20px">compareIcon</Icon>
                 </IconButton>
 
@@ -205,28 +213,27 @@ const Header: React.FC<HeaderProps> = ({ isFixed, className }) => {
               left: "-20%",
             }}
           >
-           
-            <IconButton ml="3rem" bg="#ebc549" p="14px">
+            <IconButton ml="3rem" bg="#f3f5f9" p="14px">
               <a href="/wish-list">
                 <Icon size="14px">heart</Icon>
               </a>
             </IconButton>
             {!!wishList.length && (
-                  <FlexBox
-                    borderRadius="300px"
-                    bg="error.main"
-                    px="5px"
-                    height="20px"
-                     alignItems="center"
-                    justifyContent="center"
-                    ml="-1rem"
-                    mt="-8px"
-                  >
-                    <Tiny color="white" fontWeight="600">
-                      {wishList.length}
-                    </Tiny>
-                  </FlexBox>
-                )}
+              <FlexBox
+                borderRadius="300px"
+                bg="error.main"
+                px="5px"
+                height="20px"
+                alignItems="center"
+                justifyContent="center"
+                ml="-1rem"
+                mt="-8px"
+              >
+                <Tiny color="white" fontWeight="600">
+                  {wishList.length}
+                </Tiny>
+              </FlexBox>
+            )}
             <Sidenav
               handle={cartHandle}
               open={open}
@@ -276,20 +283,20 @@ const Header: React.FC<HeaderProps> = ({ isFixed, className }) => {
                       <Link href="/gaming">Gaming</Link>
                       <Link href="/about">About Us</Link>
                       <Link href="/corporate">Corporate</Link>
-                      <Link href="/brands">Brands</Link> 
-                      <Link href="/blogs">Blog</Link>                      
+                      <Link href="/brands">Brands</Link>
+                      <Link href="/blogs">Blog</Link>
                       <Link href="/product-offer">Best Deals</Link>
 
                       {/* <Link href="#">Career</Link> */}
-                      <Link href="/contact-us">Contact Us</Link>                      
+                      <Link href="/contact-us">Contact Us</Link>
                       <Link href="/pc-builder">Gaming PC Builder</Link>
 
                       {!isLoggedIn ? (
                         <Link href="/login">Login</Link>
                       ) : (
                         <>
-                        <Link href="/profile">Profile</Link>
-                        <a onClick={logoutHandler}>Logout</a>
+                          <Link href="/profile">Profile</Link>
+                          <a onClick={logoutHandler}>Logout</a>
                         </>
                       )}
                     </Div>
@@ -300,14 +307,17 @@ const Header: React.FC<HeaderProps> = ({ isFixed, className }) => {
           </FlexBox>
         </Hidden>
 
-        <div className="whatsappremove">
+        {/* <div className="whatsappremove">
           <div className="row">
             <div className="col-md-12">
               <FlexBox justifyContent="left" flex="1 1 0" mb="2px">
                 <img src="/assets/images/wp.png" height="20px" />
-               
-                   <a href={link} target="_blank" rel="noopener noreferrer" 
-                    style={{
+
+                <a
+                  href={link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
                     marginLeft: "10px",
                     color: "#333E48",
                     fontSize: "15px",
@@ -315,7 +325,9 @@ const Header: React.FC<HeaderProps> = ({ isFixed, className }) => {
                 >
                   {homeinfo && (
                     <>
-                   +{homeinfo[0]?.whats_app_number && homeinfo[0]?.whats_app_number}
+                      +
+                      {homeinfo[0]?.whats_app_number &&
+                        homeinfo[0]?.whats_app_number}
                     </>
                   )}
                 </a>
@@ -325,25 +337,27 @@ const Header: React.FC<HeaderProps> = ({ isFixed, className }) => {
           <div className="row">
             <div className="col-md-12">
               <FlexBox justifyContent="left" flex="1 1 0">
-                <img style={{marginTop:"3px"}} src="/assets/images/msg.png" height="15px" />
-                <a href={emaiLlink} target="_blank" rel="noopener noreferrer"
-
+                <img
+                  style={{ marginTop: "3px" }}
+                  src="/assets/images/msg.png"
+                  height="15px"
+                />
+                <a
+                  href={emaiLlink}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   style={{
                     marginLeft: "10px",
                     color: "#333E48",
                     fontSize: "15px",
                   }}
                 >
-                  {homeinfo && (
-                    <>
-                   {homeinfo[0]?.email && homeinfo[0]?.email}
-                    </>
-                  )}
+                  {homeinfo && <>{homeinfo[0]?.email && homeinfo[0]?.email}</>}
                 </a>
               </FlexBox>
             </div>
           </div>
-        </div>
+        </div> */}
       </Container>
     </StyledHeader>
   );

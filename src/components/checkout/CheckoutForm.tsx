@@ -1,6 +1,6 @@
 // import { useRouter } from "next/router";
 import React, { useState, useEffect } from "react";
- import Button from "../buttons/Button";
+import Button from "../buttons/Button";
 import { Card1, Card2 } from "../Card1";
 import CheckBox from "../CheckBox";
 import Grid from "../grid/Grid";
@@ -31,82 +31,86 @@ const CheckoutForm = ({
   const [addressState, setAddressState] = useState("");
   const [addressCity, setAddressCity] = useState("");
   const [Addshipping_cost, setAddshipping_cost] = useState(0);
-  const [Editshipping_cost, setEditshipping_cost] = useState(lastAddress?.shipping_cost);
+  const [Editshipping_cost, setEditshipping_cost] = useState(
+    lastAddress?.shipping_cost
+  );
   const [addshipping_class, setAddshipping_class] = useState(0);
-  const [editshipping_class, setEditshipping_class] = useState(lastAddress?.shipping_class);
+  const [editshipping_class, setEditshipping_class] = useState(
+    lastAddress?.shipping_class
+  );
   const [editState, setEditState] = useState(lastAddress?.state);
   const [editCity, setEditCity] = useState(lastAddress?.city);
   const [isDisabled, setIsDisabled] = useState(false);
-const [countryList, setCountryList] = useState([]);
-const [cityList, setCityList] = useState([]);
+  const [countryList, setCountryList] = useState([]);
+  const [cityList, setCityList] = useState([]);
 
-
-  
   const [stateValueValidation, setStateValueValidation] = useState(false);
- 
-const fetchCities = (e: any) => {
-  axios.get(`${API_BASE_URL}/shipping-class-data/${e}`)
 
-    .then(response => {
-      setCityList(response?.data)
+  const fetchCities = (e: any) => {
+    axios
+      .get(`${API_BASE_URL}/shipping-class-data/${e}`)
+
+      .then((response) => {
+        setCityList(response?.data);
       })
-    .catch(error => {
-      setCityList([])
-      console.log(error);
-      // Handle the error
-    });
-};
-  
+      .catch((error) => {
+        setCityList([]);
+        console.log(error);
+        // Handle the error
+      });
+  };
+
   function getCountryData() {
-    axios.get('https://apis.blumenit.com/api/customer/shipping-country-list-all/')
-      .then(response => {
-        setCountryList(response?.data)
-       })
-      .catch(error => {
+    axios
+      .get("https://apis.blumenit.com/api/customer/shipping-country-list-all/")
+      .then((response) => {
+        setCountryList(response?.data);
+      })
+      .catch((error) => {
         console.log(error);
         // Handle the error
       });
   }
 
- 
-
   useEffect(() => {
     getCountryData();
   }, []);
 
-
-
   const cartList = useAppSelector(selectCart);
-
 
   const router = useRouter();
 
   useEffect(() => {
     if (cartList.length === 0) {
-      router.push("/");  
+      router.push("/");
     }
   }, [cartList, router]);
 
   const setStatesetCityHandler = (e: any) => {
-    {cityList?.map((item:any) => {
-      if(item.id == e.target.value){
-        setAddressState(item.shipping_state_name)
-        setAddressCity(item.shipping_city_name)
-        setAddshipping_cost(item.delivery_charge)
-        setAddshipping_class(item.id)
-        }})}
+    {
+      cityList?.map((item: any) => {
+        if (item.id == e.target.value) {
+          setAddressState(item.shipping_state_name);
+          setAddressCity(item.shipping_city_name);
+          setAddshipping_cost(item.delivery_charge);
+          setAddshipping_class(item.id);
+        }
+      });
+    }
   };
 
   const setStatesetCityEditHandler = (e: any) => {
-    {cityList?.map((item:any) => {
-      if(item.id == e.target.value){
-        setEditState(item.shipping_state_name)
-        setEditCity(item.shipping_city_name)
-        setEditshipping_cost(item.delivery_charge)
-        setEditshipping_class(item.id)
-        }})}
+    {
+      cityList?.map((item: any) => {
+        if (item.id == e.target.value) {
+          setEditState(item.shipping_state_name);
+          setEditCity(item.shipping_city_name);
+          setEditshipping_cost(item.delivery_charge);
+          setEditshipping_class(item.id);
+        }
+      });
+    }
   };
-
 
   const [addAddress, setAddAddress] = useState(false);
   const [editAddress, setEditAddress] = useState(false);
@@ -118,12 +122,10 @@ const fetchCities = (e: any) => {
     token = userInfo?.data?.access_token;
   }
   var [, setOrderAddress] = useState<ShippingAddressProps>({});
-  
 
   const onSubmit: SubmitHandler<ShippingAddressProps> = async (data) => {
-    
     var form = {
-      name:data.name,
+      name: data.name,
       address: data.address,
       phone: data.phone,
       zip_code: data.zip_code,
@@ -133,10 +135,10 @@ const fetchCities = (e: any) => {
       shipping_class: addshipping_class,
       shipping_cost: Addshipping_cost,
     };
-    if(!addressState){
-      setStateValueValidation(true)
+    if (!addressState) {
+      setStateValueValidation(true);
     }
-   
+
     var editform = {
       name: data.name,
       address: data.address,
@@ -188,9 +190,9 @@ const fetchCities = (e: any) => {
           });
         });
     } else if (editAddress) {
-      if(!editState || !editCity){
-        toast.error("Please select state and city")
-        return
+      if (!editState || !editCity) {
+        toast.error("Please select state and city");
+        return;
       }
       fetch(`${API_BASE_URL}/update-delivery-address/${lastAddress?.id}/`, {
         method: "PUT",
@@ -310,9 +312,14 @@ const fetchCities = (e: any) => {
                           })}
                         />
                         {errors.name?.type === "required" && (
-                          <p className="errorInput" style={{
-                            color: "#F85633",
-                          }}>{errors.name.message}</p>
+                          <p
+                            className="errorInput"
+                            style={{
+                              color: "#F85633",
+                            }}
+                          >
+                            {errors.name.message}
+                          </p>
                         )}
                       </Grid>
                       <Grid item lg={5} sm={6} xs={12}>
@@ -328,9 +335,14 @@ const fetchCities = (e: any) => {
                           />
                         </FlexBox>
                         {errors.phone?.type === "required" && (
-                          <p className="errorInput" style={{
-                            color: "#F85633",
-                          }}>{errors.phone.message}</p>
+                          <p
+                            className="errorInput"
+                            style={{
+                              color: "#F85633",
+                            }}
+                          >
+                            {errors.phone.message}
+                          </p>
                         )}
                       </Grid>
                     </Grid>
@@ -348,9 +360,14 @@ const fetchCities = (e: any) => {
                           })}
                         />
                         {errors.address?.type === "required" && (
-                          <p className="errorInput" style={{
-                            color: "#F85633",
-                          }}>{errors.address.message}</p>
+                          <p
+                            className="errorInput"
+                            style={{
+                              color: "#F85633",
+                            }}
+                          >
+                            {errors.address.message}
+                          </p>
                         )}
                       </Grid>
                       <Grid item sm={6} lg={5} xs={12}>
@@ -365,9 +382,12 @@ const fetchCities = (e: any) => {
                           })}
                         />
                         {errors.zip_code?.type === "required" && (
-                          <p className="errorInput" style={{
-                            color: "#F85633",
-                          }}>
+                          <p
+                            className="errorInput"
+                            style={{
+                              color: "#F85633",
+                            }}
+                          >
                             {" "}
                             {errors.zip_code.message}
                           </p>
@@ -408,9 +428,12 @@ const fetchCities = (e: any) => {
                           ))}
                         </select>
                         {errors.zip_code?.type === "required" && (
-                          <p className="errorInput" style={{
-                            color: "#F85633",
-                          }}>
+                          <p
+                            className="errorInput"
+                            style={{
+                              color: "#F85633",
+                            }}
+                          >
                             {" "}
                             {errors?.country?.message}
                           </p>
@@ -442,16 +465,26 @@ const fetchCities = (e: any) => {
                         >
                           <option value="">Select State & city</option>
                           {cityList?.map((country) => (
-                            <option key={country.state_city_concate} value={country.id}>
+                            <option
+                              key={country.state_city_concate}
+                              value={country.id}
+                            >
                               {country.state_city_concate}
                             </option>
                           ))}
                         </select>
-                        {stateValueValidation && addressState === "" && addressCity === "" && (
-                          <p className="errorInput" style={{
-                            color: "#F85633",
-                          }}>State & City is required </p>
-                        )}
+                        {stateValueValidation &&
+                          addressState === "" &&
+                          addressCity === "" && (
+                            <p
+                              className="errorInput"
+                              style={{
+                                color: "#F85633",
+                              }}
+                            >
+                              State & City is required{" "}
+                            </p>
+                          )}
                       </Grid>
                       <Grid item sm={6} lg={9} xs={12}>
                         <></>
@@ -506,9 +539,7 @@ const fetchCities = (e: any) => {
                           type="submit"
                           fullwidth
                           disabled={isDisabled}
-                          onClick={
-                            handleSubmit(onSubmit)
-                          }
+                          onClick={handleSubmit(onSubmit)}
                         >
                           CREATE
                         </Button>
@@ -553,9 +584,14 @@ const fetchCities = (e: any) => {
                           })}
                         />
                         {errors.name?.type === "required" && (
-                          <p className="errorInput" style={{
-                            color: "#F85633",
-                          }}>{errors.name.message}</p>
+                          <p
+                            className="errorInput"
+                            style={{
+                              color: "#F85633",
+                            }}
+                          >
+                            {errors.name.message}
+                          </p>
                         )}
                       </Grid>
                       <Grid item lg={5} sm={6} xs={12}>
@@ -572,9 +608,14 @@ const fetchCities = (e: any) => {
                           />
                         </FlexBox>
                         {errors.phone?.type === "required" && (
-                          <p className="errorInput" style={{
-                            color: "#F85633",
-                          }}>{errors.phone.message}</p>
+                          <p
+                            className="errorInput"
+                            style={{
+                              color: "#F85633",
+                            }}
+                          >
+                            {errors.phone.message}
+                          </p>
                         )}
                       </Grid>
                     </Grid>
@@ -593,9 +634,14 @@ const fetchCities = (e: any) => {
                           })}
                         />
                         {errors.address?.type === "required" && (
-                          <p className="errorInput" style={{
-                            color: "#F85633",
-                          }}>{errors.address.message}</p>
+                          <p
+                            className="errorInput"
+                            style={{
+                              color: "#F85633",
+                            }}
+                          >
+                            {errors.address.message}
+                          </p>
                         )}
                       </Grid>
                       <Grid item sm={6} lg={5} xs={12}>
@@ -611,9 +657,12 @@ const fetchCities = (e: any) => {
                           })}
                         />
                         {errors.zip_code?.type === "required" && (
-                          <p className="errorInput" style={{
-                            color: "#F85633",
-                          }}>
+                          <p
+                            className="errorInput"
+                            style={{
+                              color: "#F85633",
+                            }}
+                          >
                             {" "}
                             {errors.zip_code.message}
                           </p>
@@ -655,9 +704,12 @@ const fetchCities = (e: any) => {
                           ))}
                         </select>
                         {errors.zip_code?.type === "required" && (
-                          <p className="errorInput" style={{
-                            color: "#F85633",
-                          }}>
+                          <p
+                            className="errorInput"
+                            style={{
+                              color: "#F85633",
+                            }}
+                          >
                             {" "}
                             {errors.country.message}
                           </p>
@@ -666,8 +718,10 @@ const fetchCities = (e: any) => {
                       <Grid item sm={6} lg={5} xs={12}>
                         <Label className="required">State & City</Label>
                         <select
-                      
-                          defaultValue={lastAddress?.shipping_class && lastAddress?.shipping_class}
+                          defaultValue={
+                            lastAddress?.shipping_class &&
+                            lastAddress?.shipping_class
+                          }
                           style={{
                             width: "100%",
                             height: "40.5px",
@@ -687,23 +741,21 @@ const fetchCities = (e: any) => {
                           onClick={(e) => {
                             setStatesetCityEditHandler(e);
                           }}
-                         
-                            
                         >
-                          
                           {cityList?.map((country) => (
-                            <option key={country.state_city_concate} value={country.id}>
+                            <option
+                              key={country.state_city_concate}
+                              value={country.id}
+                            >
                               {country.state_city_concate}
                             </option>
                           ))}
                         </select>
-                        
                       </Grid>
                       <Grid item sm={6} lg={9} xs={12}>
                         <></>
                       </Grid>
                       <Grid item sm={6} lg={3} xs={12}>
-                        
                         <Button
                           style={{
                             color: "white",
@@ -762,16 +814,21 @@ const fetchCities = (e: any) => {
                             borderRight: "1px solid black",
                             cursor: "pointer",
                           }}
-                          onClick={() => {setEditAddress(!editAddress)
+                          onClick={() => {
+                            setEditAddress(!editAddress);
                             if (lastAddress?.country) {
-                              fetchCities(lastAddress?.country)
+                              fetchCities(lastAddress?.country);
                             }
                           }}
                         >
                           Edit
                         </a>
                         <a
-                          style={{ color: "#127DC6", paddingLeft: "10px", cursor: "pointer" }}
+                          style={{
+                            color: "#127DC6",
+                            paddingLeft: "10px",
+                            cursor: "pointer",
+                          }}
                           onClick={() => setAddAddress(!addAddress)}
                         >
                           Add
@@ -791,18 +848,15 @@ const fetchCities = (e: any) => {
           <ContButton>
             {/* <Link href={!cartList? "/payment" : "/checkout "}> */}
             <Link href={"/payment"}>
-
-            <Button
-              style={{ color: "white" }}
-              backgroundColor="#127DC6"
-              variant="contained"
-              type="submit"
-              fullwidth
-            >
-              
+              <Button
+                style={{ color: "white" }}
+                backgroundColor="#127DC6"
+                variant="contained"
+                type="submit"
+                fullwidth
+              >
                 CONTINUE
-              
-            </Button>
+              </Button>
             </Link>
           </ContButton>
         </form>
@@ -847,7 +901,7 @@ export const ContButton = styled.div`
 //   outline: none;
 // }
 // .signupInput:focus{
-//   border-color: #F26623;
+//   border-color: #F73F00;
 // }
 export const AddressInput = styled.input`
   border-radius: 5px;
@@ -858,7 +912,7 @@ export const AddressInput = styled.input`
   height: 40.5px;
   outline: none;
   &:focus {
-    border-color: #f26623;
+    border-color: #f73f00;
   }
 `;
 export const ActionButton = styled.div`

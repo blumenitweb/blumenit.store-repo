@@ -2,6 +2,7 @@ import Box from "@component/Box";
 import Carousel from "@component/carousel/Carousel";
 import CategorySectionCreator from "@component/CategorySectionCreator";
 import ProductCard1 from "@component/product-cards/ProductCard1";
+import ProductCard19 from "@component/product-cards/ProductCard19";
 import useWindowSize from "@hook/useWindowSize";
 import React, { useEffect, useState } from "react";
 
@@ -27,7 +28,7 @@ const Section8: React.FC<Section8Props> = () => {
       discount_type: null,
       discount_amount: 25,
     },
-  ]
+  ];
   const [visibleSlides, setVisibleSlides] = useState(4);
   const width = useWindowSize();
 
@@ -48,7 +49,7 @@ const Section8: React.FC<Section8Props> = () => {
         >
           {productDatabase.slice(281, 291).map((item) => (
             <Box py="0.25rem" key={item.id}>
-              <ProductCard1 {...item} />
+              <ProductCard19 {...item} />
             </Box>
           ))}
         </Carousel>

@@ -23,7 +23,7 @@ export const StyledSessionCard = styled(Card)`
     outline: none;
   }
   .signupInput:focus{
-    border-color: #F26623;
+    border-color: #F73F00;
   }
   .signupButton{
     border-radius: 55px;
@@ -39,7 +39,7 @@ export const StyledSessionCard = styled(Card)`
   .OTPButton{
     border-radius: 55px;
     border: 1px solid #e5e5e5;
-    background-color: #F26623;
+    background-color: #F73F00;
     color: #fff;
     padding: 8px 12px;
     margin-bottom: 20px;
@@ -90,7 +90,7 @@ export const StyledSessionCard = styled(Card)`
     .OTPButton{
       border-radius: 55px;
       border: 1px solid #e5e5e5;
-      background-color: #F26623;
+      background-color: #F73F00;
       color: #fff;
       padding: 8px 12px;
       margin-bottom: 20px;
@@ -109,24 +109,21 @@ export const LoginImg = styled.div`
   }
 `;
 
-
-
 export const StyledOtpCard = styled(Card)`
   box-shadow: 0px 10px 10px 0px #888888;
   border-radius: 25px;
-  width:35%;
-  padding:60px;
+  width: 35%;
+  padding: 60px;
 
-  .errorInput{
-    margin-left:1.5rem;
+  .errorInput {
+    margin-left: 1.5rem;
     color: red;
     margin-top: 5px;
   }
 
   @media screen and (max-width: 750px) {
-    width:100%;
-  padding:40px;
-   border-radius: 8px;
+    width: 100%;
+    padding: 40px;
+    border-radius: 8px;
   }
- 
 `;

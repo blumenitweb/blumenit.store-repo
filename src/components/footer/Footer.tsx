@@ -100,7 +100,7 @@ const Footer: React.FC = () => {
                     <Image
                       mb="1.25rem"
                       width="100%"
-                      src={homeInfo[0]?.footer_logo}
+                      src={"/assets/images/brands/logo-light.png"}
                       alt="logo"
                     />
                   </a>
@@ -112,11 +112,11 @@ const Footer: React.FC = () => {
                 <Button
                   className="button-link"
                   variant="contained"
-                  // color="#23292D"
+                  color="#ffffff"
                   p="1rem 1.5rem"
                   mb="1.25rem"
                   borderRadius="40px"
-                  bg="#FED700"
+                  bg="#1E99F8"
                   // fontSize="15px"
                   // fontWeight="1000"
                   onClick={() => router.push("/about")}
@@ -499,6 +499,14 @@ const Footer: React.FC = () => {
           </FooterItem>
         </Container>
       </Box>
+      <div
+        style={{
+          height: 10,
+          marginTop: 10,
+          backgroundColor: "#F73F00",
+          width: "100%",
+        }}
+      />
     </FooterTop>
   );
 };

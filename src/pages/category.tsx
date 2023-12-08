@@ -2,7 +2,7 @@ import Box from "@component/Box";
 import IconButton from "@component/buttons/IconButton";
 import Card from "@component/Card";
 // import CarouselCard1 from "@component/carousel-cards/CarouselCard1";
- import Carousel from "@component/carousel/Carousel";
+import Carousel from "@component/carousel/Carousel";
 import FlexBox from "@component/FlexBox";
 import Grid from "@component/grid/Grid";
 import Hidden from "@component/hidden/Hidden";
@@ -13,7 +13,7 @@ import ProductCard9List from "@component/products/ProductCard9List";
 // import ProductFilterCard from "@component/products/ProductFilterCard";
 // import Select from "@component/Select";
 import Sidenav from "@component/sidenav/Sidenav";
-import { Paragraph, SemiSpan } from "@component/Typography";
+import { H1, Paragraph, SemiSpan } from "@component/Typography";
 import React, { useCallback, useState, useEffect } from "react";
 
 import type { GetServerSideProps, InferGetServerSidePropsType } from "next";
@@ -48,7 +48,7 @@ const ProductSearchResult = ({
   type,
   page,
   titleData,
- }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
+}: InferGetServerSidePropsType<typeof getServerSideProps>) => {
   const [filterOption, setFilterOption] = useState<any>([]);
   const dispatch = useDispatch();
   const { filteredProducts, count, loading } = useSelector(
@@ -124,7 +124,6 @@ const ProductSearchResult = ({
   );
   var pagecount = count && count / 20;
 
-
   return (
     <Box mt="-48px">
       {/* <ToastContainer containerId="g" draggable={false} /> */}
@@ -139,25 +138,24 @@ const ProductSearchResult = ({
           spacing="0px"
         >
           {titleData?.category_banner_data?.map((item: any, ind: any) => (
-             <StyledCarouselCard1CAT key={ind}>
-             <div
-             
-             className="image-holder"
-             style={{
-               backgroundImage: `url(${item?.file && item?.file})`,
-                // width: "100%",
-               // height: "320px",
-               // backgroundRepeat: "no-repeat",
-               // backgroundSize: "cover",
-               // backgroundPosition: "center",
-             }}
-             >
-               <div>
-               {/* <h1 className="title">{item?.item?.bold_text && item?.item?.bold_text}</h1> */}
-               <Typography color="white" mb="1.35rem" ml="30px">
-               {/* {item?.item?.small_text && item?.item?.small_text} */}
-               </Typography>
-               {/* <Button
+            <StyledCarouselCard1CAT key={ind}>
+              <div
+                className="image-holder"
+                style={{
+                  backgroundImage: `url(${item?.file && item?.file})`,
+                  // width: "100%",
+                  // height: "320px",
+                  // backgroundRepeat: "no-repeat",
+                  // backgroundSize: "cover",
+                  // backgroundPosition: "center",
+                }}
+              >
+                <div>
+                  {/* <h1 className="title">{item?.item?.bold_text && item?.item?.bold_text}</h1> */}
+                  <Typography color="white" mb="1.35rem" ml="30px">
+                    {/* {item?.item?.small_text && item?.item?.small_text} */}
+                  </Typography>
+                  {/* <Button
                  className="button-link"
                  variant="contained"
                  color="primary"
@@ -165,18 +163,16 @@ const ProductSearchResult = ({
                >
                  Visit Collections
                </Button> */}
-             </div>
-       
-             </div>
-             
-       
-             {/* <div className="image-holder">
+                </div>
+              </div>
+
+              {/* <div className="image-holder">
                <img
                  src="/assets/images/Header_poster.png"
                  alt="apple-watch-1"
                />
              </div> */}
-           </StyledCarouselCard1CAT>
+            </StyledCarouselCard1CAT>
           ))}
         </Carousel>
       )}
@@ -189,9 +185,9 @@ const ProductSearchResult = ({
         elevation={5}
         as={Card}
       >
-        <Paragraph fontSize={25} fontWeight={500}>
+        <H1 fontSize={25} fontWeight={500}>
           {titleData.title}
-        </Paragraph>
+        </H1>
         <FlexBox alignItems="center" flexWrap="wrap">
           {/* <Paragraph color="text.muted" mr="1rem">
             Show:
@@ -205,7 +201,7 @@ const ProductSearchResult = ({
           </Box> */}
 
           <Paragraph color="text.muted" mr="1rem">
-               Sort By :
+            Sort By :
           </Paragraph>
           <Box flex="1 1 0" mr="1.75rem" minWidth="150px">
             {/* <Select

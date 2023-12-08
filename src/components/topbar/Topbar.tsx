@@ -1,55 +1,23 @@
-import { API_BASE_URL } from "pages/api/hello";
-import React, { useEffect, useState } from "react";
-import { useDispatch } from "react-redux";
-import { useAppSelector } from "@redux/hooks";
-import { setHomeInfo } from "@redux/reducers/homeReducer";
-import Container from "../Container";
-import FlexBox from "../FlexBox";
-import Icon from "../icon/Icon";
-import Image from "../Image";
+import { FC, useEffect, useState } from "react";
 import Menu from "../Menu";
-import MenuItem from "../MenuItem";
 
-import styled from "styled-components";
-// import NavLink from "../nav-link/NavLink";
-import Typography, { Small } from "../Typography";
+import Icon from "../icon/Icon";
+import FlexBox from "../FlexBox";
+import NavLink from "../new-home-page/nav-link";
+import MenuItem from "../MenuItem";
+import Container from "../Container";
+import { Small } from "../Typography";
 import StyledTopbar from "./Topbar.style";
 
-const Topbar: React.FC = () => {
-  // const [currency, setCurrency] = useState(currencyList[0]);
+const Topbar: FC = () => {
+  const [currency, setCurrency] = useState(currencyList[0]);
   const [language, setLanguage] = useState(languageList[0]);
-  const dispatch = useDispatch();
-  const callApis = async () => {
-    try {
-      const [resCate] = await Promise.all([
-        fetch(`${API_BASE_URL}/topbar-data/`),
-      ]);
 
-      const data: any = await resCate.json();
-      dispatch(setHomeInfo(data?.single_row_data_serializer));
-    } catch (error) {
-      console.log(error);
-    }
-  };
+  const handleCurrencyClick = (curr: typeof currency) => () =>
+    setCurrency(curr);
 
-  useEffect(() => {
-    callApis();
-  }, []);
-
-  const userInfo = useAppSelector((state: any) => state.auth.userInfo);
-  const isLoggedIn = useAppSelector((state: any) => state.auth.isLoggedIn);
-  // const homeinfo = JSON.parse(localStorage.getItem("HomeInfo"));
-
-  // console.log(homeinfo);
-  const homeinfo = useAppSelector((state: any) => state.homeData.homeInfo);
-
-  // const handleCurrencyClick = (curr) => () => {
-  //   setCurrency(curr);
-  // };
-
-  const handleLanguageClick = (lang) => () => {
+  const handleLanguageClick = (lang: typeof language) => () =>
     setLanguage(lang);
-  };
 
   useEffect(() => {
     // get language from browser
@@ -60,102 +28,105 @@ const Topbar: React.FC = () => {
     <StyledTopbar>
       <Container
         display="flex"
-        className="topbarCallItem"
         justifyContent="space-between"
         alignItems="center"
-        height="99%"
+        height="100%"
       >
         <FlexBox className="topbar-left">
-          {/* <a href="/" className="logo">
-            <img src={homeinfo[0]?.header_logo} alt="logo" />
-          </a> */}
+          <div className="logo">
+            <img src="/assets/images/logo.png" alt="logo" />
+          </div>
 
-          {/* <FlexBox alignItems="center">
-            <img src="/assets/images/location3.png" height="13px" />
-            <span>Store Location</span>
-          </FlexBox> */}
+          <FlexBox alignItems="center">
+            <Icon size="14px">phone-call</Icon>
+            <span>+97143867794</span>
+          </FlexBox>
 
-          {userInfo && isLoggedIn && (
-            <a href="/orders">
-              <FlexBox alignItems="center" ml="20px" mt="13px" mr="20px">
-                <Icon size="14px">truck</Icon>
-                <span>Track Your Order</span>
-              </FlexBox>
-            </a>
-          )}
+          <FlexBox alignItems="center" ml="20px">
+            <Icon size="14px">mail</Icon>
+            <span>info@blumenit.com</span>
+          </FlexBox>
+        </FlexBox>
+
+        <FlexBox className="topbar-right" alignItems="center">
+          <NavLink className="link" href="/">
+            FAQ"s
+          </NavLink>
+
+          <NavLink className="link" href="/">
+            Need Help?
+          </NavLink>
+
           <Menu
             direction="right"
-             handler={
+            handler={
               <FlexBox
                 className="dropdown-handler"
                 alignItems="center"
                 height="40px"
                 mr="1.25rem"
-                cursor="pointer"
               >
-                <Image src={language.imgUrl} alt={language.title} />
+                {/* <Image src={language.imgUrl} alt={language.title} /> */}
                 <Small fontWeight="600">{language.title}</Small>
                 <Icon size="1rem">chevron-down</Icon>
               </FlexBox>
             }
           >
             {languageList.map((item) => (
-              <MenuItem  key={item.title} onClick={handleLanguageClick(item)}>
-                <Image
+              <MenuItem key={item.title} onClick={handleLanguageClick(item)}>
+                {/* <Image
                   src={item.imgUrl}
                   borderRadius="2px"
                   mr="0.5rem"
                   alt={item.title}
-                />
+                /> */}
                 <Small fontWeight="600">{item.title}</Small>
               </MenuItem>
             ))}
           </Menu>
-         
-        </FlexBox>
-        <Typography  className="topbarCall" >
-          <FlexBox  >
-            <img height="20px" src="/assets/images/call.png" alt="phone" />
 
-            <Span  className="callus CallBut">
-              {homeinfo && (
-                <a href= {`tel:${homeinfo[0]?.phone && homeinfo[0]?.phone}`}>{homeinfo[0]?.phone && homeinfo[0]?.phone}<span style={{visibility:"hidden"}}>23456</span></a>
-              )}
-            </Span>
-          </FlexBox>
-        </Typography>
+          <Menu
+            direction="right"
+            handler={
+              <FlexBox
+                className="dropdown-handler"
+                alignItems="center"
+                height="40px"
+              >
+                {/* <Image src={currency.imgUrl} alt={currency.title} /> */}
+                <Small fontWeight="600">{currency.title}</Small>
+                <Icon size="1rem">chevron-down</Icon>
+              </FlexBox>
+            }
+          >
+            {currencyList.map((item) => (
+              <MenuItem key={item.title} onClick={handleCurrencyClick(item)}>
+                {/* <Image
+                  src={item.imgUrl}
+                  borderRadius="2px"
+                  mr="0.5rem"
+                  alt={item.title}
+                /> */}
+                <Small fontWeight="600">{item.title}</Small>
+              </MenuItem>
+            ))}
+          </Menu>
+        </FlexBox>
       </Container>
     </StyledTopbar>
   );
 };
 
 const languageList = [
-  {
-    title: "EN",
-    imgUrl: "/assets/images/flags/usa.png",
-  },
-  {
-    title: "AED",
-    imgUrl: "/assets/images/flags/aed3.png",
-  },
+  { title: "English", imgUrl: "/assets/images/flags/usa.png" },
+  { title: "Arabic", imgUrl: "/assets/images/flags/bd.png" },
 ];
 
-// const currencyList = [
-//   {
-//     title: "AED",
-//     imgUrl: "/assets/images/flags/dubai.jpg",
-//   },
-// ];
+const currencyList = [
+  { title: "USD", imgUrl: "/assets/images/flags/usa.png" },
+  { title: "AED", imgUrl: "/assets/images/flags/uk.png" },
+  // { title: "BDT", imgUrl: "/assets/images/flags/bd.png" },
+  // { title: "INR", imgUrl: "/assets/images/flags/in.png" },
+];
 
-
-export const Span = styled.span`
-   font-size: 14px;
-    margin-left: 10px;
-
-    @media (max-width: 450px) {
-      font-size: 11px;
-      margin-left: 2px;
-
-
-`;
 export default Topbar;

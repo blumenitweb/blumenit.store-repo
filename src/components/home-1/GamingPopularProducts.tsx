@@ -12,7 +12,7 @@ import { useSelector } from "react-redux";
 import { useDispatch } from "react-redux";
 import { changeGamingPopularProducts } from "@redux/reducers/homeReducer";
 
-const GamingPopularProducts = ({ data,data2 }: { data: any ,data2:any}) => {
+const GamingPopularProducts = ({ data, data2 }: { data: any; data2: any }) => {
   var subData = data2?.slice(0, 8);
   const dispatch = useDispatch();
 
@@ -31,11 +31,10 @@ const GamingPopularProducts = ({ data,data2 }: { data: any ,data2:any}) => {
 
   const handleChangePopoularProduct = (item: CategoriesProps) => {
     dispatch(changeGamingPopularProducts(item.id));
-    
   };
   return (
-    <Container style={{marginTop:"40px"}}>
-      <Grid mb={5}  container spacing={7}>
+    <Container style={{ marginTop: "40px" }}>
+      <Grid mb={5} container spacing={7}>
         <Grid item sm={4} lg={4} xs={12}>
           <Paragraph fontSize={20} fontWeight={800}>
             Popular Products
@@ -43,7 +42,7 @@ const GamingPopularProducts = ({ data,data2 }: { data: any ,data2:any}) => {
         </Grid>
         <Grid item sm={8} lg={8} xs={12}>
           <CategoryItem>
-          <Category
+            <Category
               {...(selected === 0 && { style: { color: "#FF5B60" } })}
               onClick={() => dispatch(changeGamingPopularProducts(0))}
             >
@@ -52,7 +51,7 @@ const GamingPopularProducts = ({ data,data2 }: { data: any ,data2:any}) => {
 
             {subData?.slice(0.3).map((i) => (
               <Category
-                style={{ color: selected === i.id ? "#F26623" : null }}
+                style={{ color: selected === i.id ? "#F73F00" : null }}
                 onClick={() => handleChangePopoularProduct(i)}
                 // href={`category?id=${i.id}&type=cate&page=1`}
               >
@@ -70,32 +69,34 @@ const GamingPopularProducts = ({ data,data2 }: { data: any ,data2:any}) => {
       </Grid>
 
       <Box mt="1rem" mb="-0.25rem">
-      {data?.length > 0 ? (
-        <Carousel
-        totalSlides={data?.length}
-        visibleSlides={visibleSlides}
-        infinite={true}
-        autoPlay={data?.length > 5 ? true : false}
-        showArrow={true}
-        spacing="10px"
-      >
-          {data?.map((item) => (
-            <Box py="0.25rem" key={item.id.toString()}>
-              <HomeProductCard item={item} />
-            </Box>
-          ))}
-        </Carousel>
-      ) : (
-        <Typography style={{
-          textAlign: "center",
-          fontSize: "20px",
-          fontWeight: 600,
-          color: "#333E48",
-          margin: "50px",
-
-        }}>No Products Found</Typography>
-        
-      )}
+        {data?.length > 0 ? (
+          <Carousel
+            totalSlides={data?.length}
+            visibleSlides={visibleSlides}
+            infinite={true}
+            autoPlay={data?.length > 5 ? true : false}
+            showArrow={true}
+            spacing="10px"
+          >
+            {data?.map((item) => (
+              <Box py="0.25rem" key={item.id.toString()}>
+                <HomeProductCard item={item} />
+              </Box>
+            ))}
+          </Carousel>
+        ) : (
+          <Typography
+            style={{
+              textAlign: "center",
+              fontSize: "20px",
+              fontWeight: 600,
+              color: "#333E48",
+              margin: "50px",
+            }}
+          >
+            No Products Found
+          </Typography>
+        )}
       </Box>
     </Container>
   );

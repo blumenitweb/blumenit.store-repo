@@ -1,22 +1,11 @@
+import { getTheme } from "@utils/utils";
 import styled from "styled-components";
 
 const StyledTopbar = styled.div`
-  background-color: #E8E8E8;
-  color: black;
+  background: ${getTheme("colors.secondary.main")};
+  color: white;
   height: 40px;
   font-size: 12px;
-  width:100%;
-
-  .CallBut{
-    /* width:160px; */
-     
-  }
-
-  .CallBut span{
-    margin-left:12%;
-  }
-
- 
 
   .topbar-left {
     .logo {
@@ -24,14 +13,12 @@ const StyledTopbar = styled.div`
       img {
         display: block;
         height: 36px;
-        width: 160px;
       }
     }
     span {
       margin-left: 10px;
     }
     @media only screen and (max-width: 900px) {
-
       .logo {
         display: block;
       }
@@ -59,20 +46,10 @@ const StyledTopbar = styled.div`
     }
     @media only screen and (max-width: 900px) {
       .link {
-        display: block;
-      }
-      .callus{
-        marginLeft: "10px",
-        color: "#333E48",
-        fontSize: "10px",
+        display: none;
       }
     }
   }
-  
-
-
- 
-
 `;
 
 export default StyledTopbar;

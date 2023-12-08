@@ -25,7 +25,9 @@ const ProfileEditor = () => {
   if (!userInfo?.access_token) {
     token = userInfo?.data?.access_token;
   }
-  var userDetails: ProfileProps = JSON.parse(localStorage.getItem("userDetails1"));
+  var userDetails: ProfileProps = JSON.parse(
+    localStorage.getItem("userDetails1")
+  );
   useEffect(() => {
     if (!isLoggedIn) {
       router.push("/login");
@@ -36,57 +38,52 @@ const ProfileEditor = () => {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<any>(
-    {
-      defaultValues: {
-        name: userDetails?.name,
-        email: userDetails?.email,
-        phone: userDetails?.phone,
-        birth_date: userDetails?.birth_date,
-      },
-    }
-  );
+  } = useForm<any>({
+    defaultValues: {
+      name: userDetails?.name,
+      email: userDetails?.email,
+      phone: userDetails?.phone,
+      birth_date: userDetails?.birth_date,
+    },
+  });
 
   const onSubmit = (data: any) => {
     try {
-      data.others_info = [{
-        birth_date: data?.birth_date || null,
-      }]
+      data.others_info = [
+        {
+          birth_date: data?.birth_date || null,
+        },
+      ];
       fetch(`${API_BASE_URL}/customer/profile/${userDetails?.id}/`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
-          "Authorization": `Bearer ${token}`,
+          Authorization: `Bearer ${token}`,
         },
         body: JSON.stringify(data),
-      })
-        .then((res) => {
-          if (res.status === 401) {
-            toast.error("Your session has expired. Please login again");
-            setTimeout(() => {
-              dispatch(logoutAction());
-              router.push("/login");
-            }, 2000);
-          }
-          else if (res.status === 200) {
-            toast("Profile updated successfully", {
-              position: "top-right",
-              autoClose: 5000,
-              hideProgressBar: false,
-              closeOnClick: true,
-              pauseOnHover: true,
-              draggable: true,
-              progress: undefined,
-            });
-            setTimeout(() => router.push("/profile"), 3000);
-          } else {
-            toast.error("Profile update Failed");
-          }
+      }).then((res) => {
+        if (res.status === 401) {
+          toast.error("Your session has expired. Please login again");
+          setTimeout(() => {
+            dispatch(logoutAction());
+            router.push("/login");
+          }, 2000);
+        } else if (res.status === 200) {
+          toast("Profile updated successfully", {
+            position: "top-right",
+            autoClose: 5000,
+            hideProgressBar: false,
+            closeOnClick: true,
+            pauseOnHover: true,
+            draggable: true,
+            progress: undefined,
+          });
+          setTimeout(() => router.push("/profile"), 3000);
+        } else {
+          toast.error("Profile update Failed");
         }
-
-        )
-    }
-    catch (err) {
+      });
+    } catch (err) {
       console.log(err);
       toast("Profile update Failed", {
         style: {
@@ -101,9 +98,7 @@ const ProfileEditor = () => {
         progress: undefined,
       });
     }
-
   };
-
 
   return (
     <div>
@@ -149,7 +144,6 @@ const ProfileEditor = () => {
           </Hidden>
         </FlexBox> */}
 
-
         <form>
           <Box mb="30px">
             <Grid container horizontal_spacing={6} vertical_spacing={4}>
@@ -159,7 +153,6 @@ const ProfileEditor = () => {
                   defaultValue={userDetails?.name}
                   {...register("name")}
                 />
-
               </Grid>
               <Grid item md={6} xs={12}>
                 <Label>Phone Number</Label>
@@ -172,15 +165,19 @@ const ProfileEditor = () => {
                   })}
                 />
                 {errors?.phone?.type && errors?.phone?.type === "required" && (
-                  <p className="errorInput" style={{
-                    color: "#F85633",
-                  }}>Phone number is required</p>
+                  <p
+                    className="errorInput"
+                    style={{
+                      color: "#F85633",
+                    }}
+                  >
+                    Phone number is required
+                  </p>
                 )}
               </Grid>
               <Grid item md={6} xs={12}>
                 <Label>Email</Label>
                 <AddressInput
-
                   {...register("email", {
                     required: {
                       value: true,
@@ -189,56 +186,60 @@ const ProfileEditor = () => {
                   })}
                 />
                 {errors?.email?.type && errors?.email?.type === "required" && (
-                  <p className="errorInput" style={{
-                    color: "#F85633",
-                  }}>Email is required</p>
+                  <p
+                    className="errorInput"
+                    style={{
+                      color: "#F85633",
+                    }}
+                  >
+                    Email is required
+                  </p>
                 )}
               </Grid>
               <Grid item md={6} xs={12}>
                 <Label>Birth Date</Label>
-                <AddressInput
-                  type="date"
-                  {...register("birth_date")}
-                />
+                <AddressInput type="date" {...register("birth_date")} />
               </Grid>
             </Grid>
           </Box>
 
-          <Button type="submit" variant="contained" color="primary" onClick={handleSubmit(onSubmit)}>
+          <Button
+            type="submit"
+            variant="contained"
+            color="primary"
+            onClick={handleSubmit(onSubmit)}
+          >
             Save Changes
           </Button>
         </form>
-
       </Card1>
     </div>
   );
 };
 
-
 ProfileEditor.layout = DashboardLayout;
 
 export const AddressInput = styled.input`
-border-radius: 5px;
-border: 1px solid #DAE1E7;
-padding: 8px 12px;
-margin-bottom: 1 rem;
-width: 100%;
-height: 40.5px;
-outline: none;
-&:focus{
-  border-color: #F26623;
-}
-`
+  border-radius: 5px;
+  border: 1px solid #dae1e7;
+  padding: 8px 12px;
+  margin-bottom: 1 rem;
+  width: 100%;
+  height: 40.5px;
+  outline: none;
+  &:focus {
+    border-color: #f73f00;
+  }
+`;
 export const Label = styled.label`
- font-size:13px;
- font-weight:bold;
+  font-size: 13px;
+  font-weight: bold;
 
- .required:after {
-  color: #e32;
-  content: ' *';
-  display:inline;
-}
-
-`
+  .required:after {
+    color: #e32;
+    content: " *";
+    display: inline;
+  }
+`;
 
 export default ProfileEditor;

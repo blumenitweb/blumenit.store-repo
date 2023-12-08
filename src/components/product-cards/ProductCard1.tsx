@@ -32,11 +32,13 @@ const ProductCard1: React.FC<any> = (data) => {
   }, []);
   const dispatch = useDispatch();
   const real_price =
-    data?.offer_discount_price && data?.offer_discount_price_type === "percentage" || data?.offer_discount_price && data?.offer_discount_price_type === "%"
+    (data?.offer_discount_price &&
+      data?.offer_discount_price_type === "percentage") ||
+    (data?.offer_discount_price && data?.offer_discount_price_type === "%")
       ? (data.price - (data.price * data.offer_discount_price) / 100).toFixed(2)
       : data?.offer_discount_price && data?.offer_discount_price_type === "flat"
-        ? data.price - data.offer_discount_price
-        : data.price?.toFixed(2);
+      ? data.price - data.offer_discount_price
+      : data.price?.toFixed(2);
   const handleCartAmountChange = (amount) => {
     dispatch(
       changeCartAmount({
@@ -70,12 +72,18 @@ const ProductCard1: React.FC<any> = (data) => {
         qty: amount && amount,
         price: data?.price && data?.price,
         thumbnail: data?.thumbnail && data?.thumbnail,
-        availibility_upcoming_status: data?.availibility_upcoming_status && data?.availibility_upcoming_status,
+        availibility_upcoming_status:
+          data?.availibility_upcoming_status &&
+          data?.availibility_upcoming_status,
         id: data?.id && data?.id,
         slug: data?.slug && data?.slug,
         total_quantity: data?.total_quantity && data?.total_quantity,
-        discount_type: data?.offer_discount_price_type ? data?.offer_discount_price_type : null,
-        discount_amount: data?.offer_discount_price ? data?.offer_discount_price : null,
+        discount_type: data?.offer_discount_price_type
+          ? data?.offer_discount_price_type
+          : null,
+        discount_amount: data?.offer_discount_price
+          ? data?.offer_discount_price
+          : null,
         offer_product: data?.offer_discount_id ? data?.offer_discount_id : null,
         is_new: data?.is_new ? data?.is_new : null,
       })
@@ -106,46 +114,43 @@ const ProductCard1: React.FC<any> = (data) => {
 
   return (
     <StyledProductCard1>
-
       <Card>
-      <Pheader>
-              {data?.is_new ? (
-                <Chip
-                  position="absolute"
-                  bg="#3BB77E"
-                  color="primary.text"
-                  fontSize="10px"
-                  fontWeight="600"
-                  p="5px 10px"
-                  top="0px"
-                >
-                  New
-                </Chip>
-              ): (
-                <Chip>
-                   
-                </Chip>
-              )}
+        <Pheader>
+          {data?.is_new ? (
+            <Chip
+              position="absolute"
+              bg="#3BB77E"
+              color="primary.text"
+              fontSize="10px"
+              fontWeight="600"
+              p="5px 10px"
+              top="0px"
+            >
+              New
+            </Chip>
+          ) : (
+            <Chip></Chip>
+          )}
 
-              {data?.offer_discount_price && (
-                <Chip
-                  position="absolute"
-                  bg="#FF541F"
-                  color="primary.text"
-                  fontSize="10px"
-                  fontWeight="600"
-                  p="5px 10px"
-                  top="0px"
-                >
-                  {data?.offer_discount_price_type === "flat" &&
-                    data?.offer_discount_price_type}{" "}
-                  {data?.offer_discount_price}{" "}
-                  {data?.offer_discount_price_type !== "flat" &&
-                    data?.offer_discount_price_type}{" "}
-                  OFF
-                </Chip>
-              )}
-            </Pheader>
+          {data?.offer_discount_price && (
+            <Chip
+              position="absolute"
+              bg="#FF541F"
+              color="primary.text"
+              fontSize="10px"
+              fontWeight="600"
+              p="5px 10px"
+              top="0px"
+            >
+              {data?.offer_discount_price_type === "flat" &&
+                data?.offer_discount_price_type}{" "}
+              {data?.offer_discount_price}{" "}
+              {data?.offer_discount_price_type !== "flat" &&
+                data?.offer_discount_price_type}{" "}
+              OFF
+            </Chip>
+          )}
+        </Pheader>
         <div className="image-holder">
           <FlexBox mr={2} mt="16%" className="extra-icons">
             <Icon
@@ -153,8 +158,7 @@ const ProductCard1: React.FC<any> = (data) => {
               size="30px"
               variant="small"
               onClick={() => handleCompare()}
-              style={{cursor: "pointer"}}
-
+              style={{ cursor: "pointer" }}
             >
               compare
             </Icon>
@@ -163,8 +167,7 @@ const ProductCard1: React.FC<any> = (data) => {
               className="favorite-icon"
               size="30px"
               variant="small"
-              style={{cursor: "pointer"}}
-
+              style={{ cursor: "pointer" }}
               onClick={() => handleWishList(1)}
             >
               wish
@@ -174,23 +177,20 @@ const ProductCard1: React.FC<any> = (data) => {
 
         <FlexBox
           style={{
-            backgroundImage: `url(${data?.thumbnail
+            backgroundImage: `url(${
+              data?.thumbnail
                 ? data.thumbnail
                 : "/assets/images/placeholder.jpg"
-              })`,
+            })`,
             backgroundRepeat: "no-repeat",
             borderRadius: "6px",
             backgroundSize: "cover",
             backgroundPosition: "center",
-            margin : "20px 15px 15px 15px",
-            maxHeight:"225px",
-
+            margin: "20px 15px 15px 15px",
+            maxHeight: "225px",
           }}
         >
           <HeadLine>
-
-             
-
             {/* {data.in_house_product && (
               <Pheader>
                 <Chip
@@ -243,17 +243,26 @@ const ProductCard1: React.FC<any> = (data) => {
               )}
             </Wrapper>
             <AddtoCart>
-              <AddButton onClick={() => handleCartAmountChange(1)} 
-              disabled={data?.total_quantity <= 0 || data?.availibility_upcoming_status
-              
-              }>
-                { 
-                data?.availibility_upcoming_status?
-                <div style={{color:"#1cab8f"}}>Upcoming</div>
-                :data?.total_quantity <= 0 ? (<div style={{
-                  color: "red"
-                }}>Out of Stock</div>) : "Add to Cart"
+              <AddButton
+                onClick={() => handleCartAmountChange(1)}
+                disabled={
+                  data?.total_quantity <= 0 ||
+                  data?.availibility_upcoming_status
                 }
+              >
+                {data?.availibility_upcoming_status ? (
+                  <div style={{ color: "#1cab8f" }}>Upcoming</div>
+                ) : data?.total_quantity <= 0 ? (
+                  <div
+                    style={{
+                      color: "red",
+                    }}
+                  >
+                    Out of Stock
+                  </div>
+                ) : (
+                  "Add to Cart"
+                )}
               </AddButton>
               {/* <AddButton>Add To Card</AddButton> */}
             </AddtoCart>
@@ -292,20 +301,18 @@ export const Wrapper = styled.div`
 export const PriceBold = styled.span`
   font-weight: bold;
   font-size: 18px;
- 
 `;
 export const SubPrice = styled.p`
   color: #bdbdbd;
   font-size: 12px;
   margin-bottom: 15px;
-
 `;
 
 export const PriceColor = styled.p`
-color: #f26623;
-font-size: 18px;
-font-weight: regular;
-font-family: "Montserrat";
+  color: #f73f00;
+  font-size: 18px;
+  font-weight: regular;
+  font-family: "Montserrat";
 `;
 
 export const AddtoCart = styled.div`
@@ -313,17 +320,17 @@ export const AddtoCart = styled.div`
 `;
 
 export const AddButton = styled.button`
-width: 100%;
-padding: 8px;
-margin-bottom: 10px;
-border: none;
-color: #3648b8;
-background: #e2e5ec;
-hover-effect: true;
-cursor: pointer;
-font-size: 14px;
-font-weight: meidum;
-font-family: "Montserrat"; 
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 10px;
+  border: none;
+  color: #3648b8;
+  background: #e2e5ec;
+  hover-effect: true;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: meidum;
+  font-family: "Montserrat";
 `;
 
 export const Pwrapper = styled.div`
@@ -332,16 +339,16 @@ export const Pwrapper = styled.div`
 `;
 
 export const Ptitle = styled.p`
-margin: 8px 12px 8px 12px;
-font-size: 14px;
-height: 60px;
-font-family: "Montserrat";
-font-weight: medium;
-color: #000000;
-display: -webkit-box;
--webkit-line-clamp: 3;
--webkit-box-orient: vertical;  
-overflow: hidden;
+  margin: 8px 12px 8px 12px;
+  font-size: 14px;
+  height: 60px;
+  font-family: "Montserrat";
+  font-weight: medium;
+  color: #000000;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 `;
 
 export const Pheader = styled.div`

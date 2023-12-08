@@ -30,7 +30,9 @@ const HomeProductCard = ({ item, ...props }: { item: HomeProduct }) => {
   }, []);
   const dispatch = useDispatch();
   const real_price =
-    item?.offer_discount_price && item?.offer_discount_price_type === "percentage" || item?.offer_discount_price && item?.offer_discount_price_type === "%"
+    (item?.offer_discount_price &&
+      item?.offer_discount_price_type === "percentage") ||
+    (item?.offer_discount_price && item?.offer_discount_price_type === "%")
       ? (item.price - (item.price * item.offer_discount_price) / 100).toFixed(2)
       : item?.offer_discount_price && item?.offer_discount_price_type === "flat"
       ? item.price - item.offer_discount_price
@@ -69,13 +71,19 @@ const HomeProductCard = ({ item, ...props }: { item: HomeProduct }) => {
         qty: amount && amount,
         price: item?.price && item?.price,
         imgUrl: item?.thumbnail && item?.thumbnail,
-        availibility_upcoming_status: item?.availibility_upcoming_status && item?.availibility_upcoming_status,
+        availibility_upcoming_status:
+          item?.availibility_upcoming_status &&
+          item?.availibility_upcoming_status,
 
         id: item?.id && item?.id,
         slug: item?.slug && item?.slug,
         total_quantity: item?.total_quantity && item?.total_quantity,
-        discount_type: item?.offer_discount_price_type ? item?.offer_discount_price_type : null,
-        discount_amount: item?.offer_discount_price ? item?.offer_discount_price : null,
+        discount_type: item?.offer_discount_price_type
+          ? item?.offer_discount_price_type
+          : null,
+        discount_amount: item?.offer_discount_price
+          ? item?.offer_discount_price
+          : null,
         is_new: item?.is_new ? item?.is_new : null,
       })
     );
@@ -91,9 +99,7 @@ const HomeProductCard = ({ item, ...props }: { item: HomeProduct }) => {
   };
 
   const handleCompare = () => {
-    dispatch(
-      addToCompare(item && item?.id)
-    );
+    dispatch(addToCompare(item && item?.id));
     toast(`Added to compare`, {
       position: "top-right",
       autoClose: 5000,
@@ -105,52 +111,50 @@ const HomeProductCard = ({ item, ...props }: { item: HomeProduct }) => {
     });
   };
 
-
   return (
     <StyledProductCard1 {...props}>
-   
-       <Card style={{height:"300px"}}>
-       <Pheader>
-                {item?.is_new ? (
-                  <Chip
-                  position="absolute"
-                  bg="#3BB77E"
-                  color="primary.text"
-                  fontSize="10px"
-                  fontWeight="600"
-                  p="5px 10px"
-                  top="0px"
-                >
-                  New
-                </Chip>
-                ) : (
-                  <Chip></Chip>
-                )}
-                
-                {!!item.offer_discount_price && (
-                <Chip
-                  position="absolute"
-                  bg="#FF541F"
-                  color="primary.text"
-                  fontSize="10px"
-                  fontWeight="600"
-                  p="5px 10px"
-                  top="0px"
-                >
-                  {item.offer_discount_price_type === "flat" &&
-                    item.offer_discount_price_type}{" "}
-                  {item.offer_discount_price}{" "}
-                  {item.offer_discount_price_type !== "flat" && "%"} Off
-                </Chip>
-                )}
-              </Pheader>
+      <Card style={{ height: "300px" }}>
+        <Pheader>
+          {item?.is_new ? (
+            <Chip
+              position="absolute"
+              bg="#3BB77E"
+              color="primary.text"
+              fontSize="10px"
+              fontWeight="600"
+              p="5px 10px"
+              top="0px"
+            >
+              New
+            </Chip>
+          ) : (
+            <Chip></Chip>
+          )}
+
+          {!!item.offer_discount_price && (
+            <Chip
+              position="absolute"
+              bg="#FF541F"
+              color="primary.text"
+              fontSize="10px"
+              fontWeight="600"
+              p="5px 10px"
+              top="0px"
+            >
+              {item.offer_discount_price_type === "flat" &&
+                item.offer_discount_price_type}{" "}
+              {item.offer_discount_price}{" "}
+              {item.offer_discount_price_type !== "flat" && "%"} Off
+            </Chip>
+          )}
+        </Pheader>
         <div className="image-holder">
           <FlexBox mr={2} mt="16%" className="extra-icons">
             <Icon
               className="favorite-icon"
               size="30px"
-               variant="small"
-               style={{cursor: "pointer"}}
+              variant="small"
+              style={{ cursor: "pointer" }}
               onClick={() => handleCompare()}
             >
               compare
@@ -160,7 +164,7 @@ const HomeProductCard = ({ item, ...props }: { item: HomeProduct }) => {
               className="favorite-icon"
               size="30px"
               variant="small"
-              style={{cursor: "pointer"}}
+              style={{ cursor: "pointer" }}
               onClick={() => handleWishList(1)}
             >
               wish
@@ -175,15 +179,11 @@ const HomeProductCard = ({ item, ...props }: { item: HomeProduct }) => {
             borderRadius: "6px",
             backgroundSize: "cover",
             backgroundPosition: "center",
-            margin : "20px 15px 15px 15px",
-            maxHeight:"225px",
-        
+            margin: "20px 15px 15px 15px",
+            maxHeight: "225px",
           }}
         >
           <HeadLine>
-            
-              
-            
             {/* {item.in_house_product && (
               <Pheader>
                 <Chip
@@ -203,8 +203,8 @@ const HomeProductCard = ({ item, ...props }: { item: HomeProduct }) => {
           </HeadLine>
         </FlexBox>
       </Card>
-  
-       <div>
+
+      <div>
         <div>
           <div>
             <Pwrapper>
@@ -236,30 +236,34 @@ const HomeProductCard = ({ item, ...props }: { item: HomeProduct }) => {
               )}
             </Wrapper>
             <AddtoCart>
-              <AddButton onClick={() => handleCartAmountChange(1)} 
-              disabled={item?.total_quantity<=0
-              || item?.availibility_upcoming_status 
-              }>
-                {
-                  item?.availibility_upcoming_status?
-                  <div style={{color:"#1cab8f"}}>Upcoming</div>
-                  :
-                  item?.total_quantity<=0 ? (<div style={{
-                  color: "red"
-                }}>Out of Stock</div> ) : "Add to Cart" 
-
+              <AddButton
+                onClick={() => handleCartAmountChange(1)}
+                disabled={
+                  item?.total_quantity <= 0 ||
+                  item?.availibility_upcoming_status
                 }
-
-               
-               </AddButton>
-             </AddtoCart>
+              >
+                {item?.availibility_upcoming_status ? (
+                  <div style={{ color: "#1cab8f" }}>Upcoming</div>
+                ) : item?.total_quantity <= 0 ? (
+                  <div
+                    style={{
+                      color: "red",
+                    }}
+                  >
+                    Out of Stock
+                  </div>
+                ) : (
+                  "Add to Cart"
+                )}
+              </AddButton>
+            </AddtoCart>
           </div>
         </div>
       </div>
 
       <Modal open={open} onClose={toggleDialog}>
         <Card p="1rem" position="relative">
-       
           <Box
             position="absolute"
             top="0.75rem"
@@ -297,7 +301,7 @@ export const SubPrice = styled.p`
 `;
 
 export const PriceColor = styled.p`
-  color: #f26623;
+  color: #f73f00;
   font-size: 18px;
   font-weight: regular;
   font-family: "Montserrat";
@@ -319,7 +323,7 @@ export const AddButton = styled.button`
   cursor: pointer;
   font-size: 14px;
   font-weight: meidum;
-  font-family: "Montserrat";    
+  font-family: "Montserrat";
 `;
 
 export const Pwrapper = styled.div`
@@ -336,7 +340,7 @@ export const Ptitle = styled.p`
   color: #000000;
   display: -webkit-box;
   -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;  
+  -webkit-box-orient: vertical;
   overflow: hidden;
 `;
 

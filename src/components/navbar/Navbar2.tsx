@@ -8,7 +8,7 @@ import FlexBox from "../FlexBox";
 import Icon from "../icon/Icon";
 import NavLink from "../nav-link/NavLink";
 import { Span } from "../Typography";
-import {StyledNavbar} from "./NavbarStyle";
+import { StyledNavbar } from "./NavbarStyle";
 
 export interface NavbarProps {
   navListOpen?: boolean;

@@ -5,9 +5,9 @@ const StyledSearchBox = styled.div`
   position: relative;
   display: flex;
   align-items: center;
-   
-  .searchicon{
-     z-index: 1;
+
+  .searchicon {
+    z-index: 1;
   }
   .search-icon {
     position: absolute;
@@ -18,30 +18,29 @@ const StyledSearchBox = styled.div`
 
   .search-field {
     flex: 1 1 0;
- 
+
     height: 44px;
-    border-radius: 300px;
- 
+    border-radius: 3px;
+    /* border-color: #f73f00; */
   }
 
   .search-field1 {
     flex: 1 1 0;
- 
+
     height: 44px;
     border-radius: 300px;
- 
   }
   .search-button {
     position: absolute;
     height: 100%;
     right: 0px;
-    border-radius: 0 300px 300px 0;
+    border-radius: 0 3px 3px 0;
     padding-left: 25px;
     padding-right: 25px;
     cursor: pointer;
     border: 0;
     color: white;
-    background-color: #1CAB8F;
+    background-color: #f73f00;
     z-index: 1;
   }
   .search-button1 {
@@ -56,7 +55,7 @@ const StyledSearchBox = styled.div`
     cursor: pointer;
     border: 0;
     color: white;
-    background-color: #39B54A;
+    background-color: #f73f00;
   }
   .category-dropdown {
     position: absolute;
@@ -78,35 +77,28 @@ const StyledSearchBox = styled.div`
     display: none;
   }
 
-
   @media only screen and (max-width: 400px) {
-    .search-button{
+    .search-button {
       border-radius: 0 100px 100px 0;
       padding: 0px;
-       margin-right: -15px;
-       height: 40px;
-       padding-top: 5px;
+      margin-right: -15px;
+      height: 40px;
+      padding-top: 5px;
       padding-right: 50px;
-      }
+    }
 
-    .search-field{
+    .search-field {
       width: 150px !important;
       font-size: 12px;
       margin-left: -20px;
       margin-right: 20px;
     }
 
-
-    .search-field1{
-       font-size: 12px;
-       margin-right: 20px;
+    .search-field1 {
+      font-size: 12px;
+      margin-right: 20px;
     }
-
-
   }
-
-
-
 
   @media only screen and (max-width: 900px) {
     .category-dropdown {
@@ -118,7 +110,6 @@ const StyledSearchBox = styled.div`
     .search-field {
       height: 40px;
       border-radius: 300px;
-       
     }
     .search-button {
       padding-left: 1.25rem;

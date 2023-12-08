@@ -1,4 +1,3 @@
-
 import NextImage from "next/image";
 import React, { useEffect, useState } from "react";
 import Box from "../Box";
@@ -10,6 +9,7 @@ import Hidden from "../hidden/Hidden";
 import ProductCard1 from "../product-cards/ProductCard1";
 import Typography from "../Typography";
 import StyledProductCategory from "./ProductCategoryStyle";
+import ProductCard19 from "@component/product-cards/ProductCard19";
 
 const Section9: React.FC = () => {
   const productDatabase = [
@@ -31,7 +31,7 @@ const Section9: React.FC = () => {
       discount_type: null,
       discount_amount: 25,
     },
-  ]
+  ];
   const [type, setType] = useState("shops");
   const [selected, setSelected] = useState("");
   const [list, setList] = useState([]);
@@ -122,7 +122,7 @@ const Section9: React.FC = () => {
           <Grid container spacing={6}>
             {productDatabase.slice(95, 104).map((item, ind) => (
               <Grid item lg={4} sm={6} xs={12} key={ind}>
-                <ProductCard1 {...item} />
+                <ProductCard19 {...item} />
               </Grid>
             ))}
           </Grid>
