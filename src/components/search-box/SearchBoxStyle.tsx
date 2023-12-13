@@ -108,8 +108,9 @@ const StyledSearchBox = styled.div`
       left: 1rem;
     }
     .search-field {
+      font-size: 12px;
       height: 40px;
-      border-radius: 300px;
+      border-radius: 3px;
     }
     .search-button {
       padding-left: 1.25rem;

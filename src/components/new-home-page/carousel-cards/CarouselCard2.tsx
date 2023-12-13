@@ -17,21 +17,17 @@ const CardWrapper = styled(Box)<{ img: string; mode: string }>(
     backgroundColor: mode === "dark" ? "#000" : "#fff",
     color: mode === "light" ? theme.colors.secondary.main : "#fff",
     [`@media(max-width: ${deviceSize.md}px)`]: {
-      padding: 24,
-      textAlign: "center",
-      backgroundImage: "none",
-      justifyContent: "center",
+      // padding: 0,
+      // textAlign: "center",
+      // backgroundImage: "none",
+      minHeight: 200,
+      objectFit: "contain",
+      backgroundSize: "100% 100%",
+      backgroundColor: "transparent",
+      // justifyContent: "center",
     },
   })
 );
-
-const ContentWrapper = styled(Box)({
-  paddingLeft: "5rem",
-  [`@media(max-width: ${deviceSize.md}px)`]: {
-    paddingLeft: 0,
-    "& button": { margin: "auto" },
-  },
-});
 
 // ===============================================================
 type CarouselCard2Props = {
@@ -43,42 +39,11 @@ type CarouselCard2Props = {
 // ===============================================================
 
 const CarouselCard2: FC<CarouselCard2Props> = ({
-  title,
   bgImage,
-  subTitle,
+
   mode = "dark",
 }) => {
-  return (
-    <CardWrapper img={bgImage as string} mode={mode}>
-      <ContentWrapper>
-        <H4
-          mb={1}
-          lineHeight={1}
-          fontWeight={400}
-          textTransform="uppercase"
-          fontSize={30}
-        >
-          {title}
-        </H4>
-
-        <H1 fontSize={60} lineHeight={1} textTransform="uppercase">
-          {title}
-        </H1>
-
-        {/* <H4 fontSize={30} lineHeight={1} mt=".75rem" textTransform="uppercase">
-          SALE UP TO <Span color="primary.main">{discount}% OFF</Span>
-        </H4> */}
-
-        <Paragraph fontSize={18} mb="2rem">
-          {subTitle}
-        </Paragraph>
-
-        {/* <Button variant="contained" color="primary">
-          Shop Now
-        </Button> */}
-      </ContentWrapper>
-    </CardWrapper>
-  );
+  return <CardWrapper img={bgImage as string} mode={mode}></CardWrapper>;
 };
 
 export default CarouselCard2;

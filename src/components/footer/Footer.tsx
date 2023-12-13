@@ -88,7 +88,7 @@ const Footer: React.FC = () => {
   };
 
   return (
-    <FooterTop>
+    <FooterTop style={{ overflowX: "hidden" }}>
       {/* <ToastContainer containerId="subscribetoastid" /> */}
       <Box bg="#0F3460">
         <Container p="1rem" color="white">

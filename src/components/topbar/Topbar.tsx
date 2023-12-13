@@ -34,7 +34,7 @@ const Topbar: FC = () => {
       >
         <FlexBox className="topbar-left">
           <div className="logo">
-            <img src="/assets/images/logo.png" alt="logo" />
+            <img src="/assets/images/brands/logo.png" alt="logo" />
           </div>
 
           <FlexBox alignItems="center">
