@@ -11,7 +11,7 @@ const BadgeContainer = styled.div`
 
 const StyledBadge = styled.span`
   background: #ffe1e6;
-  color: #e94560;
+  color: #F73F00;
   padding: 1px 5px;
   font-size: 11px;
   border-radius: 6px;

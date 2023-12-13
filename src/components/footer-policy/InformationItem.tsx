@@ -3,14 +3,14 @@ import Spinner from "@component/Spinner";
 import Card from "@component/Card";
 import Typography from "../Typography";
 import styled from "styled-components";
-import { useRouter } from "next/router";
+// import { useRouter } from "next/router";
 import { API_BASE_URL } from "pages/api/hello";
  const InformationItem: React.FC = () => {
 
   const [information, setInformation] = useState<any>({});
   const [loading, setLoading] = useState(true);
 
-    const router = useRouter();
+    // const router = useRouter();
     // const { id } = router.query;
 
     

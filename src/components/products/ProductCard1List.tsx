@@ -3,7 +3,8 @@ import { useSelector } from "react-redux";
 
 import { selectFilteredProducts } from "@redux/reducers/filteredProducts";
 import Grid from "../grid/Grid";
-import ProductCard1 from "../product-cards/ProductCard1";
+
+import ProductCard19 from "@component/product-cards/ProductCard19";
 
 export interface ProductCard1ListProps {}
 
@@ -20,7 +21,7 @@ const ProductCard1List: React.FC<any> = () => {
       <Grid container spacing={6}>
         {filteredProducts?.map((item, ind) => (
           <Grid item lg={4} sm={6} xs={12} key={ind}>
-            <ProductCard1 {...item} />
+            <ProductCard19 {...item} />
           </Grid>
         ))}
       </Grid>

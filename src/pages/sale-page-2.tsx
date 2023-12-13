@@ -7,6 +7,7 @@ import SaleLayout2 from "../components/layout/SaleLayout2";
 import Pagination from "../components/pagination/Pagination";
 import ProductCard1 from "../components/product-cards/ProductCard1";
 import { SemiSpan } from "../components/Typography";
+import ProductCard19 from "@component/product-cards/ProductCard19";
 
 const SalePage2 = () => {
   const productPerPage = 28;
@@ -41,7 +42,7 @@ const SalePage2 = () => {
       <Grid container spacing={6}>
         {productList.map((item, ind) => (
           <Grid item lg={3} md={4} sm={6} xs={12} key={ind}>
-            <ProductCard1 {...item} />
+            <ProductCard19 {...item} />
           </Grid>
         ))}
       </Grid>

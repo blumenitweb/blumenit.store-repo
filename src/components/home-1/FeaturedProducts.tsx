@@ -22,19 +22,28 @@ const FeaturedProducts = ({ data }: { data: HomeProduct[] }) => {
       <FlexBox>
         <Box flex="1 1 0" minWidth="0px">
           <div style={{ textAlign: "center" }}>
-            <Paragraph
-              fontSize={25}
-              fontWeight={800}
-              color="#333E48"
-              mb="40px"
-              className="featureHEader"
+            <h2
+              style={{
+                fontSize: "25px",
+                fontWeight: "bold",
+                margin: 0,
+                padding: 0,
+              }}
+              // className="featureHEader"
             >
               Featured Products
-            </Paragraph>
+            </h2>
           </div>
           <Grid container spacing={3}>
             {data?.map((item) => (
-              <Grid item lg={2.4} md={3} sm={6} xs={12} key={item.id.toString()}>
+              <Grid
+                item
+                lg={2.4}
+                md={3}
+                sm={6}
+                xs={12}
+                key={item.id.toString()}
+              >
                 <HomeProductCard item={item} />
               </Grid>
             ))}

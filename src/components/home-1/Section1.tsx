@@ -44,7 +44,6 @@ const Section1: React.FC<Props> = ({ className, data, data2, data3 }) => {
   const [option2, setOption2] = React.useState<any>(null);
   console.log(option1?.value?.id, option2?.value?.id);
 
-
   const colourOptions = compares?.map((item: any) => {
     return {
       value: item,
@@ -80,39 +79,34 @@ const Section1: React.FC<Props> = ({ className, data, data2, data3 }) => {
     }
   };
 
-
-
   const customStyles = {
     control: (base, state) => ({
       ...base,
-      background: 'white',
+      background: "white",
       // border: `1px solid ${state.isFocused ? '#666' : '#e5e5e5'}`,
-      boxShadow: 'none',
-      '&:hover': {
-        border: `1px solid ${state.isFocused ? '#666' : '#e5e5e5'}`,
+      boxShadow: "none",
+      "&:hover": {
+        border: `1px solid ${state.isFocused ? "#666" : "#e5e5e5"}`,
       },
 
+      borderRadius: "5px",
+      height: "24px",
+      minHeight: "24px",
 
-      borderRadius: '5px',
-      height: '24px',
-      minHeight: '24px',
-
-      '@media (max-width: 768px)': {
-        height: '32px',
-        minHeight: '32px', // increase the height on screens wider than 768px
+      "@media (max-width: 768px)": {
+        height: "32px",
+        minHeight: "32px", // increase the height on screens wider than 768px
       },
 
-      '@media (max-width: 400px)': {
-        height: '22px',
-        minHeight: '22px', // increase the height on screens wider than 768px
+      "@media (max-width: 400px)": {
+        height: "22px",
+        minHeight: "22px", // increase the height on screens wider than 768px
       },
 
-
-
-      padding: '0px 10px',
-      fontSize: '14px',
-      color: '#333',
-      '&:focus': {
+      padding: "0px 10px",
+      fontSize: "14px",
+      color: "#333",
+      "&:focus": {
         // border: `1px solid ${state.isFocused ? '#666' : '#e5e5e5'}`,
       },
     }),
@@ -123,45 +117,41 @@ const Section1: React.FC<Props> = ({ className, data, data2, data3 }) => {
     }),
     placeholder: (base) => ({
       ...base,
-      color: '#a0a0a0',
-      fontSize: '12px',
+      color: "#a0a0a0",
+      fontSize: "12px",
       width: "105%",
 
-      whiteSpace: 'nowrap', // prevent text from wrapping
-      textOverflow: 'ellipsis', // display ellipsis for truncated text
-      overflow: 'hidden',
-
+      whiteSpace: "nowrap", // prevent text from wrapping
+      textOverflow: "ellipsis", // display ellipsis for truncated text
+      overflow: "hidden",
     }),
-
-
 
     dropdownIndicator: (provided) => ({
       ...provided,
       // color: '#999',
       // cursor: 'pointer',
       // marginTop: '-4px',
-      display: 'none', // remove the dropdown indicator
-
-
+      display: "none", // remove the dropdown indicator
     }),
 
     indicatorSeparator: (provided) => ({
       ...provided,
-      display: 'none', // remove the separator
+      display: "none", // remove the separator
     }),
   };
 
-
   const SearchIcon = () => {
     return (
-      <div style={{ display: 'flex', alignItems: 'center', paddingLeft: '5px' }}>
+      <div
+        style={{ display: "flex", alignItems: "center", paddingLeft: "5px" }}
+      >
         <FaSearch size={12} />
       </div>
     );
   };
 
   return (
-    <Fragment  >
+    <Fragment>
       <StyledSection1 className={className}>
         <Navbar navListOpen={true} />
         <Box>
@@ -169,7 +159,6 @@ const Section1: React.FC<Props> = ({ className, data, data2, data3 }) => {
             {data && (
               <Carousel
                 interval={5000}
-
                 totalSlides={data?.length}
                 visibleSlides={1}
                 infinite={true}
@@ -184,84 +173,97 @@ const Section1: React.FC<Props> = ({ className, data, data2, data3 }) => {
               </Carousel>
             )}
 
-
-            <Typography className="banner4" >
-
+            <Typography className="banner4">
               <Grid container spacing={2}>
                 <Grid item lg={3} md={4} sm={6} xs={6}>
-                  <Typography  >
-
+                  <Typography>
                     <Carousel
                       interval={3000}
-
                       totalSlides={data3?.length}
                       visibleSlides={1}
                       autoPlay={true}
                       showDots={false}
-
                       showArrow={false}
                     >
                       {data3.map((item: any, ind: any) => (
-                        <a href={item?.image_url} target="_blank" key={ind} style={{
-                          cursor: "pointer",
-                        }} >
+                        <a
+                          href={item?.image_url}
+                          target="_blank"
+                          key={ind}
+                          style={{
+                            cursor: "pointer",
+                          }}
+                        >
                           <img
-                            style={{ maxWidth: "100%", }}
+                            style={{ maxWidth: "100%" }}
                             key={ind}
-                            src={item ? item?.image : "/assets/images/poster2.png"}
+                            src={
+                              item ? item?.image : "/assets/images/poster2.png"
+                            }
                           />
                         </a>
                       ))}
                     </Carousel>
-
                   </Typography>
-
                 </Grid>
 
                 <Grid item lg={3} md={4} sm={6} xs={6}>
-                  <Typography   >
-                    <a href={data2[0]?.image_url} style={{
-                      cursor: "pointer",
-                    }}
+                  <Typography>
+                    <a
+                      href={data2[0]?.image_url}
+                      style={{
+                        cursor: "pointer",
+                      }}
                     >
                       <img
-                        src={data2 ? data2[0]?.image : "/assets/images/poster2.png"}
-                        style={{ maxWidth: "100%", }}
+                        src={
+                          data2 ? data2[0]?.image : "/assets/images/poster2.png"
+                        }
+                        style={{ maxWidth: "100%" }}
                       />
                     </a>
                   </Typography>
-
                 </Grid>
 
                 <Grid item lg={3} md={4} sm={6} xs={6}>
-                  <Typography >
-                    <a href={data2[1]?.image_url} style={{
-                      cursor: "pointer",
-                    }}
+                  <Typography>
+                    <a
+                      href={data2[1]?.image_url}
+                      style={{
+                        cursor: "pointer",
+                      }}
                     >
                       <img
-                        src={data2 ? data2[1]?.image : "/assets/images/poster2.png"}
-                        style={{ maxWidth: "100%", }}
+                        src={
+                          data2 ? data2[1]?.image : "/assets/images/poster2.png"
+                        }
+                        style={{ maxWidth: "100%" }}
                       />
                     </a>
                   </Typography>
-
                 </Grid>
 
                 <Grid item lg={3} md={4} sm={6} xs={6}>
                   <Typography className="bannerImg">
                     <div className="compareitem" style={{ maxWidth: "100%" }}>
-                      <Compare     >
-                        <Paragraph fontSize={14} paddingBottom="2px" fontWeight={800}  >
+                      <Compare>
+                        <Paragraph
+                          fontSize={14}
+                          paddingBottom="2px"
+                          fontWeight={800}
+                        >
                           Compare Products
                         </Paragraph>
-                        <Paragraph className="chooseComp" fontSize={12} fontWeight={400} paddingBottom="2px" >
+                        <Paragraph
+                          className="chooseComp"
+                          fontSize={12}
+                          fontWeight={400}
+                          paddingBottom="2px"
+                        >
                           Choose Two Products to Compare
                         </Paragraph>
 
-
                         <StyledSearchBox>
-
                           <div
                             style={{
                               alignItems: "center",
@@ -269,11 +271,9 @@ const Section1: React.FC<Props> = ({ className, data, data2, data3 }) => {
                               marginLeft: "10%",
                               marginBottom: "2px",
                               width: "80%",
-
                             }}
                           >
                             {compares.length > 0 ? (
-
                               <AsyncSelect
                                 value={option1}
                                 onChange={(e) => setOption1(e)}
@@ -288,21 +288,14 @@ const Section1: React.FC<Props> = ({ className, data, data2, data3 }) => {
                                 }}
                                 styles={customStyles}
                               />
-
-
-
-
-
                             ) : (
                               <CenteredDiv>
                                 <Spinner />
                               </CenteredDiv>
                             )}
                           </div>
-
                         </StyledSearchBox>
                         <StyledSearchBox>
-
                           <div
                             style={{
                               alignItems: "center",
@@ -313,8 +306,6 @@ const Section1: React.FC<Props> = ({ className, data, data2, data3 }) => {
                             }}
                           >
                             {compares.length > 0 ? (
-
-
                               <AsyncSelect
                                 value={option2}
                                 onChange={(e) => setOption2(e)}
@@ -329,15 +320,12 @@ const Section1: React.FC<Props> = ({ className, data, data2, data3 }) => {
                                 }}
                                 styles={customStyles}
                               />
-
-
                             ) : (
                               <CenteredDiv>
                                 <Spinner />
                               </CenteredDiv>
                             )}
                           </div>
-
                         </StyledSearchBox>
                         <CompareButton onClick={compareHandler}>
                           View Comparison
@@ -345,31 +333,9 @@ const Section1: React.FC<Props> = ({ className, data, data2, data3 }) => {
                       </Compare>
                     </div>
                   </Typography>
-
                 </Grid>
-
               </Grid>
-
-
-
-
             </Typography>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
             {/* < >
               <Typography className="banner4"   >
@@ -530,7 +496,7 @@ export const Compare = styled.div`
 export const CompareButton = styled.button`
   width: 80%;
   font-size: 12px;
-  background-color: #f26623;
+  background-color: #f73f00;
   border: none;
   border-radius: 5px;
   padding: 5px;
@@ -542,9 +508,6 @@ export const CompareButton = styled.button`
 
   @media (max-width: 375px) {
     padding: 2px;
-
-
-
   }
 `;
 

@@ -19,7 +19,7 @@ const AddressEditor = () => {
   var addressDetails = JSON.parse(localStorage.getItem("addressDetails1"));
   const userInfo = useAppSelector((state: any) => state.auth.userInfo);
   var token = userInfo?.access_token;
-  if(!userInfo?.access_token){
+  if (!userInfo?.access_token) {
     token = userInfo?.data?.access_token;
   }
   const onSubmit = (data: any) => {
@@ -27,7 +27,7 @@ const AddressEditor = () => {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
-        "Authorization": `Bearer ${token}`,
+        Authorization: `Bearer ${token}`,
       },
       body: JSON.stringify(data),
     })
@@ -43,10 +43,9 @@ const AddressEditor = () => {
           progress: undefined,
         });
         localStorage.removeItem("addressDetails1");
-          
-          setTimeout(() => router.push("/address"), 3000);
-      }
-      )
+
+        setTimeout(() => router.push("/address"), 3000);
+      })
       .catch((err) => {
         console.log(err);
         toast("Address update Failed", {
@@ -61,26 +60,21 @@ const AddressEditor = () => {
           draggable: true,
           progress: undefined,
         });
-      }
-      );
+      });
   };
 
   const {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<ShippingAddressProps>(
-    {
-      defaultValues: {
-        name: addressDetails?.name,
-        address: addressDetails?.address,
-        phone: addressDetails?.phone,
-      },
-    }
-  );
-  
+  } = useForm<ShippingAddressProps>({
+    defaultValues: {
+      name: addressDetails?.name,
+      address: addressDetails?.address,
+      phone: addressDetails?.phone,
+    },
+  });
 
-    
   return (
     <div>
       {/* <><ToastContainer containerId="a" draggable={false} /></> */}
@@ -97,72 +91,85 @@ const AddressEditor = () => {
       />
 
       <Card1>
-        
-            <form>
-              <Box mb="30px">
-                <Grid container horizontal_spacing={6} vertical_spacing={4}>
-                  <Grid item md={6} xs={12}>
-                    <Label>Full Name</Label>
-                    <AddressInput
-                     
-                      {...register("name", {
-                        required: {
-                          value: true,
-                          message: "Full Name is required",
-                        },
-                      })}
-                    />
-                    {errors?.name?.type && errors?.name?.type === "required" && (
-                      <p className="errorInput" style={{
+        <form>
+          <Box mb="30px">
+            <Grid container horizontal_spacing={6} vertical_spacing={4}>
+              <Grid item md={6} xs={12}>
+                <Label>Full Name</Label>
+                <AddressInput
+                  {...register("name", {
+                    required: {
+                      value: true,
+                      message: "Full Name is required",
+                    },
+                  })}
+                />
+                {errors?.name?.type && errors?.name?.type === "required" && (
+                  <p
+                    className="errorInput"
+                    style={{
+                      color: "#F85633",
+                    }}
+                  >
+                    {errors?.name?.message}
+                  </p>
+                )}
+              </Grid>
+              <Grid item md={6} xs={12}>
+                <Label>Address</Label>
+                <AddressInput
+                  {...register("address", {
+                    required: {
+                      value: true,
+                      message: "Address is required",
+                    },
+                  })}
+                />
+                {errors?.address?.type &&
+                  errors?.address?.type === "required" && (
+                    <p
+                      className="errorInput"
+                      style={{
                         color: "#F85633",
-                      }}>{errors?.name?.message}</p>
-                    )}
+                      }}
+                    >
+                      {errors?.address?.message}
+                    </p>
+                  )}
+              </Grid>
+              <Grid item md={6} xs={12}>
+                <Label>Phone Number</Label>
+                <AddressInput
+                  {...register("phone", {
+                    required: {
+                      value: true,
+                      message: "phone is required",
+                    },
+                  })}
+                />
+                {errors?.phone?.type && errors?.phone?.type === "required" && (
+                  <p
+                    className="errorInput"
+                    style={{
+                      color: "#F85633",
+                    }}
+                  >
+                    {errors?.phone?.message}
+                  </p>
+                )}
+              </Grid>
+            </Grid>
+          </Box>
 
-
-                  </Grid>
-                  <Grid item md={6} xs={12}>
-                    <Label>Address</Label>
-                    <AddressInput
-                     
-                      {...register("address", {
-                        required: {
-                          value: true,
-                          message: "Address is required",
-                        },
-                      })}
-                    />
-                    {errors?.address?.type && errors?.address?.type === "required" && (
-                      <p className="errorInput" style={{
-                        color: "#F85633",
-                      }}>{errors?.address?.message}</p>
-                    )}
-                  </Grid>
-                  <Grid item md={6} xs={12}>
-                    <Label>Phone Number</Label>
-                    <AddressInput
-                     
-                      {...register("phone", {
-                        required: {
-                          value: true,
-                          message: "phone is required",
-                        },
-                      })}
-                    />
-                    {errors?.phone?.type && errors?.phone?.type === "required" && (
-                      <p className="errorInput" style={{
-                        color: "#F85633",
-                      }}>{errors?.phone?.message}</p>
-                    )}
-                    
-                  </Grid>
-                </Grid>
-              </Box>
-
-              <Button type="submit" variant="contained" color="primary" onClick={handleSubmit(onSubmit)}>
-                Save Changes
-              </Button>
-            </form>
-       
+          <Button
+            type="submit"
+            variant="contained"
+            color="primary"
+            onClick={handleSubmit(onSubmit)}
+          >
+            Save Changes
+          </Button>
+        </form>
       </Card1>
     </div>
   );
@@ -171,27 +178,26 @@ const AddressEditor = () => {
 AddressEditor.layout = DashboardLayout;
 
 export const AddressInput = styled.input`
-border-radius: 5px;
-border: 1px solid #DAE1E7;
-padding: 8px 12px;
-margin-bottom: 1 rem;
-width: 100%;
-height: 40.5px;
-outline: none;
-&:focus{
-  border-color: #F26623;
-}
-`
+  border-radius: 5px;
+  border: 1px solid #dae1e7;
+  padding: 8px 12px;
+  margin-bottom: 1 rem;
+  width: 100%;
+  height: 40.5px;
+  outline: none;
+  &:focus {
+    border-color: #f73f00;
+  }
+`;
 export const Label = styled.label`
- font-size:13px;
- font-weight:bold;
+  font-size: 13px;
+  font-weight: bold;
 
- .required:after {
-  color: #e32;
-  content: ' *';
-  display:inline;
-}
-
-`
+  .required:after {
+    color: #e32;
+    content: " *";
+    display: inline;
+  }
+`;
 
 export default AddressEditor;

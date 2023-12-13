@@ -8,6 +8,7 @@ import SaleLayout1 from "@component/layout/SaleLayout1";
 import SaleNavbar from "@component/navbar/SaleNavbar";
 import Pagination from "@component/pagination/Pagination";
 import ProductCard1 from "@component/product-cards/ProductCard1";
+import ProductCard19 from "@component/product-cards/ProductCard19";
 import Sticky from "@component/sticky/Sticky";
 import { H1, H5, SemiSpan } from "@component/Typography";
 import productDB from "@data/product-database";
@@ -125,7 +126,7 @@ const SalePage1 = () => {
       <Grid container spacing={6}>
         {productList.map((item, ind) => (
           <Grid item lg={3} md={4} sm={6} xs={12} key={ind}>
-            <ProductCard1 {...item} />
+            <ProductCard19 {...item} />
           </Grid>
         ))}
       </Grid>

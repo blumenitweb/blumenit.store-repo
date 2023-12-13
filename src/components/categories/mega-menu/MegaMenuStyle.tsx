@@ -2,23 +2,19 @@ import styled from "styled-components";
 import { getTheme } from "../../../utils/utils";
 
 export const StyledMegaMenu1 = styled.div`
-
   display: none;
   position: absolute;
   left: 96%;
-  
-  
+
   right: auto;
   top: 0;
   z-index: 99;
 
-  .catTitle{
+  .catTitle {
     font-size: 16px;
     font-weight: 600;
-     width: 300px;
-    border-bottom: 2px solid #f26623;
- 
-
+    width: 300px;
+    border-bottom: 2px solid #f73f00;
   }
 
   .title-link,
@@ -40,7 +36,6 @@ export const StyledMegaMenu1 = styled.div`
     background-color: ${getTheme("colors.body.paper")};
     box-shadow: ${getTheme("shadows.6")};
     transition: all 250ms ease-in-out;
-    
   }
 `;
 

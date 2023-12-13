@@ -10,7 +10,7 @@ import FlexBox from "../FlexBox";
 import Grid from "../grid/Grid";
 import Icon from "../icon/Icon";
 import Rating from "../rating/Rating";
-import Typography, { H2, H6, SemiSpan, Small } from "../Typography";
+import Typography, { H1, H2, H6, SemiSpan, Small } from "../Typography";
 import Divider from "@component/Divider";
 import { Chip } from "../Chip";
 import Radio from "../radio/Radio";
@@ -226,9 +226,9 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
 
         <Grid item md={6} xs={12} alignItems="center">
           <Divider bg="gray.300" mb="0.5rem" />
-          <H6 width="85%" mb="0.5rem" fontSize="20px">
+          <H1 width="85%" mb="0.5rem" fontSize="20px">
             {product?.short_description}
-          </H6>
+          </H1>
           <FlexBox justifyContent="space-between">
             <Typography fontSize="16px" mt="0.5rem">
               <Customspan>Brand:</Customspan> {product?.brand?.title}

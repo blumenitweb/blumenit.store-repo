@@ -2,7 +2,7 @@ import styled from "styled-components";
 import { getTheme } from "../../../utils/utils";
 
 export const StyledCategoryMenuItem = styled.div`
-   .category-dropdown-link {
+  .category-dropdown-link {
     cursor: pointer;
     z-index: 1000;
     display: flex;
@@ -23,8 +23,10 @@ export const StyledCategoryMenuItem = styled.div`
 
   :hover {
     & > .category-dropdown-link {
-      color: ${getTheme("colors.primary.main")};
-      background: ${getTheme("colors.primary.light")};
+      /* color: ${getTheme("colors.primary.main")}; */
+      /* background: ${getTheme("colors.primary.light")}; */
+      color: white;
+      background: #F73F00;
     }
 
     & > .mega-menu {

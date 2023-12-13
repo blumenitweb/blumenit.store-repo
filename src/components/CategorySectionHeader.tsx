@@ -23,24 +23,56 @@ const CategorySectionHeader: React.FC<CategorySectionHeaderProps> = ({
             {iconName}
           </Icon>
         )}
-        <H2 fontWeight="bold" lineHeight="1">
+        <h1
+          style={{
+            lineHeight: "1px",
+            fontSize: "25px",
+            fontFamily: "montserrat",
+            fontWeight: "bold",
+          }}
+          className="featureHEader"
+        >
           {title}
-        </H2>
+        </h1>
       </FlexBox>
       {seeMoreLink && (
         <Link href={seeMoreLink}>
           <a>
             <TitleHead>
-            <SemiSpan style={{color:"red"}} mr={3}> All</SemiSpan>
-              <SemiSpan mr={3}>Laptop</SemiSpan>
-              <SemiSpan mr={3}>Processor (CPU)</SemiSpan>
+              <SemiSpan style={{ color: "red" }} mr={3}>
+                {" "}
+                All
+              </SemiSpan>
+              <h1
+                style={{
+                  fontSize: "25px",
+                  fontWeight: 500,
+                  marginBottom: 0,
+                  marginTop: 0,
+                  marginRight: 3,
+                }}
+              >
+                Laptop
+              </h1>
+
+              <h1
+                style={{
+                  fontSize: "25px",
+                  fontWeight: 500,
+                  marginBottom: 0,
+                  marginTop: 0,
+                  marginRight: 3,
+                }}
+              >
+                Processor (CPU)
+              </h1>
+
               <SemiSpan mr={3}>Graphics Card</SemiSpan>
 
               <SemiSpan mr={3}>SSD</SemiSpan>
               <SemiSpan mr={3}>Monitor</SemiSpan>
               <SemiSpan mr={3}>Camera</SemiSpan>
               <SemiSpan mr={3}>Power Supply</SemiSpan>
-
             </TitleHead>
           </a>
         </Link>
@@ -49,12 +81,10 @@ const CategorySectionHeader: React.FC<CategorySectionHeaderProps> = ({
   );
 };
 
-
-
 export const TitleHead = styled.div`
- align-items:center;
- margin-left:10px;
- width:600px;
-`
+  align-items: center;
+  margin-left: 10px;
+  width: 600px;
+`;
 
 export default CategorySectionHeader;

@@ -7,7 +7,7 @@ export const deviceSize = {
 
 export const layoutConstant = {
   grocerySidenavWidth: "280px",
-  containerWidth: "1200px",
+  containerWidth: "1470px",
   mobileNavHeight: "64px",
   headerHeight: "80px",
   mobileHeaderHeight: "64px",

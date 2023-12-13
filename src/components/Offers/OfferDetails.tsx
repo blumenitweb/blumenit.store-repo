@@ -97,11 +97,11 @@ const OfferDetails: React.FC<any> = (offer) => {
                         fontWeight: "500",
                         width: "0px",
                       }}
-                      bg="#F26623"
+                      bg="#F73F00"
                     >
                       {time?.days}
                     </Button>
-                    {/* <Button mt={1}   style={{color:"#ffff",fontSize:"16px",fontWeight:"500",width:"0px"}} bg="#F26623">7</Button> */}
+                    {/* <Button mt={1}   style={{color:"#ffff",fontSize:"16px",fontWeight:"500",width:"0px"}} bg="#F73F00">7</Button> */}
                   </FlexBox>
                   <Paragraph mt={1} textAlign="center">
                     DAYS
@@ -118,11 +118,11 @@ const OfferDetails: React.FC<any> = (offer) => {
                         fontWeight: "500",
                         width: "0px",
                       }}
-                      bg="#F26623"
+                      bg="#F73F00"
                     >
                       {time?.hours}
                     </Button>
-                    {/* <Button mt={1}   style={{color:"#ffff",fontSize:"16px",fontWeight:"500",width:"0px"}} bg="#F26623">3</Button> */}
+                    {/* <Button mt={1}   style={{color:"#ffff",fontSize:"16px",fontWeight:"500",width:"0px"}} bg="#F73F00">3</Button> */}
                   </FlexBox>
                   <Paragraph mt={1} textAlign="center">
                     HOURS
@@ -139,11 +139,11 @@ const OfferDetails: React.FC<any> = (offer) => {
                         fontWeight: "500",
                         width: "0px",
                       }}
-                      bg="#F26623"
+                      bg="#F73F00"
                     >
                       {time?.minutes}
                     </Button>
-                    {/* <Button mt={1}   style={{color:"#ffff",fontSize:"16px",fontWeight:"500",width:"0px"}} bg="#F26623">7</Button> */}
+                    {/* <Button mt={1}   style={{color:"#ffff",fontSize:"16px",fontWeight:"500",width:"0px"}} bg="#F73F00">7</Button> */}
                   </FlexBox>
                   <Paragraph mt={1} textAlign="center">
                     MINUTES
@@ -160,11 +160,11 @@ const OfferDetails: React.FC<any> = (offer) => {
                         fontWeight: "500",
                         width: "0px",
                       }}
-                      bg="#F26623"
+                      bg="#F73F00"
                     >
                       {time?.seconds}
                     </Button>
-                    {/* <Button mt={1}   style={{color:"#ffff",fontSize:"16px",fontWeight:"500",width:"0px"}} bg="#F26623">1</Button> */}
+                    {/* <Button mt={1}   style={{color:"#ffff",fontSize:"16px",fontWeight:"500",width:"0px"}} bg="#F73F00">1</Button> */}
                   </FlexBox>
                   <Paragraph mt={1} textAlign="center">
                     SECONDS
@@ -185,7 +185,7 @@ const OfferDetails: React.FC<any> = (offer) => {
                     fontSize: "16px",
                     fontWeight: "500",
                   }}
-                  bg="#F26623"
+                  bg="#F73F00"
                 >
                   Buy Offer Product
                 </Button>
