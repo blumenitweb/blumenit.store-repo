@@ -59,7 +59,9 @@ const HomeSlider: FC<Props> = ({ carouselData }) => {
               key={index}
               mode="dark"
               title={item.bold_text}
-              bgImage={item.image}
+              // bgImage={item.image}
+              bgImage={"/blumen-banner.jpg"}
+              
               // category={item.category}
               // discount={item.discount}
               subTitle={item.small_text}
