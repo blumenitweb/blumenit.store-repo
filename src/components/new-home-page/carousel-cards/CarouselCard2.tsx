@@ -8,7 +8,8 @@ import { H1, H4, Paragraph, Span } from "@component/Typography";
 // custom styled components
 const CardWrapper = styled(Box)<{ img: string; mode: string }>(
   ({ img, mode }) => ({
-    minHeight: 500,
+    minHeight: 322,
+    maxHeight: 322,
     display: "flex",
     alignItems: "center",
     backgroundSize: "cover",
