@@ -8,6 +8,7 @@ import MenuItem from "../MenuItem";
 import Container from "../Container";
 import { Small } from "../Typography";
 import StyledTopbar from "./Topbar.style";
+import Image from "@component/Image";
 
 const Topbar: FC = () => {
   const [currency, setCurrency] = useState(currencyList[0]);
@@ -66,7 +67,7 @@ const Topbar: FC = () => {
                 height="40px"
                 mr="1.25rem"
               >
-                {/* <Image src={language.imgUrl} alt={language.title} /> */}
+                <Image src={language.imgUrl} alt={language.title} />
                 <Small fontWeight="600">{language.title}</Small>
                 <Icon size="1rem">chevron-down</Icon>
               </FlexBox>
@@ -74,12 +75,12 @@ const Topbar: FC = () => {
           >
             {languageList.map((item) => (
               <MenuItem key={item.title} onClick={handleLanguageClick(item)}>
-                {/* <Image
+                <Image
                   src={item.imgUrl}
                   borderRadius="2px"
                   mr="0.5rem"
                   alt={item.title}
-                /> */}
+                />
                 <Small fontWeight="600">{item.title}</Small>
               </MenuItem>
             ))}
@@ -93,7 +94,7 @@ const Topbar: FC = () => {
                 alignItems="center"
                 height="40px"
               >
-                {/* <Image src={currency.imgUrl} alt={currency.title} /> */}
+                <Image src={currency.imgUrl} alt={currency.title} />
                 <Small fontWeight="600">{currency.title}</Small>
                 <Icon size="1rem">chevron-down</Icon>
               </FlexBox>
@@ -101,12 +102,12 @@ const Topbar: FC = () => {
           >
             {currencyList.map((item) => (
               <MenuItem key={item.title} onClick={handleCurrencyClick(item)}>
-                {/* <Image
+                <Image
                   src={item.imgUrl}
                   borderRadius="2px"
                   mr="0.5rem"
                   alt={item.title}
-                /> */}
+                />
                 <Small fontWeight="600">{item.title}</Small>
               </MenuItem>
             ))}
@@ -119,12 +120,12 @@ const Topbar: FC = () => {
 
 const languageList = [
   { title: "English", imgUrl: "/assets/images/flags/usa.png" },
-  { title: "Arabic", imgUrl: "/assets/images/flags/bd.png" },
+  { title: "Arabic", imgUrl: "/assets/images/flags/aed.png" },
 ];
 
 const currencyList = [
   { title: "USD", imgUrl: "/assets/images/flags/usa.png" },
-  { title: "AED", imgUrl: "/assets/images/flags/uk.png" },
+  { title: "AED", imgUrl: "/assets/images/flags/aed.png" },
   // { title: "BDT", imgUrl: "/assets/images/flags/bd.png" },
   // { title: "INR", imgUrl: "/assets/images/flags/in.png" },
 ];

@@ -110,7 +110,6 @@ InferGetServerSidePropsType<typeof getServerSideProps>) => {
         {/* HERO CAROUSEL AREA */}
         <HomeSlider carouselData={data?.slider_images} />
 
-        <HomeSliderBottomSection />
 
         {/* featured categories  */}
 
@@ -123,7 +122,10 @@ InferGetServerSidePropsType<typeof getServerSideProps>) => {
         <PopularProducts products={popular_productData} />
 
         {/* SALE OFFER BANNERS AREA */}
-        <OfferBanner img="/assets/images/offer-banner1.jpg" />
+        {/* <OfferBanner img="/assets/images/offer-banner1.jpg" /> */}
+
+        <HomeSliderBottomSection />
+
 
         {/* MORE PRODUCTS AREA */}
         <MoreProducts products={data.featured_products} />

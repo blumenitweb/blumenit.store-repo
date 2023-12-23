@@ -42,7 +42,7 @@ const PopularProducts: FC<Section10Props> = ({ products }) => {
   const [sliderProducts, setSliderProducts] = useState(products);
   const getCategories = useSelector(selectCategoryList);
   const selected = useSelector(getselectedPopularProduct);
-  const [visibleSlides, setVisibleSlides] = useState(5);
+  const [visibleSlides, setVisibleSlides] = useState(6);
   const width = useWindowSize();
   const slicegetCategories = getCategories?.slice(0, 8);
   console.log(slicegetCategories);
@@ -50,7 +50,7 @@ const PopularProducts: FC<Section10Props> = ({ products }) => {
     if (width < 500) setVisibleSlides(1);
     else if (width < 650) setVisibleSlides(2);
     else if (width < 950) setVisibleSlides(4);
-    else setVisibleSlides(5);
+    else setVisibleSlides(6);
   }, [width]);
 
   const handleChangePopoularProduct = (item: CategoriesProps) => {

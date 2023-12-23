@@ -9,7 +9,7 @@ import { deviceSize } from "@utils/constants";
 // styled component
 const StyledBox = styled(Box)({
   overflow: "hidden",
-  marginBottom: "1.5rem",
+
   "& .carousel__dot-group": {
     mt: 0,
     left: 0,
@@ -59,9 +59,9 @@ const HomeSlider: FC<Props> = ({ carouselData }) => {
               key={index}
               mode="dark"
               title={item.bold_text}
-              // bgImage={item.image}
-              bgImage={"/blumen-banner.jpg"}
-              
+              bgImage={item.image}
+              // bgImage={"/blumen-banner.jpg"}
+
               // category={item.category}
               // discount={item.discount}
               subTitle={item.small_text}
