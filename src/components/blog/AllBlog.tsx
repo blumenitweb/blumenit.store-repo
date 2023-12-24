@@ -9,8 +9,10 @@ import Box from "@component/Box";
 const AllBolg: React.FC<any> = (data) => {
   return (
     <Typography>
-      <H2 textAlign="center">Blumen IT Blog</H2>
-      <Paragraph textAlign="center">The latest updates, promotions & interesting picks from Blumen IT.</Paragraph>
+      <H2 textAlign="center">Blumenit Blog</H2>
+      <Paragraph textAlign="center">
+        The latest updates, promotions & interesting picks from Blumenit.
+      </Paragraph>
       <FlexBox mt={4}>
         <Box flex="1 1 0" minWidth="0px">
           <Grid container spacing={6}>
@@ -22,7 +24,6 @@ const AllBolg: React.FC<any> = (data) => {
           </Grid>
         </Box>
       </FlexBox>
-
     </Typography>
   );
 };

@@ -34,30 +34,7 @@ const OfferBox = styled(FlexBox)({
 });
 
 const OfferBanner: FC<{ img: string }> = ({ img }) => {
-  return (
-    <Container my="4rem">
-      {/* <Wrapper $img={`url(${img})`}>
-        <Box style={{ width: "min-content", color: "#fff" }}>
-          <H4 fontSize={20}>END OF SEASON</H4>
-          <Divider mb="5px" style={{ borderColor: theme.colors.gray[500] }} />
-          <H2 fontSize={75} lineHeight={1}>
-            SALE
-          </H2>
-        </Box> */}
-
-      {/* <OfferBox className="offer">
-          <H3 lineHeight={1} fontSize={17}>
-            AT UP TO{" "}
-            <Span fontSize={32} color="primary.main">
-              50%
-            </Span>{" "}
-            OFF
-          </H3>
-        </OfferBox> */}
-      {/* </Wrapper> */}
-      <Image src={img} height={"100%"} width={"100%"} />
-    </Container>
-  );
+  return <Image src={img} height={"auto"} width={"100%"} />;
 };
 
 export default OfferBanner;

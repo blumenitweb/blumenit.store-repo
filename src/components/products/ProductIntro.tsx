@@ -355,7 +355,7 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
                       fontSize="12px"
                       p="4px"
                     >
-                      Fulfilled by Blumen IT
+                      Fulfilled by Blumenit
                     </Chip>
                   </FlexBox>
 

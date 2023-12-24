@@ -16,6 +16,9 @@ export const StyledNavbar = styled.div`
     font-size: 14px;
     margin-right: 32px;
     cursor: pointer;
+    @media only screen and (max-width: 1320px) {
+      font-size: 12px;
+    }
     :hover {
       color: ${getTheme("colors.primary.main")};
     }

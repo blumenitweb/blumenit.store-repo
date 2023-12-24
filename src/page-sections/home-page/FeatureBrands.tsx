@@ -21,20 +21,24 @@ const FeatureBrands: FC<Props> = ({ brands }) => {
   });
 
   return (
-    <Container my="4rem">
-      <h2
-        style={{
-          lineHeight: "1px",
-          fontSize: "25px",
-          fontFamily: "montserrat",
-          fontWeight: "bold",
-          marginBottom: "2rem",
-          textAlign: "center",
-        }}
-        className="featureHEader"
+    <>
+      <FlexBox
+        justifyContent="space-between"
+        flexDirection="column"
+        marginBottom={"1rem"}
       >
-        Featured Brands
-      </h2>
+        <h2
+          style={{
+            lineHeight: "1px",
+            fontSize: "25px",
+            fontFamily: "montserrat",
+            fontWeight: "bold",
+          }}
+          className="featureHEader"
+        >
+          Featured Brands
+        </h2>
+      </FlexBox>
       <Box padding="2rem" bg="white" shadow={4} borderRadius={5.6}>
         <Carousel
           autoPlay
@@ -64,7 +68,7 @@ const FeatureBrands: FC<Props> = ({ brands }) => {
           ))}
         </Carousel>
       </Box>
-    </Container>
+    </>
   );
 };
 

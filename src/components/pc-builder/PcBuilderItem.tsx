@@ -87,7 +87,7 @@ const PcBuilderItem: React.FC = () => {
           <Grid container spacing={4}>
             <Grid item lg={8} md={8} xs={12}>
               <Paragraph mt={3} color="#234A9B">
-                PC Builder - Build Your Own Computer - Blumen IT
+                PC Builder - Build Your Own Computer - Blumenit
               </Paragraph>
               <FlexBox>
                 <CheckBox onClick={onClick} />

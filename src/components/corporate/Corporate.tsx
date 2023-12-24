@@ -119,7 +119,7 @@ const Corporate: React.FC = () => {
                     <span style={{ color: "#1CAB8F" }}>Corporate Deal</span>
                   </Paragraph>
                   <Paragraph>
-                    Let’s explore how Blumen IT can work with you.
+                    Let’s explore how Blumenit can work with you.
                   </Paragraph>
                   <Typography
                     style={{ backgroundColor: "#CDF3EC", marginTop: "30px" }}
@@ -141,8 +141,8 @@ const Corporate: React.FC = () => {
                         <Icon size="14px" mr={2}>
                           sign
                         </Icon>{" "}
-                        Blumen IT will take responsibility to make your
-                        projects, service easier by taking prompt action.{" "}
+                        Blumenit will take responsibility to make your projects,
+                        service easier by taking prompt action.{" "}
                       </FlexBox>
                       <Paragraph
                         mt={2}
@@ -338,7 +338,7 @@ const Corporate: React.FC = () => {
                       <br />{" "}
                     </Paragraph>
                     <a style={{ color: "#F73F00" }} href="/privacy-policy">
-                      Blumen IT Privacy Policy.
+                      Blumenit Privacy Policy.
                     </a>
                     <Paragraph fontSize={13} mt={2}>
                       Fields marked with an asterisk (*) are required.

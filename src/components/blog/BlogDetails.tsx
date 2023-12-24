@@ -23,7 +23,7 @@ const BlogDetails: React.FC<any> = (blogDetail) => {
       <FlexBox mt={4}>
         <Box flex="1 1 0" minWidth="0px">
           <Grid container spacing={6}>
-            <Grid item lg={7} sm={12} xs={12}>
+            <Grid item lg={7} xl={8.4} sm={12} xs={12}>
               <Card pb={3}>
                 <Typography mt="10px">
                   <img
@@ -108,7 +108,7 @@ const BlogDetails: React.FC<any> = (blogDetail) => {
               </Card>
             </Grid>
 
-            <Grid item lg={5} sm={12} xs={12}>
+            <Grid item lg={4} xl={3.6} sm={12} xs={12}>
               <Card p={3}>
                 <Typography m="10px">
                   <Typography>
@@ -128,24 +128,35 @@ const BlogDetails: React.FC<any> = (blogDetail) => {
                           </H5>
                         </FlexBox>
 
-                        <FlexBox mt={2} justifyContent="space-between">
-                          {item?.created_by_email && (
-                            <Typography display="flex">
-                              <Icon mt={1} size="25px">
-                                user
-                              </Icon>
-                              <Small mt={2} fontSize={13} ml={1}>
-                                {item?.created_by_email}{" "}
+                        <FlexBox
+                          alignItems={"center"}
+                          mt={2}
+                          justifyContent="space-between"
+                        >
+                          <FlexBox flexDirection={"column"}>
+                            {item?.created_by_email && (
+                              <Typography display="flex">
+                                <Icon mt={1} size="25px">
+                                  user
+                                </Icon>
+                                <Small mt={2} fontSize={13} ml={1}>
+                                  {item?.created_by_email}{" "}
+                                </Small>
+                              </Typography>
+                            )}
+                            <Typography
+                              my="10px"
+                              mr="10px"
+                              // mt={2}
+                              ml={1}
+                              display="flex"
+                            >
+                              <Icon size="14px">calender</Icon>
+                              <Small fontSize={13} mt={-0.5} ml={2}>
+                                {item?.created_at}
                               </Small>
                             </Typography>
-                          )}
-                          <Typography m="10px" mt={2} display="flex">
-                            <Icon size="14px">calender</Icon>
-                            <Small fontSize={13} ml={1}>
-                              {" "}
-                              {item?.created_at}{" "}
-                            </Small>
-                          </Typography>
+                          </FlexBox>
                           <Typography display="flex">
                             <Link href={`/blogs/detail?slug=${item?.slug}`}>
                               <Button

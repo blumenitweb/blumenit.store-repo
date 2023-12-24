@@ -12,7 +12,7 @@ type Props = {
   children?: JSX.Element | JSX.Element[];
 };
 
-const GroceryLayout: React.FC<Props> = ({ children, title = "Blumen IT" }) => (
+const GroceryLayout: React.FC<Props> = ({ children, title = "Blumenit" }) => (
   <StyledAppLayout>
     <Head>
       <title>{title}</title>

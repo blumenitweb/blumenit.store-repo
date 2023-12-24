@@ -28,8 +28,8 @@ const Signup = () => {
   console.log(setIsLogin);
 
   const [password, setPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false)
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false)
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [confirmPassword, setConfirmPassword] = useState("");
 
   // const handleSubmit = e => {
@@ -69,7 +69,7 @@ const Signup = () => {
     formData.append("name", data.full_name);
     formData.append("phone", data.phone);
     formData.append("password", password);
-   
+
     try {
       const response = await axios.post(`${API_BASE_URL}/sign-up/`, formData);
 
@@ -137,7 +137,7 @@ const Signup = () => {
             <img src="/assets/images/auth/signupLogo.svg" height="100px" />
           </FlexBox>
           <H3 textAlign="center" mb="0.5rem">
-            Create an account with Blumen IT
+            Create an account with Blumenit
           </H3>
 
           <form noValidate autoComplete="off">
@@ -209,12 +209,11 @@ const Signup = () => {
             )}
 
             <TextField
-              type={showPassword ? 'text' : 'password'}
+              type={showPassword ? "text" : "password"}
               label="Password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               sx={{ display: "flex", mt: 2 }}
-             
               InputProps={{
                 style: {
                   borderRadius: "50px",
@@ -237,7 +236,6 @@ const Signup = () => {
                   </InputAdornment>
                 ),
               }}
-
             />
             {password.length < 8 && password.length > 0 ? (
               <Typography color="red">
@@ -245,7 +243,7 @@ const Signup = () => {
               </Typography>
             ) : null}
             <TextField
-              type={showConfirmPassword ? 'text' : 'password'}
+              type={showConfirmPassword ? "text" : "password"}
               label="Confirm Password"
               sx={{ display: "flex", mt: 2 }}
               InputProps={{
@@ -257,7 +255,9 @@ const Signup = () => {
                   <InputAdornment position="end">
                     <IconButton
                       aria-label="toggle password visibility"
-                      onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                      onClick={() =>
+                        setShowConfirmPassword(!showConfirmPassword)
+                      }
                       onMouseDown={(e) => e.preventDefault()}
                       edge="end"
                     >
@@ -269,8 +269,6 @@ const Signup = () => {
                     </IconButton>
                   </InputAdornment>
                 ),
-
-
               }}
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}

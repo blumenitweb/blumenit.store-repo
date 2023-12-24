@@ -23,7 +23,7 @@ const GamingPopularProducts = ({ data, data2 }: { data: any; data2: any }) => {
   const width = useWindowSize();
 
   useEffect(() => {
-    if (width < 500) setVisibleSlides(1);
+    if (width < 500) setVisibleSlides(2);
     else if (width < 650) setVisibleSlides(3);
     else if (width < 950) setVisibleSlides(4);
     else setVisibleSlides(5);

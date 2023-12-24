@@ -2,7 +2,7 @@ import Head from "next/head";
 import Router from "next/router";
 import NProgress from "nprogress";
 import React, { Fragment, FC } from "react";
-import TawkMessengerReact from '@tawk.to/tawk-messenger-react';
+import TawkMessengerReact from "@tawk.to/tawk-messenger-react";
 import { ThemeProvider } from "styled-components";
 import { Provider } from "react-redux";
 import { GlobalStyles } from "../utils/globalStyles";
@@ -24,8 +24,6 @@ NProgress.configure({ showSpinner: false });
 const App: FC<AppProps> = ({ Component, pageProps }: any) => {
   let Layout = Component.layout || Fragment;
 
-   
-
   return (
     <Provider store={store}>
       <PersistGate
@@ -46,9 +44,12 @@ const App: FC<AppProps> = ({ Component, pageProps }: any) => {
               name="viewport"
               content="width=device-width, initial-scale=1"
             /> */}
-            <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+            <meta
+              name="viewport"
+              content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+            />
             <meta property="og:type" content="website" />
-            <meta property="og:title" content="Blumen IT" />
+            <meta property="og:title" content="Blumenit" />
             <meta property="og:description" content="Bluman It Website" />
             <meta
               property="og:image"
@@ -70,16 +71,13 @@ const App: FC<AppProps> = ({ Component, pageProps }: any) => {
           `,
               }}
             ></script> */}
-        <div className="App">
-            <TawkMessengerReact
-                propertyId="property_id"
-                widgetId="default"/>
-        </div>
-            
+            <div className="App">
+              <TawkMessengerReact propertyId="property_id" widgetId="default" />
+            </div>
           </Head>
           <GlobalStyles />
           <Provider store={store}>
-          <ToastContainer containerId="checkout3Toast" draggable={false} />
+            <ToastContainer containerId="checkout3Toast" draggable={false} />
 
             <Layout>
               <Component {...pageProps} />

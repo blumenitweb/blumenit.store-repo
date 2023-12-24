@@ -17,7 +17,7 @@ type Props = {
 const AppLayout: React.FC<Props> = ({
   children,
   navbar,
-  title = "Blumen IT",
+  title = "Blumenit",
 }) => (
   <StyledAppLayout>
     <Head>

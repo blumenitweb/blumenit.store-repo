@@ -40,7 +40,7 @@ const SelectedProducts: FC<Section10Props> = ({ products }) => {
   ];
 
   return (
-    <Container mb="4rem">
+    <>
       <FlexBox
         alignItems="center"
         justifyContent="space-between"
@@ -85,7 +85,7 @@ const SelectedProducts: FC<Section10Props> = ({ products }) => {
           ))}
         </Carousel>
       </CarouselWrapper>
-    </Container>
+    </>
   );
 };
 

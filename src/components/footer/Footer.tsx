@@ -301,10 +301,10 @@ const Footer: React.FC = () => {
                           style={{
                             color: "#FF5300",
                             fontWeight: "Medium",
-                            fontSize: "16px",
+                            fontSize: "20px",
                           }}
                         >
-                          E-mail: {homeInfo[0]?.email}{" "}
+                          {homeInfo[0]?.email}{" "}
                         </div>
                       </a>
                       9AM-5PM, Mon-Sat, GMT+3

@@ -104,15 +104,17 @@ const Navbar2: React.FC<NavbarProps> = () => {
 
   return (
     <StyledNavbar>
-      <Container
-        display="flex"
-        justifyContent="space-between"
-        alignItems="center"
-        height="100%"
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          height: "100%",
+        }}
       >
         <div />
         <FlexBox>{renderNestedNav(navbarNavigations, true)}</FlexBox>
-      </Container>
+      </div>
     </StyledNavbar>
   );
 };

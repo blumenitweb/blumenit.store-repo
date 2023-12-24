@@ -109,40 +109,38 @@ InferGetServerSidePropsType<typeof getServerSideProps>) => {
       <Box bg="#F6F9FC">
         {/* HERO CAROUSEL AREA */}
         <HomeSlider carouselData={data?.slider_images} />
-
-
+        <div style={{ height: "2rem" }} />
         {/* featured categories  */}
 
         {/* CATEGORIES AREA */}
-        <Box pt="4rem">
+        <Box>
           <CategoriesSection data={data?.featured_categories} />
         </Box>
-
+        <div style={{ height: "2rem" }} />
         {/* SELECTED PRODUCTS AREA */}
         <PopularProducts products={popular_productData} />
-
+        <div style={{ height: "2rem" }} />
         {/* SALE OFFER BANNERS AREA */}
         {/* <OfferBanner img="/assets/images/offer-banner1.jpg" /> */}
 
         <HomeSliderBottomSection />
-
-
+        <div style={{ height: "2rem" }} />
         {/* MORE PRODUCTS AREA */}
         <MoreProducts products={data.featured_products} />
-
+        <div style={{ height: "2rem" }} />
         {/* SALE OFFER BANNERS AREA */}
-        <OfferBanner img="/assets/images/offer-banner2.png" />
-
+        <OfferBanner img="/assets/images/add-banner1.png" />
+        <div style={{ height: "2rem" }} />
         {/* SELECTED PRODUCTS AREA */}
         <SelectedProducts products={data.featured_products} />
+        <div style={{ height: "2rem" }} />
 
         {/* DISCOUNT OFFER BANNER AREA */}
         <OfferBanner img="https://apis.blumenit.com/mediafiles/HomeImage/banner1.png" />
+        <div style={{ height: "2rem" }} />
         {/* FEATURES BRAND LIST AREA */}
         <FeatureBrands brands={data?.brand_list && (data?.brand_list as any)} />
-
-        {/* SERVICES AREA */}
-        {/* <ServiceList /> */}
+        <div style={{ height: "1rem" }} />
       </Box>
     </main>
   );

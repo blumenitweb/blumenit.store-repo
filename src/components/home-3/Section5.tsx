@@ -12,7 +12,7 @@ const Section5: React.FC<Section5Props> = () => {
   const width = useWindowSize();
 
   useEffect(() => {
-    if (width < 500) setVisibleSlides(1);
+    if (width < 500) setVisibleSlides(2);
     else if (width < 650) setVisibleSlides(2);
     else if (width < 950) setVisibleSlides(3);
     else setVisibleSlides(4);

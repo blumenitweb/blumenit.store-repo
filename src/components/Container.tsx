@@ -19,12 +19,10 @@ const Container = styled.div<
   max-width: ${layoutConstant.containerWidth};
   margin-left: auto;
   margin-right: auto;
-
-  @media only screen and (max-width: 1199px) {
+  @media only screen and (max-width: 1480px) {
     margin-left: 1rem;
     margin-right: 1rem;
   }
-
   ${color}
   ${position}
   ${flexbox}

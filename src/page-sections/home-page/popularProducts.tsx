@@ -47,7 +47,7 @@ const PopularProducts: FC<Section10Props> = ({ products }) => {
   const slicegetCategories = getCategories?.slice(0, 8);
   console.log(slicegetCategories);
   useEffect(() => {
-    if (width < 500) setVisibleSlides(1);
+    if (width < 500) setVisibleSlides(2);
     else if (width < 650) setVisibleSlides(2);
     else if (width < 950) setVisibleSlides(4);
     else setVisibleSlides(6);
@@ -71,12 +71,11 @@ const PopularProducts: FC<Section10Props> = ({ products }) => {
   };
 
   return (
-    <Container mb="4rem">
+    <div>
       <FlexBox
-        alignItems="center"
         justifyContent="space-between"
         flexWrap="wrap"
-        mb="1.5rem"
+        marginBottom={"1rem"}
       >
         <Box>
           <h2
@@ -139,7 +138,7 @@ const PopularProducts: FC<Section10Props> = ({ products }) => {
           No Products Found
         </Typography>
       )}
-    </Container>
+    </div>
   );
 };
 

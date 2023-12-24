@@ -295,7 +295,10 @@ const Navbar: FC<NavbarProps> = ({ navListOpen }) => {
               rel="noopener noreferrer"
             >
               {nav.badge ? (
-                <Badge style={{ marginRight: "0px" }} title={nav.badge}>
+                <Badge
+                  style={{ marginRight: "0px", fontWeight: "bold" }}
+                  title={nav.badge}
+                >
                   {nav.title}
                 </Badge>
               ) : (
@@ -307,7 +310,10 @@ const Navbar: FC<NavbarProps> = ({ navListOpen }) => {
           return (
             <NavLink className="nav-link" href={nav.url} key={nav.title}>
               {nav.badge ? (
-                <Badge style={{ marginRight: "0px" }} title={nav.badge}>
+                <Badge
+                  style={{ marginRight: "0px", fontWeight: "bold" }}
+                  title={nav.badge}
+                >
                   {nav.title}
                 </Badge>
               ) : (
@@ -348,7 +354,10 @@ const Navbar: FC<NavbarProps> = ({ navListOpen }) => {
             <NavLink color="gray.700" href={nav.url} key={nav.title}>
               <MenuItem>
                 {nav.badge ? (
-                  <Badge style={{ marginRight: "0px" }} title={nav.badge}>
+                  <Badge
+                    style={{ marginRight: "0px", fontWeight: "bold" }}
+                    title={nav.badge}
+                  >
                     {nav.title}
                   </Badge>
                 ) : (
@@ -371,7 +380,10 @@ const Navbar: FC<NavbarProps> = ({ navListOpen }) => {
                 style={{ display: "flex", justifyContent: "space-between" }}
               >
                 {nav.badge ? (
-                  <Badge style={{ marginRight: "0px" }} title={nav.badge}>
+                  <Badge
+                    style={{ marginRight: "0px", fontWeight: "bold" }}
+                    title={nav.badge}
+                  >
                     {nav.title}
                   </Badge>
                 ) : (
@@ -429,7 +441,9 @@ const Navbar: FC<NavbarProps> = ({ navListOpen }) => {
 
         <FlexBox style={{ gap: 32 }} alignItems="center">
           <button className="gaming-button">
-            <span style={{ textTransform: "uppercase" }}>Gaming</span>
+            <span style={{ textTransform: "uppercase", fontWeight: "bold" }}>
+              Gaming
+            </span>
           </button>
 
           {renderNestedNav(navbarNavigations, true)}

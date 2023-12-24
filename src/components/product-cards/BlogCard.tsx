@@ -9,7 +9,6 @@ import Typography, { H3, Paragraph, Small } from "@component/Typography";
 import styled from "styled-components";
 
 const BlogCard: React.FC<any> = (item) => {
-  
   return (
     <StyledBlogCard>
       <Card>
@@ -30,11 +29,12 @@ const BlogCard: React.FC<any> = (item) => {
           <FlexBox m="10px" justifyContent="space-between">
             {item?.created_by_email && (
               <Typography display="flex">
-                <Icon mt={1} size="25px">user</Icon>
+                <Icon mt={1} size="25px">
+                  user
+                </Icon>
                 <Small mt={2} fontSize={13} ml={1}>
                   {/* {item?.created_by_email}{" "} */}
-
-                  Blumen IT Team
+                  Blumenit Team
                 </Small>
               </Typography>
             )}
@@ -52,10 +52,8 @@ const BlogCard: React.FC<any> = (item) => {
               {item?.created_at}{" "}
             </Small>
           </Typography>
-          <BlogTitle  >
-            <H3 color="#000000">
-              {item?.title && item?.title} 
-            </H3>
+          <BlogTitle>
+            <H3 color="#000000">{item?.title && item?.title}</H3>
           </BlogTitle>
           <Paragraph mt={2} borderBottom="1px solid #DCDCDC"></Paragraph>
           <Typography style={{ display: "flex", justifyContent: "center" }}>
@@ -86,18 +84,14 @@ BlogCard.defaultProps = {
   rating: 0,
 };
 
+export const BlogTitle = styled.div`
+  height: 60px;
+  margin: 10px;
 
-export const  BlogTitle= styled.div`
-
-height: 60px;
-margin: 10px;
- 
-display: -webkit-box;
--webkit-line-clamp: 3;
--webkit-box-orient: vertical;  
-overflow: hidden;
-
-
-`
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+`;
 
 export default BlogCard;

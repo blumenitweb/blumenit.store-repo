@@ -19,13 +19,13 @@ type Props = { data: FeaturedCategory[] };
 
 const CategoriesSection: FC<Props> = ({ data }) => {
   return (
-    <Container mb="70px">
+    <div>
       <FlexBox
-        marginBottom="35px"
+        marginBottom="1.5rem"
         justifyContent="space-between"
-        alignItems="center"
+        // alignItems="center"
         flexDirection="column"
-        textAlign="center"
+        // textAlign="center"
       >
         <h2
           style={{
@@ -65,7 +65,12 @@ const CategoriesSection: FC<Props> = ({ data }) => {
                   objectFit="contain"
                 />
 
-                <Typography fontWeight="600" fontSize="14px" textAlign="center">
+                <Typography
+                  className="small-font-size"
+                  fontWeight="600"
+                  fontSize="14px"
+                  textAlign="center"
+                >
                   {item.title}
                 </Typography>
               </Card>
@@ -73,7 +78,7 @@ const CategoriesSection: FC<Props> = ({ data }) => {
           </Grid>
         ))}
       </Grid>
-    </Container>
+    </div>
   );
 };
 

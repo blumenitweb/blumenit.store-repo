@@ -106,4 +106,9 @@ export const GlobalStyles = createGlobalStyle`
   0%   { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
 }
+.small-font-size{
+  @media only screen and (max-width: 1320px) {
+      font-size: 12px;
+    }
+}
 `;

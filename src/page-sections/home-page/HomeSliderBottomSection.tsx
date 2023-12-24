@@ -7,97 +7,44 @@ import Box from "@component/Box";
 import { Paragraph } from "@component/Typography";
 import StyledSearchBox from "@component/new-home-page/search-box/styled";
 
-// custom styled components
-const CardWrapper = styled(Box)({
-  maxHeight: 240,
-  height: "100%",
-  overflow: "hidden",
-  borderRadius: "10px",
-  position: "relative",
-  backgroundColor: "#0F4569",
-  display: "flex",
-  flexDirection: "column",
-  // alignItems:"center",
-  justifyContent: "center",
-});
+const CardWrapper = styled.div`
+  max-height: 240px;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+  position: relative;
+  background-color: #0f4569;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 
-const CompareButton = styled.button`
-  width: 80%;
-  font-size: 12px;
-  background-color: #f73f00;
-  border: none;
-  border-radius: 5px;
-  margin-left: 10%;
-  padding: 5px;
-  color: #ffff;
-  margin-bottom: 5px;
-  margin-top: 7px;
-  cursor: pointer;
-  @media (max-width: 375px) {
-    padding: 2px;
+  @media (max-width: 1024px) {
+    max-height: auto;
+    height: 300px;
   }
 `;
 
-const customStyles = {
-  control: (base, state) => ({
-    ...base,
-    background: "white",
-    // border: `1px solid ${state.isFocused ? '#666' : '#e5e5e5'}`,
-    // boxShadow: 'none',
-    "&:hover": {
-      border: `1px solid ${state.isFocused ? "#666" : "#e5e5e5"}`,
-    },
+// const CardWrapper = styled(Box)(
+//   {
+//     maxHeight: 240,
+//     height: "100%",
+//     overflow: "hidden",
+//     borderRadius: "10px",
+//     position: "relative",
+//     backgroundColor: "#0F4569",
+//     display: "flex",
+//     flexDirection: "column",
+//     // alignItems: 'center',
+//     justifyContent: "center",
+//     maxWidth: 300, // Default maximum width
+//   },
+//   // Media query for adjusting maxWidth on smaller screens
+//   `
+//   @media (max-width: 1024px) {
 
-    borderRadius: "5px",
-    height: "24px",
-    minHeight: "24px",
-
-    "@media (max-width: 768px)": {
-      height: "32px",
-      minHeight: "32px", // increase the height on screens wider than 768px
-    },
-
-    "@media (max-width: 400px)": {
-      height: "22px",
-      minHeight: "22px", // increase the height on screens wider than 768px
-    },
-
-    padding: "0px 10px",
-    fontSize: "14px",
-    color: "#333",
-    "&:focus": {
-      // border: `1px solid ${state.isFocused ? '#666' : '#e5e5e5'}`,
-    },
-  }),
-  input: (base) => ({
-    ...base,
-    margin: 0,
-    padding: 0,
-  }),
-  placeholder: (base) => ({
-    ...base,
-    color: "#a0a0a0",
-    fontSize: "12px",
-    width: "105%",
-
-    whiteSpace: "nowrap", // prevent text from wrapping
-    textOverflow: "ellipsis", // display ellipsis for truncated text
-    overflow: "hidden",
-  }),
-
-  dropdownIndicator: (provided) => ({
-    ...provided,
-    // color: '#999',
-    // cursor: 'pointer',
-    // marginTop: '-4px',
-    display: "none", // remove the dropdown indicator
-  }),
-
-  indicatorSeparator: (provided) => ({
-    ...provided,
-    display: "none", // remove the separator
-  }),
-};
+//   }
+// `
+// );
 
 const HomeSliderBottomSection: FC = () => {
   const compares = [];
@@ -123,7 +70,7 @@ const HomeSliderBottomSection: FC = () => {
       option.label.toLowerCase().includes(inputValue.toLowerCase())
     );
   return (
-    <Container mt="1.2rem" mb={"3rem"}>
+    <Container>
       <Grid container spacing={5}>
         <Grid item lg={4.5} md={6} xs={12}>
           <BannerCard1

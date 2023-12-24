@@ -16,7 +16,6 @@ export interface ProductCommentProps {
 }
 
 const ProductComment: React.FC<ProductReview> = ({ ...item }) => {
-  
   return (
     <Box mb="20px" maxWidth="600px">
       <FlexBox alignItems="center">
@@ -48,7 +47,7 @@ const ProductComment: React.FC<ProductReview> = ({ ...item }) => {
             >
               {/* <Avatar src={item.user.avatar && (item.user.avatar)} /> */}
               <Box ml="1rem">
-                <H5 mb="4px">Blumen IT</H5>
+                <H5 mb="4px">Blumenit</H5>
                 <FlexBox alignItems="center">
                   <Paragraph color="gray.700">{item?.review_text}</Paragraph>
                 </FlexBox>

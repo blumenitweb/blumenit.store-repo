@@ -43,33 +43,33 @@ type Props = { carouselData: MainCarouselItem[] };
 
 const HomeSlider: FC<Props> = ({ carouselData }) => {
   return (
-    <Container>
-      <StyledBox>
-        <Carousel
-          spacing="0px"
-          totalSlides={carouselData.length}
-          infinite={true}
-          showDots={true}
-          autoPlay={false}
-          visibleSlides={1}
-          showArrow={false}
-        >
-          {carouselData.map((item, index) => (
-            <CarouselCard2
-              key={index}
-              mode="dark"
-              title={item.bold_text}
-              bgImage={item.image}
-              // bgImage={"/blumen-banner.jpg"}
+    // <Container>
+    <StyledBox>
+      <Carousel
+        spacing="0px"
+        totalSlides={carouselData.length}
+        infinite={true}
+        showDots={true}
+        autoPlay={false}
+        visibleSlides={1}
+        showArrow={false}
+      >
+        {carouselData.map((item, index) => (
+          <CarouselCard2
+            key={index}
+            mode="dark"
+            title={item.bold_text}
+            bgImage={item.image}
+            // bgImage={"/blumen-banner.jpg"}
 
-              // category={item.category}
-              // discount={item.discount}
-              subTitle={item.small_text}
-            />
-          ))}
-        </Carousel>
-      </StyledBox>
-    </Container>
+            // category={item.category}
+            // discount={item.discount}
+            subTitle={item.small_text}
+          />
+        ))}
+      </Carousel>
+    </StyledBox>
+    // </Container>
   );
 };
 

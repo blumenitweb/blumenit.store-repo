@@ -111,7 +111,7 @@ const Header: React.FC<HeaderProps> = ({ isFixed, className }) => {
           )}
         </FlexBox>
 
-        <FlexBox mx="15px" flex="1 1 0">
+        <FlexBox flex="1 1 0">
           <SearchBox />
         </FlexBox>
 
@@ -210,7 +210,7 @@ const Header: React.FC<HeaderProps> = ({ isFixed, className }) => {
           <FlexBox
             style={{
               position: "relative",
-              left: "-20%",
+              // left: "-20%",
             }}
           >
             <IconButton ml="3rem" bg="#f3f5f9" p="14px">

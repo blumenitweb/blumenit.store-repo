@@ -9,7 +9,8 @@ import styled from "styled-components";
 import HomeProductCard from "@component/product-cards/HomeCard";
 import { useSelector } from "react-redux";
 import {
-  changePopularProducts, getselectedPopularProduct,
+  changePopularProducts,
+  getselectedPopularProduct,
   // getselectedPopularProduct,
 } from "@redux/reducers/homeReducer";
 import { selectCategoryList } from "@redux/reducers/categoryReducer";
@@ -26,7 +27,7 @@ const PopularProducts = ({ data }: { data: any }) => {
   const slicegetCategories = getCategories?.slice(0, 8);
 
   useEffect(() => {
-    if (width < 500) setVisibleSlides(1);
+    if (width < 500) setVisibleSlides(2);
     else if (width < 650) setVisibleSlides(2);
     else if (width < 950) setVisibleSlides(4);
     else setVisibleSlides(5);
@@ -37,14 +38,13 @@ const PopularProducts = ({ data }: { data: any }) => {
     // router.push(`category?id=${item.id}&type=cate&page=1`);
   };
   return (
-    <Container  >
-
-      <PopularStyled >
+    <Container>
+      <PopularStyled>
         <Paragraph color="#333E48" fontSize={25} fontWeight={800}>
           Popular Products
         </Paragraph>
 
-        <Typography  >
+        <Typography>
           <CategoryItem>
             <Category
               {...(selected === 0 && { style: { color: "#FF5B60" } })}
@@ -62,24 +62,14 @@ const PopularProducts = ({ data }: { data: any }) => {
                 {i.title}
               </Category>
             ))}
-
           </CategoryItem>
-
-
         </Typography>
-
       </PopularStyled>
 
-
-
-
-
-
-      {
-        width <= 500 ? (
-          <Box mt="1rem" mb="40px">
-            {data?.length > 0 ? (
-              <Carousel
+      {width <= 500 ? (
+        <Box mt="1rem" mb="40px">
+          {data?.length > 0 ? (
+            <Carousel
               totalSlides={data?.length}
               visibleSlides={visibleSlides}
               infinite={true}
@@ -93,22 +83,23 @@ const PopularProducts = ({ data }: { data: any }) => {
                 </Box>
               ))}
             </Carousel>
-            ) : (
-              <Typography style={{
+          ) : (
+            <Typography
+              style={{
                 textAlign: "center",
                 fontSize: "20px",
                 fontWeight: 600,
                 color: "#333E48",
-
-              }}>No Products Found</Typography>
-              
-            )}
-          </Box>
-
-        ) : (
-          <Box mt="1rem" mb="40px">
-            {data?.length > 0 ? (
-              <Carousel
+              }}
+            >
+              No Products Found
+            </Typography>
+          )}
+        </Box>
+      ) : (
+        <Box mt="1rem" mb="40px">
+          {data?.length > 0 ? (
+            <Carousel
               totalSlides={data?.length}
               visibleSlides={visibleSlides}
               infinite={true}
@@ -122,59 +113,46 @@ const PopularProducts = ({ data }: { data: any }) => {
                 </Box>
               ))}
             </Carousel>
-            ) : (
-              <Typography style={{
+          ) : (
+            <Typography
+              style={{
                 textAlign: "center",
                 fontSize: "20px",
                 fontWeight: 600,
                 color: "#333E48",
-
-              }}>No Products Found</Typography>
-            )}
-          </Box>
-
-        )
-      }
-
-
-
-
+              }}
+            >
+              No Products Found
+            </Typography>
+          )}
+        </Box>
+      )}
     </Container>
   );
 };
 
-
 export const PopularStyled = styled.div`
-display: flex;
- justify-content: space-between;
+  display: flex;
+  justify-content: space-between;
 
-@media (max-width: 1100px) {
-  display: block;
-   
-}
-  
-  `;
+  @media (max-width: 1100px) {
+    display: block;
+  }
+`;
 export const Category = styled.a`
-padding-right: 15px;
-font-size: 16px;
-cursor: pointer;
-text-align: center;
-display: inline-block;
-align-items: center;
-  
- 
-   
-  `;
+  padding-right: 15px;
+  font-size: 16px;
+  cursor: pointer;
+  text-align: center;
+  display: inline-block;
+  align-items: center;
+`;
 export const CategoryItem = styled.div`
-  
   text-align: center;
 
   @media (max-width: 1100px) {
     margin-top: 20px;
-
   }
-  
-  
 `;
 
 export default PopularProducts;

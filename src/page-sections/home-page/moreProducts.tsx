@@ -13,13 +13,11 @@ type Props = { products: SingleProductProps[] };
 
 const MoreProducts: FC<Props> = ({ products }) => {
   return (
-    <Container mb="70px">
+    <>
       <FlexBox
         justifyContent="space-between"
-        alignItems="center"
         flexDirection="column"
-        textAlign="center"
-        mb="1.5rem"
+        marginBottom={"1rem"}
       >
         <h2
           style={{
@@ -41,7 +39,7 @@ const MoreProducts: FC<Props> = ({ products }) => {
           </Grid>
         ))}
       </Grid>
-    </Container>
+    </>
   );
 };
 

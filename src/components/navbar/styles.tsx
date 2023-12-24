@@ -14,9 +14,13 @@ const StyledNavbar = styled.div`
     :hover {
       color: ${getTheme("colors.primary.main")};
     }
+    @media only screen and (max-width: 1320px) {
+      font-size: 12px;
+    }
   }
   .nav-link:last-child {
     margin-right: 0px;
+    font-weight: bold;
   }
 
   .root-child {
@@ -43,111 +47,124 @@ const StyledNavbar = styled.div`
     display: block;
   }
 
-
-  .gaming-button{
+  .gaming-button {
     cursor: pointer;
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 14px 10px;
-   outline:none;
-   border: none;
+    outline: none;
+    border: none;
     /* background: linear-gradient(rgb(38, 71, 236) 40%, rgb(149, 67, 230) 100%); */
     padding: 11px 1.2rem;
     font-weight: 600;
-background-color:#1E99F8;
+    background-color: #1e99f8;
     transition: all 150ms ease-in-out 0s;
     font-size: 15px;
     border-radius: 5px;
-    
-    .injected-svg{
+
+    .injected-svg {
       fill: white;
-    /* width: 25px; */
-    /* height: 25px; */
-  }
- span{
-    margin-left:5px;
-    font-size: 15px;
-    font-weight:600;
-    color: white;
-  }
+      /* width: 25px; */
+      /* height: 25px; */
+    }
+    span {
+      margin-left: 5px;
+      font-size: 15px;
+      font-weight: 600;
+      color: white;
+      @media only screen and (max-width: 1320px) {
+        font-size: 12px;
+      }
+    }
 
-
-  :hover{
-    background-color:${getTheme("colors.primary.main")}
+    :hover {
+      background-color: ${getTheme("colors.primary.main")};
+    }
   }
-  }
-  .login-button{
+  .login-button {
     cursor: pointer;
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 14px 10px;
-   outline:none;
-   border: none;
+    outline: none;
+    border: none;
     /* background: linear-gradient(rgb(38, 71, 236) 40%, rgb(149, 67, 230) 100%); */
     padding: 11px 1.2rem;
     font-weight: 600;
-background-color:#0F4569;
+    background-color: #0f4569;
     transition: all 150ms ease-in-out 0s;
     font-size: 15px;
     border-radius: 5px;
- span{
-    margin-left:5px;
-    font-size: 15px;
-    font-weight:600;
-    color: white;
-  }
 
+    .injected-svg {
+      fill: white;
+      /* width: 25px; */
+      /* height: 25px; */
+      @media only screen and (max-width: 1320px) {
+        width: 15px;
+      }
+    }
+    span {
+      margin-left: 5px;
+      font-size: 15px;
+      font-weight: 600;
+      color: white;
+      @media only screen and (max-width: 1320px) {
+        font-size: 12px;
+      }
+    }
 
-  :hover{
-    background-color:${getTheme("colors.primary.main")}
+    :hover {
+      background-color: ${getTheme("colors.primary.main")};
+    }
   }
-  }
-  .gaming-pc-button{
+  .gaming-pc-button {
     cursor: pointer;
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 15px 10px;
-   outline:none;
-   border: none;
+    outline: none;
+    border: none;
     /* background: linear-gradient(rgb(38, 71, 236) 40%, rgb(149, 67, 230) 100%); */
     padding: 11px 1.2rem;
     font-weight: 600;
-background-color:${getTheme("colors.primary.main")};
+    background-color: ${getTheme("colors.primary.main")};
     transition: all 150ms ease-in-out 0s;
     font-size: 15px;
     border-radius: 5px;
 
-    .injected-svg{
+    .injected-svg {
       fill: white;
-    /* width: 25px; */
-    /* height: 25px; */
-  }
- span{
-    margin-left:5px;
-    font-size: 15px;
-    font-weight:600;
-    color: white;
-  }
-  .dropdown-icon {
-    color: ${getTheme("colors.text.muted")};
-  }
- 
-  :hover{
-    background-color:#0F4569;
+      /* width: 25px; */
+      /* height: 25px; */
+      @media only screen and (max-width: 1320px) {
+        width: 15px;
+      }
+    }
+    span {
+      margin-left: 5px;
+      font-size: 15px;
+      font-weight: 600;
+      color: white;
+      @media only screen and (max-width: 1320px) {
+        font-size: 12px;
+      }
+    }
+    .dropdown-icon {
+      color: ${getTheme("colors.text.muted")};
+    }
+
+    :hover {
+      background-color: #0f4569;
+    }
   }
 
-
-  }
- 
- @media only screen and (max-width: 900px) {
+  @media only screen and (max-width: 900px) {
     display: none;
   }
-  
-  
-
 `;
 
 export default StyledNavbar;
