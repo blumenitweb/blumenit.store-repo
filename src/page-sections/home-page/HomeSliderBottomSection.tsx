@@ -70,7 +70,7 @@ const HomeSliderBottomSection: FC = () => {
       option.label.toLowerCase().includes(inputValue.toLowerCase())
     );
   return (
-    <Container>
+    <>
       <Grid container spacing={5}>
         <Grid item lg={4.5} md={6} xs={12}>
           <BannerCard1
@@ -226,7 +226,7 @@ const HomeSliderBottomSection: FC = () => {
           </CardWrapper>
         </Grid>
       </Grid>
-    </Container>
+    </>
   );
 };
 
