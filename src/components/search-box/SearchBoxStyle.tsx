@@ -79,7 +79,7 @@ const StyledSearchBox = styled.div`
 
   @media only screen and (max-width: 400px) {
     .search-button {
-      border-radius: 0 100px 100px 0;
+      /* border-radius: 0 100px 100px 0; */
       padding: 0px;
       margin-right: -15px;
       height: 40px;
@@ -88,9 +88,9 @@ const StyledSearchBox = styled.div`
     }
 
     .search-field {
-      width: 150px !important;
+      width: 100% !important;
       font-size: 12px;
-      margin-left: -20px;
+      margin-left: 0px;
       margin-right: 20px;
     }
 

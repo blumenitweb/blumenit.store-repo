@@ -20,26 +20,24 @@ const MobileNavigationBar: React.FC = () => {
           <NavLink className="link" href={item.href} key={item.title}>
             {item.title === "Cart" && !!cartList.length && (
               <FlexBox
-              borderRadius="300px"
-              bg="error.main"
-              px="5px"
-              py="2px"
-              alignItems="center"
-              justifyContent="center"
-              ml="1rem"
-              mt="-9px"
-            >
-              <Tiny color="white" fontWeight="600">
-                {cartList.length}
-              </Tiny>
-            </FlexBox>
+                borderRadius="300px"
+                bg="error.main"
+                // px="5px"
+                py="2px"
+                alignItems="center"
+                justifyContent="center"
+                ml="1rem"
+                mt="-9px"
+              >
+                <Tiny color="white" fontWeight="600">
+                  {cartList.length}
+                </Tiny>
+              </FlexBox>
             )}
             <Icon className="icon" variant="small">
               {item.icon}
             </Icon>
             {item.title}
-
-            
           </NavLink>
         ))}
       </StyledMobileNavigationBar>

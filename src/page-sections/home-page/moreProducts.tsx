@@ -34,7 +34,7 @@ const MoreProducts: FC<Props> = ({ products }) => {
 
       <Grid container spacing={6}>
         {products.map((product, ind) => (
-          <Grid item lg={2} md={4} sm={6} xs={12} key={ind}>
+          <Grid item lg={2} md={4} sm={6} xs={6} key={ind}>
             <ProductCard19 {...product} />
           </Grid>
         ))}

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import useWindowSize from "@hook/useWindowSize";
 
 const INITIAL_VALUE = {
-  xs: 1,
+  xs: 2,
   sm: 2,
   md: 3,
   lg: 4,

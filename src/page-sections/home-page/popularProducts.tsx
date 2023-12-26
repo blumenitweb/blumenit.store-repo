@@ -45,7 +45,7 @@ const PopularProducts: FC<Section10Props> = ({ products }) => {
   const [visibleSlides, setVisibleSlides] = useState(6);
   const width = useWindowSize();
   const slicegetCategories = getCategories?.slice(0, 8);
-  console.log(slicegetCategories);
+
   useEffect(() => {
     if (width < 500) setVisibleSlides(2);
     else if (width < 650) setVisibleSlides(2);

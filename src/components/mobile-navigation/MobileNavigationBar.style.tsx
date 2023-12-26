@@ -15,7 +15,7 @@ const StyledMobileNavigationBar = styled.div`
   z-index: 999;
 
   .link {
-    flex: 1 1 0;
+    /* flex: 1 1 0; */
     display: flex;
     flex-direction: column;
     justify-content: center;
