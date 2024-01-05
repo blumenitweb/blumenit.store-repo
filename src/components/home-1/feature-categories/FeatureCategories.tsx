@@ -18,7 +18,7 @@ const FeatureCategories: React.FC<any> = (data) => {
   return (
     <Container pt={1} mt="40px" mb="40px">
       <Category style={{ textAlign: "center" }}>
-        <h2
+        <h1
           style={{
             lineHeight: "1px",
             fontSize: "25px",
@@ -28,7 +28,7 @@ const FeatureCategories: React.FC<any> = (data) => {
           className="featureHEader"
         >
           Featured Categories
-        </h2>
+        </h1>
         <p
           style={{
             marginBottom: "40px",

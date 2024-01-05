@@ -27,7 +27,7 @@ const CategoriesSection: FC<Props> = ({ data }) => {
         flexDirection="column"
         // textAlign="center"
       >
-        <h2
+        <h1
           style={{
             fontSize: "25px",
             fontWeight: "bold",
@@ -36,7 +36,7 @@ const CategoriesSection: FC<Props> = ({ data }) => {
           }}
         >
           Featured Categories
-        </h2>
+        </h1>
         <p
           style={{ padding: 0, margin: 0, fontSize: "14px", color: "#333E48" }}
         >

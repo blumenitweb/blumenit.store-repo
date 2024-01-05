@@ -300,7 +300,7 @@ const ProductCard19: FC<SingleProductProps> = (props) => {
               fontSize={12}
               overflow={"hidden"}
               color={"black"}
-              textAlign={"justify"}
+              textAlign={"left"}
               fontWeight={"600"}
               lineHeight={"normal"}
             >

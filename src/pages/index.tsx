@@ -102,6 +102,8 @@ InferGetServerSidePropsType<typeof getServerSideProps>) => {
     (state) => state.homeData.popularProducts
   );
 
+  console.log(data);
+
   return (
     <main>
       <link rel="stylesheet" type="text/css" href="/css/style.css" />
@@ -123,20 +125,26 @@ InferGetServerSidePropsType<typeof getServerSideProps>) => {
         {/* SALE OFFER BANNERS AREA */}
         {/* <OfferBanner img="/assets/images/offer-banner1.jpg" /> */}
 
-        <HomeSliderBottomSection />
+        <HomeSliderBottomSection
+          data={data?.poster_under_carousel_data_serializer}
+        />
         <div style={{ height: "2rem" }} />
         {/* MORE PRODUCTS AREA */}
         <MoreProducts products={data.featured_products} />
         <div style={{ height: "2rem" }} />
         {/* SALE OFFER BANNERS AREA */}
-        <OfferBanner img="/assets/images/add-banner1.png" />
+        <OfferBanner
+          img={data?.poster_under_static_data_serializer[0]?.image}
+        />
         <div style={{ height: "2rem" }} />
         {/* SELECTED PRODUCTS AREA */}
         <SelectedProducts products={data.featured_products} />
         <div style={{ height: "2rem" }} />
 
         {/* DISCOUNT OFFER BANNER AREA */}
-        <OfferBanner img="https://apis.blumenit.com/mediafiles/HomeImage/banner1.png" />
+        <OfferBanner
+          img={data?.poster_under_static_data_serializer[1]?.image}
+        />
         <div style={{ height: "2rem" }} />
         {/* FEATURES BRAND LIST AREA */}
         <FeatureBrands brands={data?.brand_list && (data?.brand_list as any)} />

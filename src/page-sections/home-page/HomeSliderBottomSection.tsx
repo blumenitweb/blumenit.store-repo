@@ -46,7 +46,7 @@ const CardWrapper = styled.div`
 // `
 // );
 
-const HomeSliderBottomSection: FC = () => {
+const HomeSliderBottomSection: FC = ({ data }) => {
   const compares = [];
 
   const options = [
@@ -77,7 +77,7 @@ const HomeSliderBottomSection: FC = () => {
             url="#"
             title="For Men's"
             subTitle="Starting At $29"
-            img="/assets/images/sub-carusel1.png"
+            img={data[0]?.image}
             style={{ borderRadius: 0 }}
           />
         </Grid>
@@ -88,7 +88,7 @@ const HomeSliderBottomSection: FC = () => {
             subTitle="25% Off"
             title="For Women's"
             contentPosition="right"
-            img="/assets/images/sub-carusel2.png"
+            img={data[1]?.image}
             style={{ borderRadius: 0 }}
           />
         </Grid>

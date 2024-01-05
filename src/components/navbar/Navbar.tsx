@@ -440,11 +440,13 @@ const Navbar: FC<NavbarProps> = ({ navListOpen }) => {
         <FlexBox style={{ gap: 20 }}></FlexBox>
 
         <FlexBox style={{ gap: 32 }} alignItems="center">
-          <button className="gaming-button">
-            <span style={{ textTransform: "uppercase", fontWeight: "bold" }}>
-              Gaming
-            </span>
-          </button>
+          <Link href={"/gaming"}>
+            <button className="gaming-button">
+              <span style={{ textTransform: "uppercase", fontWeight: "bold" }}>
+                Gaming
+              </span>
+            </button>
+          </Link>
 
           {renderNestedNav(navbarNavigations, true)}
         </FlexBox>
