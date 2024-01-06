@@ -317,7 +317,9 @@ const Navbar: FC<NavbarProps> = ({ navListOpen }) => {
                   {nav.title}
                 </Badge>
               ) : (
-                <Span className="nav-link">{nav.title}</Span>
+                <Span color="white" className="nav-link">
+                  {nav.title}
+                </Span>
               )}
             </NavLink>
           );
@@ -410,6 +412,7 @@ const Navbar: FC<NavbarProps> = ({ navListOpen }) => {
     });
   };
 
+  console.log(navbarNavigations);
   return (
     <StyledNavbar>
       <Container
@@ -419,19 +422,23 @@ const Navbar: FC<NavbarProps> = ({ navListOpen }) => {
         justifyContent="space-between"
       >
         <Categories open={navListOpen}>
-          <Button width="278px" height="40px" bg="body.default" variant="text">
-            <Icon color="primary">categories</Icon>
+          <Button width="278px" height="40px" bg="#F73F00" variant="text">
+            <Icon defaultcolor="#FFFFFF">categories</Icon>
             <Typography
               ml="10px"
               flex="1 1 0"
               fontWeight="600"
               textAlign="left"
-              color="text.muted"
+              color="white"
             >
               Categories
             </Typography>
 
-            <Icon className="dropdown-icon" variant="small">
+            <Icon
+              className="dropdown-icon"
+              defaultcolor="#FFFFFF"
+              variant="small"
+            >
               chevron-right
             </Icon>
           </Button>

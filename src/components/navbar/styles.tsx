@@ -4,7 +4,8 @@ import styled from "styled-components";
 const StyledNavbar = styled.div`
   position: relative;
   height: 60px;
-  background: ${getTheme("colors.body.paper")};
+  // background: ${getTheme("colors.body.paper")};
+  background-color:#1E99F8;
   box-shadow: ${getTheme("shadows.regular")};
 
   .nav-link {
@@ -58,7 +59,7 @@ const StyledNavbar = styled.div`
     /* background: linear-gradient(rgb(38, 71, 236) 40%, rgb(149, 67, 230) 100%); */
     padding: 11px 1.2rem;
     font-weight: 600;
-    background-color: #1e99f8;
+    background-color: #0F4569;
     transition: all 150ms ease-in-out 0s;
     font-size: 15px;
     border-radius: 5px;
@@ -131,7 +132,7 @@ const StyledNavbar = styled.div`
     /* background: linear-gradient(rgb(38, 71, 236) 40%, rgb(149, 67, 230) 100%); */
     padding: 11px 1.2rem;
     font-weight: 600;
-    background-color: ${getTheme("colors.primary.main")};
+    background-color: #0F4569;
     transition: all 150ms ease-in-out 0s;
     font-size: 15px;
     border-radius: 5px;
@@ -158,7 +159,7 @@ const StyledNavbar = styled.div`
     }
 
     :hover {
-      background-color: #0f4569;
+      background-color: ${getTheme("colors.primary.main")};
     }
   }
 

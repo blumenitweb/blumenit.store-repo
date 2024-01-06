@@ -73,7 +73,7 @@ const StyledButton = styled.button<Props>(
           border: "none",
           color: `${color}.main`,
           "&:hover": {
-            bg: color ? `${color}.light` : "gray.100",
+            // bg: color ? `${color}.light` : "gray.100",
           },
         },
         outlined: {

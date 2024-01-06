@@ -102,8 +102,6 @@ InferGetServerSidePropsType<typeof getServerSideProps>) => {
     (state) => state.homeData.popularProducts
   );
 
-  console.log(data);
-
   return (
     <main>
       <link rel="stylesheet" type="text/css" href="/css/style.css" />
