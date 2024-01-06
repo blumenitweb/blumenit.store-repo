@@ -44,8 +44,7 @@ const App: FC<AppProps> = ({ Component, pageProps }: any) => {
               name="viewport"
               content="width=device-width, initial-scale=1"
             /> */}
-         
-          
+
             {/* new meat tags  */}
             <meta
               name="viewport"
