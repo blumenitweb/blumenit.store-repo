@@ -63,19 +63,19 @@ export default class extends Document {
           <link
             rel="apple-touch-icon"
             sizes="180x180"
-            href="/Blumen-It.png"
+            href="/Blumen-IT.png"
           />
           <link
             rel="icon"
-            type="image/png"
+            type=""
             sizes="32x32"
-            href="/Blumen-It.png"
+            href="/Blumen-IT.png"
           />
           <link
             rel="icon"
             type="image/png"
             sizes="16x16"
-            href="/Blumen-It.png"
+            href="/Blumen-IT.png"
           />
           <link rel="manifest" href="/site.webmanifest" />
           <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5" />
