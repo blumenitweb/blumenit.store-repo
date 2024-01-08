@@ -736,15 +736,7 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
             </Grid>
           </Grid>
         </Box>
-      ) : (
-        <Spinner
-          style={{
-            position: "absolute",
-            top: "50%",
-            left: "50%",
-          }}
-        />
-      )}
+      ) : null}
     </>
   );
 };
