@@ -27,6 +27,7 @@ import { toast } from "react-toastify";
 import { SingleProductProps } from "@redux/types/apiProps";
 import { addToCompare, addToWishlist } from "@redux/reducers/productReducer";
 import { APP_URL } from "pages/api/hello";
+import Spinner from "@component/Spinner";
 export interface ProductIntroProps {
   imgUrl?: string[];
   title: string;
@@ -174,111 +175,115 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
   }, [routerId]);
 
   return (
-    <Box overflow="hidden">
-      <Grid container justifyContent="center" spacing={12}>
-        <Grid item md={6} xs={12} alignItems="center">
-          <Box>
-            <ProductModal
-              handle={
-                <FlexBox justifyContent="center" mb="50px">
-                  <Image
-                    width="100%"
-                    height={600}
-                    src={product?.product_images[selectedImage]?.file}
-                    style={{ objectFit: "contain", cursor: "pointer" }}
-                  />
-                </FlexBox>
-              }
-            >
+    <>
+      {product.id ? (
+        <Box overflow="hidden">
+          <Grid container justifyContent="center" spacing={12}>
+            <Grid item md={6} xs={12} alignItems="center">
               <Box>
-                <ModalCarousel {...product} />
-              </Box>
-            </ProductModal>
-
-            <FlexBox overflow="auto">
-              {product.product_images.map((url, ind) => (
-                <Box
-                  size={70}
-                  minWidth={70}
-                  bg="white"
-                  borderRadius="10px"
-                  display="flex"
-                  justifyContent="center"
-                  alignItems="center"
-                  cursor="pointer"
-                  border="1px solid"
-                  key={ind}
-                  ml={ind === 0 && "auto"}
-                  mr={
-                    ind === product.product_images.length - 1 ? "auto" : "10px"
+                <ProductModal
+                  handle={
+                    <FlexBox justifyContent="center" mb="50px">
+                      <Image
+                        width="100%"
+                        height={600}
+                        src={product?.product_images[selectedImage]?.file}
+                        style={{ objectFit: "contain", cursor: "pointer" }}
+                      />
+                    </FlexBox>
                   }
-                  borderColor={
-                    selectedImage === ind ? "primary.main" : "gray.400"
-                  }
-                  onClick={handleImageClick(ind)}
                 >
-                  <Avatar src={url.file} borderRadius="10px" size={40} />
-                </Box>
-              ))}
-            </FlexBox>
-          </Box>
-        </Grid>
+                  <Box>
+                    <ModalCarousel {...product} />
+                  </Box>
+                </ProductModal>
 
-        <Grid item md={6} xs={12} alignItems="center">
-          <Divider bg="gray.300" mb="0.5rem" />
-          <H1 width="85%" mb="0.5rem" fontSize="20px">
-            {product?.short_description}
-          </H1>
-          <FlexBox justifyContent="space-between">
-            <Typography fontSize="16px" mt="0.5rem">
-              <Customspan>Brand:</Customspan> {product?.brand?.title}
-            </Typography>
-            <Typography fontSize="16px" mt="0.5rem">
-              <Customspan>SKU:</Customspan> {product?.sku}
-            </Typography>
-            <FlexBox justifyContent="flex-end">
-              <CustomButton>
-                <Small>
-                  {product?.availibility_upcoming_status
-                    ? "UPCOMING"
-                    : product?.availibility_pre_order_status
-                    ? "Pre Order"
-                    : product?.quantity > 0
-                    ? "IN STOCK"
-                    : "OUT OF STOCK"}
-                  {/* {product?.quantity > 0 ? "IN STOCK" : "OUT OF STOCK"} */}
-                </Small>
-              </CustomButton>
-              {product?.offer_discount_price > 0 && (
-                <OfferButton>
-                  <Small>OFFER</Small>
-                </OfferButton>
-              )}
-            </FlexBox>
-          </FlexBox>
-          <Divider bg="gray.300" mb="0.5rem" />
-          <H6 mb="0.1rem" fontSize="20px">
-            Key Features
-          </H6>
-          {product?.product_specification?.map(
-            (spec) =>
-              spec?.title_name === "Key Features" &&
-              spec?.specification_values.map((spe, ind) => (
-                <Typography fontSize="16px" mt="0.5rem" key={ind}>
-                  <li>
-                    <Customspan>{spe.key}:</Customspan> {spe?.value}
-                  </li>
+                <FlexBox overflow="auto">
+                  {product.product_images.map((url, ind) => (
+                    <Box
+                      size={70}
+                      minWidth={70}
+                      bg="white"
+                      borderRadius="10px"
+                      display="flex"
+                      justifyContent="center"
+                      alignItems="center"
+                      cursor="pointer"
+                      border="1px solid"
+                      key={ind}
+                      ml={ind === 0 && "auto"}
+                      mr={
+                        ind === product.product_images.length - 1
+                          ? "auto"
+                          : "10px"
+                      }
+                      borderColor={
+                        selectedImage === ind ? "primary.main" : "gray.400"
+                      }
+                      onClick={handleImageClick(ind)}
+                    >
+                      <Avatar src={url.file} borderRadius="10px" size={40} />
+                    </Box>
+                  ))}
+                </FlexBox>
+              </Box>
+            </Grid>
+
+            <Grid item md={6} xs={12} alignItems="center">
+              <Divider bg="gray.300" mb="0.5rem" />
+              <H1 width="85%" mb="0.5rem" fontSize="20px">
+                {product?.short_description}
+              </H1>
+              <FlexBox justifyContent="space-between">
+                <Typography fontSize="16px" mt="0.5rem">
+                  <Customspan>Brand:</Customspan> {product?.brand?.title}
                 </Typography>
-              ))
-          )}
-          <Divider bg="gray.300" mb="0.5rem" />
-          {/* {product?.warranty && (
+                <Typography fontSize="16px" mt="0.5rem">
+                  <Customspan>SKU:</Customspan> {product?.sku}
+                </Typography>
+                <FlexBox justifyContent="flex-end">
+                  <CustomButton>
+                    <Small>
+                      {product?.availibility_upcoming_status
+                        ? "UPCOMING"
+                        : product?.availibility_pre_order_status
+                        ? "Pre Order"
+                        : product?.quantity > 0
+                        ? "IN STOCK"
+                        : "OUT OF STOCK"}
+                      {/* {product?.quantity > 0 ? "IN STOCK" : "OUT OF STOCK"} */}
+                    </Small>
+                  </CustomButton>
+                  {product?.offer_discount_price > 0 && (
+                    <OfferButton>
+                      <Small>OFFER</Small>
+                    </OfferButton>
+                  )}
+                </FlexBox>
+              </FlexBox>
+              <Divider bg="gray.300" mb="0.5rem" />
+              <H6 mb="0.1rem" fontSize="20px">
+                Key Features
+              </H6>
+              {product?.product_specification?.map(
+                (spec) =>
+                  spec?.title_name === "Key Features" &&
+                  spec?.specification_values.map((spe, ind) => (
+                    <Typography fontSize="16px" mt="0.5rem" key={ind}>
+                      <li>
+                        <Customspan>{spe.key}:</Customspan> {spe?.value}
+                      </li>
+                    </Typography>
+                  ))
+              )}
+              <Divider bg="gray.300" mb="0.5rem" />
+              {/* {product?.warranty && (
             <Typography fontWeight="600" fontSize="14px" mb="0.5rem">
               Warranty: {product.warranty}
             </Typography>
           )} */}
 
-          {/* <FlexBox>
+              {/* <FlexBox>
               <H2
             fontSize="20px"
             color="customColors.baseFont"
@@ -297,86 +302,90 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
 
           </FlexBox> */}
 
-          <Grid style={{ marginTop: "10px" }} container spacing={6}>
-            <Grid item md={7} xs={12} alignItems="center">
-              <H2 fontSize="20px" color="customColors.baseFont" lineHeight="1">
-                AED:{" "}
-                {warranty_value !== 0 && warranty_type === "PERCENTAGE"
-                  ? (
-                      Number(real_price) +
-                      (Number(real_price) / 100) * warranty_value
-                    ).toFixed(2)
-                  : warranty_value !== 0 && warranty_type === "FLAT"
-                  ? (warranty_value * Number(real_price)).toFixed(2)
-                  : Number(real_price).toFixed(2)}
-              </H2>
+              <Grid style={{ marginTop: "10px" }} container spacing={6}>
+                <Grid item md={7} xs={12} alignItems="center">
+                  <H2
+                    fontSize="20px"
+                    color="customColors.baseFont"
+                    lineHeight="1"
+                  >
+                    AED:{" "}
+                    {warranty_value !== 0 && warranty_type === "PERCENTAGE"
+                      ? (
+                          Number(real_price) +
+                          (Number(real_price) / 100) * warranty_value
+                        ).toFixed(2)
+                      : warranty_value !== 0 && warranty_type === "FLAT"
+                      ? (warranty_value * Number(real_price)).toFixed(2)
+                      : Number(real_price).toFixed(2)}
+                  </H2>
 
-              <FlexBox
-                justifyContent="space-between"
-                alignItems="center"
-                mb={2}
-              >
-                {!!product?.price ? (
-                  <SemiSpan mt={3} fontSize={14} fontWeight={600}>
-                    {real_price === product?.price?.toFixed(2) ? (
-                      // <p> &nbsp; </p>
-                      <></>
+                  <FlexBox
+                    justifyContent="space-between"
+                    alignItems="center"
+                    mb={2}
+                  >
+                    {!!product?.price ? (
+                      <SemiSpan mt={3} fontSize={14} fontWeight={600}>
+                        {real_price === product?.price?.toFixed(2) ? (
+                          // <p> &nbsp; </p>
+                          <></>
+                        ) : (
+                          <del>AED {product?.price?.toFixed(2)}</del>
+                        )}
+                      </SemiSpan>
                     ) : (
-                      <del>AED {product?.price?.toFixed(2)}</del>
-                    )}
-                  </SemiSpan>
-                ) : (
-                  <SemiSpan fontWeight={600}>
-                    {/* <p> &nbsp; </p> */}
-                    <></>
-                  </SemiSpan>
-                )}
-              </FlexBox>
-
-              <FlexBox justifyContent="space-between">
-                <Typography>
-                  <FlexBox mb="0.5rem">
-                    {product?.in_house_product && (
-                      <Chip
-                        bg="customColors.baseFont"
-                        color="primary.text"
-                        fontSize="12px"
-                        p="5px 10px"
-                        // ml="0.5rem"
-                      >
-                        In House Product
-                      </Chip>
+                      <SemiSpan fontWeight={600}>
+                        {/* <p> &nbsp; </p> */}
+                        <></>
+                      </SemiSpan>
                     )}
                   </FlexBox>
-                  <FlexBox mb="0.5rem">
-                    <Chip
-                      bg="customColors.pest"
-                      color="primary.text"
-                      fontSize="12px"
-                      p="4px"
-                    >
-                      Fulfilled by Blumenit
-                    </Chip>
-                  </FlexBox>
 
-                  <FlexBox mb="0.5rem">
-                    {product?.offer_discount_price ? (
-                      <Chip
-                        bg="customColors.green"
-                        color="primary.text"
-                        fontSize="10px"
-                        p="5px 10px"
-                        mr="0.5rem"
-                      >
-                        {product.offer_discount_price_type === "flat" &&
-                          product.offer_discount_price_type}{" "}
-                        {product?.offer_discount_price}{" "}
-                        {product.offer_discount_price_type !== "flat" &&
-                          product.offer_discount_price_type}{" "}
-                        OFF
-                      </Chip>
-                    ) : null}
-                    {/* <Chip
+                  <FlexBox justifyContent="space-between">
+                    <Typography>
+                      <FlexBox mb="0.5rem">
+                        {product?.in_house_product && (
+                          <Chip
+                            bg="customColors.baseFont"
+                            color="primary.text"
+                            fontSize="12px"
+                            p="5px 10px"
+                            // ml="0.5rem"
+                          >
+                            In House Product
+                          </Chip>
+                        )}
+                      </FlexBox>
+                      <FlexBox mb="0.5rem">
+                        <Chip
+                          bg="customColors.pest"
+                          color="primary.text"
+                          fontSize="12px"
+                          p="4px"
+                        >
+                          Fulfilled by Blumenit
+                        </Chip>
+                      </FlexBox>
+
+                      <FlexBox mb="0.5rem">
+                        {product?.offer_discount_price ? (
+                          <Chip
+                            bg="customColors.green"
+                            color="primary.text"
+                            fontSize="10px"
+                            p="5px 10px"
+                            mr="0.5rem"
+                          >
+                            {product.offer_discount_price_type === "flat" &&
+                              product.offer_discount_price_type}{" "}
+                            {product?.offer_discount_price}{" "}
+                            {product.offer_discount_price_type !== "flat" &&
+                              product.offer_discount_price_type}{" "}
+                            OFF
+                          </Chip>
+                        ) : null}
+                        {/* <Chip
                       bg="customColors.blue"
                       color="primary.text"
                       fontSize="10px"
@@ -384,116 +393,116 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
                     >
                       BEST SELLER
                     </Chip> */}
+                      </FlexBox>
+                      <FlexBox mb="0.5rem">
+                        {product?.vat_type && product?.vat_type ? (
+                          <Typography fontSize="12px" mb="0.5rem" mr="1rem">
+                            {/* <Customspan>VAT:</Customspan>  VAT: &nbsp;{product?.vat} &nbsp;% */}
+                            VAT: &nbsp;{product?.vat} &nbsp;%&nbsp;&nbsp; &nbsp;
+                          </Typography>
+                        ) : (
+                          <Typography fontSize="12px" mb="0.5rem">
+                            Inclusive of VAT.
+                          </Typography>
+                        )}
+                      </FlexBox>
+                    </Typography>
+
+                    <Typography style={{ marginTop: "-45px" }}>
+                      <img width="76px" src={product?.brand?.logo} alt="logo" />
+
+                      <Typography mt={3}>
+                        <a
+                          style={{
+                            cursor: "pointer",
+                          }}
+                        >
+                          <Icon
+                            style={{
+                              display: "flex",
+                              justifyContent: "center",
+                            }}
+                            className="favorite-icon"
+                            variant="medium"
+                            onClick={() => handleCompare()}
+                          >
+                            compare
+                          </Icon>
+                        </a>
+
+                        <Typography fontSize="10px">Add to Compare</Typography>
+                      </Typography>
+
+                      <Typography>
+                        <Icon
+                          style={{
+                            marginTop: "10px",
+                            cursor: "pointer",
+                            display: "flex",
+                            justifyContent: "center",
+                          }}
+                          className="favorite-icon outlined-icon"
+                          // color="primary.muted"
+                          variant="medium"
+                          onClick={() => handleWishList(1)}
+                        >
+                          wish
+                        </Icon>
+
+                        <Typography fontSize="10px">Add to WishList</Typography>
+                      </Typography>
+                    </Typography>
+                  </FlexBox>
+
+                  <FlexBox mt={3} mb="0.5rem">
+                    <Box>
+                      <Rating
+                        color="warn"
+                        value={product?.avg_rating ? product?.avg_rating : 0}
+                        outof={5}
+                      />
+                    </Box>
                   </FlexBox>
                   <FlexBox mb="0.5rem">
-                    {product?.vat_type && product?.vat_type ? (
-                      <Typography fontSize="12px" mb="0.5rem" mr="1rem">
-                        {/* <Customspan>VAT:</Customspan>  VAT: &nbsp;{product?.vat} &nbsp;% */}
-                        VAT: &nbsp;{product?.vat} &nbsp;%&nbsp;&nbsp; &nbsp;
-                      </Typography>
-                    ) : (
-                      <Typography fontSize="12px" mb="0.5rem">
-                        Inclusive of VAT.
-                      </Typography>
-                    )}
+                    <Typography fontSize="12px" mb="0.5rem">
+                      {product.product_reviews?.length} Review
+                      {product.product_reviews?.length > 1 && "s"}
+                    </Typography>
                   </FlexBox>
-                </Typography>
 
-                <Typography style={{ marginTop: "-45px" }}>
-                  <img width="76px" src={product?.brand?.logo} alt="logo" />
-
-                  <Typography mt={3}>
-                    <a
-                      style={{
-                        cursor: "pointer",
-                      }}
-                    >
-                      <Icon
-                        style={{
-                          display: "flex",
-                          justifyContent: "center",
-                        }}
-                        className="favorite-icon"
-                        variant="medium"
-                        onClick={() => handleCompare()}
+                  <FlexBox className="flex" mb="1rem">
+                    {iconList.map((item) => (
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noreferrer noopenner"
+                        key={item.iconName}
                       >
-                        compare
-                      </Icon>
-                    </a>
-
-                    <Typography fontSize="10px">Add to Compare</Typography>
-                  </Typography>
-
-                  <Typography>
-                    <Icon
-                      style={{
-                        marginTop: "10px",
-                        cursor: "pointer",
-                        display: "flex",
-                        justifyContent: "center",
-                      }}
-                      className="favorite-icon outlined-icon"
-                      // color="primary.muted"
-                      variant="medium"
-                      onClick={() => handleWishList(1)}
-                    >
-                      wish
-                    </Icon>
-
-                    <Typography fontSize="10px">Add to WishList</Typography>
-                  </Typography>
-                </Typography>
-              </FlexBox>
-
-              <FlexBox mt={3} mb="0.5rem">
-                <Box>
-                  <Rating
-                    color="warn"
-                    value={product?.avg_rating ? product?.avg_rating : 0}
-                    outof={5}
-                  />
-                </Box>
-              </FlexBox>
-              <FlexBox mb="0.5rem">
-                <Typography fontSize="12px" mb="0.5rem">
-                  {product.product_reviews?.length} Review
-                  {product.product_reviews?.length > 1 && "s"}
-                </Typography>
-              </FlexBox>
-
-              <FlexBox className="flex" mb="1rem">
-                {iconList.map((item) => (
-                  <a
-                    href={item.url}
-                    target="_blank"
-                    rel="noreferrer noopenner"
-                    key={item.iconName}
-                  >
-                    <Icon size="30px" defaultcolor="auto">
-                      {item.iconName}
-                    </Icon>
-                  </a>
-                ))}
-                {/* <Typography fontSize="10px" ml="4.5rem" mb="0.5rem">
+                        <Icon size="30px" defaultcolor="auto">
+                          {item.iconName}
+                        </Icon>
+                      </a>
+                    ))}
+                    {/* <Typography fontSize="10px" ml="4.5rem" mb="0.5rem">
                   Share
                 </Typography> */}
-              </FlexBox>
-            </Grid>
+                  </FlexBox>
+                </Grid>
 
-            <Grid
-              item
-              md={5}
-              xs={12}
-              mb="1rem"
-              alignItems="center"
-              style={{ borderLeft: "1px solid lightgray" }}
-            >
-              {product?.product_warranties?.length > 0 && (
-                <>
-                  <Typography fontSize="14px" fontWeight="600" mb="0.5rem">
-                    Select Your Product Warranty
-                  </Typography>
-                  {/* <Radio
+                <Grid
+                  item
+                  md={5}
+                  xs={12}
+                  mb="1rem"
+                  alignItems="center"
+                  style={{ borderLeft: "1px solid lightgray" }}
+                >
+                  {product?.product_warranties?.length > 0 && (
+                    <>
+                      <Typography fontSize="14px" fontWeight="600" mb="0.5rem">
+                        Select Your Product Warranty
+                      </Typography>
+                      {/* <Radio
                 name="warranty"
                 mb="1.5rem"
                 color="secondary"
@@ -503,40 +512,44 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
                   </Typography>
                 }
               /> */}
-                  {product?.product_warranties &&
-                    product?.product_warranties?.map((warranty) => (
-                      <Radio
-                        value={warranty?.id}
-                        onChange={(e) => (
-                          setProductWarranty(parseInt(e.target.value)),
-                          setWarrantyValue(warranty?.warranty_value),
-                          setWarrantyType(warranty?.warranty_value_type)
-                        )}
-                        mb=".5rem"
-                        color="secondary"
-                        name="warranty"
-                        // checked={warranty?.warranty_value===0 ? true : false}
-                        defaultChecked={
-                          warranty?.warranty_value === 0 ? true : false
-                        }
-                        label={
-                          <Typography ml="6px" fontWeight="300" fontSize="12px">
-                            {warranty?.warranty_title} :{" "}
-                            {warranty?.warranty_value === 0
-                              ? "Free"
-                              : warranty?.warranty_value}{" "}
-                            {warranty?.warranty_value_type === "PERCENTAGE" &&
-                            warranty?.warranty_value !== 0
-                              ? "%"
-                              : warranty?.warranty_value_type === "FLAT" &&
-                                warranty?.warranty_value !== 0
-                              ? "Flat"
-                              : ""}
-                          </Typography>
-                        }
-                      />
-                    ))}
-                  {/* <Typography fontSize="14px" fontWeight="600" mb="1rem">
+                      {product?.product_warranties &&
+                        product?.product_warranties?.map((warranty) => (
+                          <Radio
+                            value={warranty?.id}
+                            onChange={(e) => (
+                              setProductWarranty(parseInt(e.target.value)),
+                              setWarrantyValue(warranty?.warranty_value),
+                              setWarrantyType(warranty?.warranty_value_type)
+                            )}
+                            mb=".5rem"
+                            color="secondary"
+                            name="warranty"
+                            // checked={warranty?.warranty_value===0 ? true : false}
+                            defaultChecked={
+                              warranty?.warranty_value === 0 ? true : false
+                            }
+                            label={
+                              <Typography
+                                ml="6px"
+                                fontWeight="300"
+                                fontSize="12px"
+                              >
+                                {warranty?.warranty_title} :{" "}
+                                {warranty?.warranty_value === 0
+                                  ? "Free"
+                                  : warranty?.warranty_value}{" "}
+                                {warranty?.warranty_value_type ===
+                                  "PERCENTAGE" && warranty?.warranty_value !== 0
+                                  ? "%"
+                                  : warranty?.warranty_value_type === "FLAT" &&
+                                    warranty?.warranty_value !== 0
+                                  ? "Flat"
+                                  : ""}
+                              </Typography>
+                            }
+                          />
+                        ))}
+                      {/* <Typography fontSize="14px" fontWeight="600" mb="1rem">
                 Additional Warranty - Free
               </Typography>
               <Select
@@ -544,93 +557,93 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
                 options={WarrantyList}
                 mb="1rem"
               /> */}
-                  {/* <TextArea
+                      {/* <TextArea
                 defaultValue=""
                 rows={4}
                 mb="2rem"
                 borderRadius={10}
                 fullwidth
               /> */}
-                </>
-              )}
-            </Grid>
-          </Grid>
+                    </>
+                  )}
+                </Grid>
+              </Grid>
 
-          <Divider mt={4} bg="gray.300" mb="0.5rem" />
+              <Divider mt={4} bg="gray.300" mb="0.5rem" />
 
-          <div
-            style={{
-              display: "flex",
-              marginBottom: "15px",
-            }}
-          >
-            <input
-              type="number"
-              value={amount}
-              onChange={(e) => setAmount(parseInt(e.target.value))}
-              style={{
-                width: "50px",
-                height: "40px",
-                textAlign: "center",
-                borderRadius: "5px",
-                border: "0.5px solid #e0e0e0",
-                marginRight: "15px",
-              }}
-            />
-
-            <FlexBox>
-              <Button
-                variant="contained"
-                size="small"
-                style={{ color: "white" }}
-                bg="customColors.green"
-                color="primary"
-                max-value={product?.quantity}
-                min-value={1}
-                // mb="36px"
-                onClick={() => handleCartAmountChange(amount)}
-                disabled={
-                  product?.quantity === null ||
-                  product?.quantity === 0 ||
-                  amount < 1 ||
-                  amount > product?.quantity ||
-                  product?.availibility_upcoming_status
-                }
+              <div
+                style={{
+                  display: "flex",
+                  marginBottom: "15px",
+                }}
               >
-                <Icon
-                  className="favorite-icon outlined-icon"
-                  variant="small"
-                  mr=".5rem"
-                >
-                  cartLogo
-                </Icon>
-                Add to Cart
-              </Button>
+                <input
+                  type="number"
+                  value={amount}
+                  onChange={(e) => setAmount(parseInt(e.target.value))}
+                  style={{
+                    width: "50px",
+                    height: "40px",
+                    textAlign: "center",
+                    borderRadius: "5px",
+                    border: "0.5px solid #e0e0e0",
+                    marginRight: "15px",
+                  }}
+                />
 
-              {product.product_condition === "null" && (
-                <FlexBox alignItems="center" ml="20px" mt="-0.5rem">
-                  <Icon
-                    className="favorite-icon outlined-icon"
-                    variant="small"
-                    mr=".5rem"
-                    color="primary-muted"
+                <FlexBox>
+                  <Button
+                    variant="contained"
+                    size="small"
+                    style={{ color: "white" }}
+                    bg="customColors.green"
+                    color="primary"
+                    max-value={product?.quantity}
+                    min-value={1}
+                    // mb="36px"
+                    onClick={() => handleCartAmountChange(amount)}
+                    disabled={
+                      product?.quantity === null ||
+                      product?.quantity === 0 ||
+                      amount < 1 ||
+                      amount > product?.quantity ||
+                      product?.availibility_upcoming_status
+                    }
                   >
-                    condition
-                  </Icon>
-                  <SemiSpan>Condition:</SemiSpan>
-                  <Link href="/shop/fdfdsa">
-                    <a>
-                      <H6 lineHeight="1" ml="8px">
-                        {product.product_condition}
-                      </H6>
-                    </a>
-                  </Link>
-                </FlexBox>
-              )}
-            </FlexBox>
-          </div>
+                    <Icon
+                      className="favorite-icon outlined-icon"
+                      variant="small"
+                      mr=".5rem"
+                    >
+                      cartLogo
+                    </Icon>
+                    Add to Cart
+                  </Button>
 
-          {/* <FlexBox alignItems="center" mb="36px">
+                  {product.product_condition === "null" && (
+                    <FlexBox alignItems="center" ml="20px" mt="-0.5rem">
+                      <Icon
+                        className="favorite-icon outlined-icon"
+                        variant="small"
+                        mr=".5rem"
+                        color="primary-muted"
+                      >
+                        condition
+                      </Icon>
+                      <SemiSpan>Condition:</SemiSpan>
+                      <Link href="/shop/fdfdsa">
+                        <a>
+                          <H6 lineHeight="1" ml="8px">
+                            {product.product_condition}
+                          </H6>
+                        </a>
+                      </Link>
+                    </FlexBox>
+                  )}
+                </FlexBox>
+              </div>
+
+              {/* <FlexBox alignItems="center" mb="36px">
             <Button
               p="9px"
               variant="outlined"
@@ -654,7 +667,7 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
               <Icon variant="small">plus</Icon>
             </Button>
           </FlexBox> */}
-          {/* 
+              {/* 
           <Grid container spacing={6}>
             <Grid item md={6} xs={12} alignItems="center">
               <Card p="10px 10px" mb="0.5rem">
@@ -720,9 +733,19 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
               </Card>
             </Grid>
           </Grid> */}
-        </Grid>
-      </Grid>
-    </Box>
+            </Grid>
+          </Grid>
+        </Box>
+      ) : (
+        <Spinner
+          style={{
+            position: "absolute",
+            top: "50%",
+            left: "50%",
+          }}
+        />
+      )}
+    </>
   );
 };
 

@@ -412,7 +412,6 @@ const Navbar: FC<NavbarProps> = ({ navListOpen }) => {
     });
   };
 
-  console.log(navbarNavigations);
   return (
     <StyledNavbar>
       <Container
