@@ -20,4 +20,4 @@ jobs:
           git reset --hard
           git pull origin main
           npm run build
-          pm2 restart 6
+          pm2 restart ecosystem.config.json
