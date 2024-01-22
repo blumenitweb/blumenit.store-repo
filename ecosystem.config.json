@@ -1,7 +1,8 @@
 {
     "apps": [{
         "name": "blumenit store",
-        "script": "start",
+        "script": "npm",
+        "args":["start", "3002"],
         "instances": "1",
         "wait_ready": true,
         "autorestart": true,
