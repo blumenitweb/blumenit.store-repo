@@ -16,7 +16,7 @@ jobs:
         password: ${{ secrets.PASSWORD }}
         port: ${{ secrets.PORT }}
         script: |
-          cd  /home/blumenit.store
+          cd /root/apps/blumenit.store
           git reset --hard
           git pull origin main
           npm run build
