@@ -34,6 +34,7 @@ const StyledTopbar = styled.div`
       }
       .logo img {
         max-width: 146px;
+        height: 25px;
       }
     }
   }
