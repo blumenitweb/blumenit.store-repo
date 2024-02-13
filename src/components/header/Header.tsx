@@ -95,7 +95,7 @@ const Header: React.FC<HeaderProps> = ({ isFixed, className }) => {
         <FlexBox className="logo" alignItems="center" mr="4rem">
           <Link href="/">
             <a>
-              <Image src={"/assets/images/brands/logo.png"} alt="logo 2" />
+              <Image src={"/assets/images/brands/logo.png"} alt="logo" />
             </a>
           </Link>
 
