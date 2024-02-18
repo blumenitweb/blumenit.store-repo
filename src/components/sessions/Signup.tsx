@@ -127,7 +127,7 @@ const Signup = () => {
         <LoginImg style={{ width: "500px", borderRadius: "15px" }}>
           <img
             style={{ borderRadius: "15px 0px 0px 15px" }}
-            src="/assets/images/auth/sing_up.jpg"
+            src="/assets/images/auth/sign_up.PNG"
             height="100%"
             width="100%"
           />
