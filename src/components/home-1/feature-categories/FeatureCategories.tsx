@@ -65,7 +65,7 @@ const FeatureCategories: React.FC<any> = (data) => {
                   /> */}
                   <img
                     src={item.icon}
-                    alt="fashion"
+                    alt={item.title}
                     height="52px"
                     width="52px"
                   />
