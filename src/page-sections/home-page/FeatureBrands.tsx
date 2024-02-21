@@ -39,7 +39,7 @@ const FeatureBrands: FC<Props> = ({ brands }) => {
           Featured Brands
         </h2>
       </FlexBox>
-      <Box padding="2rem" bg="white" shadow={4} borderRadius={5.6}>
+      <Box padding="0 2rem" bg="white" shadow={4} borderRadius={5.6}>
         <Carousel
           autoPlay
           showArrow={true}
