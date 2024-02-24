@@ -49,4 +49,8 @@
   } */
 
 
- 
+@media screen and (max-width: 767px) {
+    .feature-box {
+        width: 50%;
+    }
+}

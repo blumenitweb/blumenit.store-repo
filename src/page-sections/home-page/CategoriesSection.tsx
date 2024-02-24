@@ -45,7 +45,7 @@ const CategoriesSection: FC<Props> = ({ data }) => {
       </FlexBox>
       <Grid container spacing={6}>
         {data?.map((item) => (
-          <Grid item lg={1.5} md={2.39} sm={4} xs={4} key={item.id}>
+          <Grid item lg={1.5} md={2.39} sm={4} xs={4} key={item.id} className="feature-box">
             <Link href={`/category?id=${item.id}&type=${item.type}&page=1`}>
               <Card
                 cursor="pointer"
