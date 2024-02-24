@@ -41,7 +41,7 @@ const StyledButton = styled.button<Props>(
       outline: "none",
       border: "none",
       cursor: "pointer",
-      padding: "11px 1.5rem",
+      padding: "30px 1.5rem",
       fontSize: "1rem",
       fontWeight: 600,
       fontFamily: "inherit",
@@ -155,7 +155,7 @@ interface BtnProps extends Props {
 const Button = forwardRef<
   HTMLButtonElement,
   BtnProps & React.ButtonHTMLAttributes<HTMLButtonElement>
->(({ children, size = "small", borderRadius = 5, ...props }, ref) => {
+>(({ children, size = "small", borderRadius = 0, ...props }, ref) => {
   return (
     <StyledButton ref={ref} size={size} borderRadius={borderRadius} {...props}>
       {children}
