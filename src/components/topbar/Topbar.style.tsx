@@ -26,6 +26,10 @@ const StyledTopbar = styled.div`
       *:not(.logo) {
         display: none;
       }
+      .logo img {
+        max-width: 146px;
+        height: 25px;
+      }
     }
     @media only screen and (max-width: 400px) {
       .logo {
