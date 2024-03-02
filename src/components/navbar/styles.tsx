@@ -88,16 +88,15 @@ const StyledNavbar = styled.div`
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 14px 10px;
     outline: none;
     border: none;
     /* background: linear-gradient(rgb(38, 71, 236) 40%, rgb(149, 67, 230) 100%); */
-    padding: 11px 1.2rem;
+    padding: 19px 1.2rem;
     font-weight: 600;
     background-color: #0f4569;
     transition: all 150ms ease-in-out 0s;
     font-size: 15px;
-    border-radius: 5px;
+    border-radius: 0px;
 
     .injected-svg {
       fill: white;
@@ -126,16 +125,15 @@ const StyledNavbar = styled.div`
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 15px 10px;
     outline: none;
     border: none;
     /* background: linear-gradient(rgb(38, 71, 236) 40%, rgb(149, 67, 230) 100%); */
-    padding: 11px 1.2rem;
+    padding: 19px 1.2rem;
     font-weight: 600;
     background-color: #0F4569;
     transition: all 150ms ease-in-out 0s;
     font-size: 15px;
-    border-radius: 5px;
+    border-radius: 0;
 
     .injected-svg {
       fill: white;
