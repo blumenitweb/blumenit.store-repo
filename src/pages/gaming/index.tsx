@@ -58,7 +58,7 @@ const IndexPage = ({
 
   return (
     <>
-      <Box pt="20px">
+      <Box>
         <GamingHeader
           data={data?.slider_images}
           data2={data?.categories_with_logo_serializer}

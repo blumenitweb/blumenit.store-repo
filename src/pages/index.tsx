@@ -132,7 +132,7 @@ InferGetServerSidePropsType<typeof getServerSideProps>) => {
         <div style={{ height: "2rem" }} />
         {/* SALE OFFER BANNERS AREA */}
         <OfferBanner
-          img={data?.poster_under_static_data_serializer[0]?.image}
+          img={data?.poster_under_static_data_serializer[1]?.image}
         />
         <div style={{ height: "2rem" }} />
         {/* SELECTED PRODUCTS AREA */}
@@ -141,7 +141,7 @@ InferGetServerSidePropsType<typeof getServerSideProps>) => {
 
         {/* DISCOUNT OFFER BANNER AREA */}
         <OfferBanner
-          img={data?.poster_under_static_data_serializer[1]?.image}
+          img={data?.poster_under_static_data_serializer[0]?.image}
         />
         <div style={{ height: "2rem" }} />
         {/* FEATURES BRAND LIST AREA */}
