@@ -40,17 +40,7 @@ const App: FC<AppProps> = ({ Component, pageProps }: any) => {
       >
         <ThemeProvider theme={theme}>
           <Head>
-            {/* <meta
-              name="viewport"
-              content="width=device-width, initial-scale=1"
-            /> */}
-
-            {/* new meat tags  */}
-            <meta
-              name="viewport"
-              content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
-            />
-            <meta property="og:type" content="website" />
+            <title>Blumen Computer-Middle East Gaming PC - Buy Custom Gaming PCs Assembled Gaming PC in UAE</title>
             <meta
               property="og:title"
               content="Blumen Computer-Middle East Gaming PC - Buy Custom Gaming PCs Assembled Gaming PC in UAE"
@@ -65,8 +55,8 @@ const App: FC<AppProps> = ({ Component, pageProps }: any) => {
               property="article:publisher"
               content="https://web.facebook.com/blumenit/"
             />
-            <meta property="og:image:width" content="500" />
-            <meta property="og:image:height" content="500" />
+            <meta property="og:image:width" content="1200" />
+            <meta property="og:image:height" content="630" />
             <meta property="og:image:type" content="image/png" />
             <meta name="twitter:card" content="summary_large_image" />
 
@@ -76,14 +66,12 @@ const App: FC<AppProps> = ({ Component, pageProps }: any) => {
               content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
             />
             <meta property="og:type" content="website" />
-            <meta property="og:title" content="Blumenit" />
-            <meta property="og:description" content="Bluman It Website" />
             <meta
               property="og:image"
               content="https://www.startech.com.bd/image/cache/catalog/mobile/samsung/galaxy-f13/galaxy-f13-001-500x500.webp"
             />
 
-            {/* new meat tags  */}
+            {/* new meta tags  */}
 
             {/* Google analytics */}
             {/* <script

@@ -50,13 +50,13 @@ const Topbar: FC = () => {
         </FlexBox>
 
         <FlexBox className="topbar-right" alignItems="center">
-          <NavLink className="link" href="/">
-            FAQ"s
+          <NavLink className="link cursor" href="/faq">
+            FAQ
           </NavLink>
 
-          <NavLink className="link" href="/">
+          {/*<NavLink className="link" href="/">
             Need Help?
-          </NavLink>
+          </NavLink>*/}
 
           <Menu
             direction="right"
