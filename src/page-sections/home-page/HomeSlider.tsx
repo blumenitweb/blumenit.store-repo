@@ -136,9 +136,9 @@ const HomeSlider: FC<Props> = ({ carouselData }) => {
           />
           <CarouselCard2
               mode="dark"
-              title="Banner 3"
-              bgImage={"/home-banner/m-banner-4.jpg"}
-              subTitle="Banner 3"
+              title="Banner 4"
+              bgImage={"/home-banner/m-banner-4.png"}
+              subTitle="Banner 4"
           />
         </Carousel>
       </StyledBox>
