@@ -44,47 +44,48 @@ type Props = { carouselData: MainCarouselItem[] };
 const HomeSlider: FC<Props> = ({ carouselData }) => {
   return (
     // <Container>
-    <StyledBox>
-      <Carousel
-        spacing="0px"
-        totalSlides={5}
-        infinite={true}
-        showDots={true}
-        autoPlay={false}
-        visibleSlides={1}
-        showArrow={false}
-      >
-        <CarouselCard2
-            mode="dark"
-            title="Banner 1"
-            bgImage={"/home-banner/banner-1.png"}
-            subTitle="Banner 1"
-        />
-        <CarouselCard2
-            mode="dark"
-            title="Banner 2"
-            bgImage={"/home-banner/banner-2.png"}
-            subTitle="Banner 2"
-        />
-        <CarouselCard2
-            mode="dark"
-            title="Banner 3"
-            bgImage={"/home-banner/banner-3.png"}
-            subTitle="Banner 3"
-        />
-        <CarouselCard2
-            mode="dark"
-            title="Banner 4"
-            bgImage={"/home-banner/banner-4.jpg"}
-            subTitle="Banner 4"
-        />
-        <CarouselCard2
-            mode="dark"
-            title="Banner 5"
-            bgImage={"/home-banner/banner-5.jpg"}
-            subTitle="Banner 5"
-        />
-        {/*{carouselData.map((item, index) => (
+    <>
+      <StyledBox className="home-desktop-view">
+        <Carousel
+            spacing="0px"
+            totalSlides={5}
+            infinite={true}
+            showDots={true}
+            autoPlay={false}
+            visibleSlides={1}
+            showArrow={false}
+        >
+          <CarouselCard2
+              mode="dark"
+              title="Banner 1"
+              bgImage={"/home-banner/banner-1.png"}
+              subTitle="Banner 1"
+          />
+          <CarouselCard2
+              mode="dark"
+              title="Banner 2"
+              bgImage={"/home-banner/banner-2.png"}
+              subTitle="Banner 2"
+          />
+          <CarouselCard2
+              mode="dark"
+              title="Banner 3"
+              bgImage={"/home-banner/banner-3.png"}
+              subTitle="Banner 3"
+          />
+          <CarouselCard2
+              mode="dark"
+              title="Banner 4"
+              bgImage={"/home-banner/banner-4.jpg"}
+              subTitle="Banner 4"
+          />
+          <CarouselCard2
+              mode="dark"
+              title="Banner 5"
+              bgImage={"/home-banner/banner-5.jpg"}
+              subTitle="Banner 5"
+          />
+          {/*{carouselData.map((item, index) => (
           <CarouselCard2
             key={index}
             mode="dark"
@@ -97,8 +98,64 @@ const HomeSlider: FC<Props> = ({ carouselData }) => {
             subTitle={item.small_text}
           />
         ))}*/}
-      </Carousel>
-    </StyledBox>
+        </Carousel>
+      </StyledBox>
+      <StyledBox className="mobile-desktop-view">
+        <Carousel
+            spacing="0px"
+            totalSlides={4}
+            infinite={true}
+            showDots={true}
+            autoPlay={false}
+            visibleSlides={1}
+            showArrow={false}
+        >
+          <CarouselCard2
+              mode="dark"
+              title="Ramadan Banner"
+              bgImage={"/home-banner/m-banner-ramadan.png"}
+              subTitle="Ramadan Banner"
+          />
+          <CarouselCard2
+              mode="dark"
+              title="Banner 1"
+              bgImage={"/home-banner/m-banner-1.png"}
+              subTitle="Banner 1"
+          />
+          <CarouselCard2
+              mode="dark"
+              title="Banner 2"
+              bgImage={"/home-banner/m-banner-2.png"}
+              subTitle="Banner 2"
+          />
+          <CarouselCard2
+              mode="dark"
+              title="Banner 3"
+              bgImage={"/home-banner/m-banner-3.jpg"}
+              subTitle="Banner 3"
+          />
+          <CarouselCard2
+              mode="dark"
+              title="Banner 3"
+              bgImage={"/home-banner/m-banner-4.jpg"}
+              subTitle="Banner 3"
+          />
+          {/*{carouselData.map((item, index) => (
+          <CarouselCard2
+            key={index}
+            mode="dark"
+            title={item.bold_text}
+            bgImage={item.image}
+            // bgImage={"/blumen-banner.jpg"}
+
+            // category={item.category}
+            // discount={item.discount}
+            subTitle={item.small_text}
+          />
+        ))}*/}
+        </Carousel>
+      </StyledBox>
+    </>
     // </Container>
   );
 };

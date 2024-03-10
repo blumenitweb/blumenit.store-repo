@@ -106,6 +106,13 @@ export const StyledCarousel = styled(
   .dot-active {
     background-color:#F73F00;
   }
+  @media only screen and (max-width: 767px) {
+    .custom-dot {
+      display: flex;
+      justify-content:center;
+      margin-left:0;
+    }
+  }
 `;
 
 export const CarouselWrapper = styled(Box)<{ color?: colorOptions }>(

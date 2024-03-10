@@ -44,9 +44,17 @@
     overflow: hidden;
     background-color: #f1f1f1;
   } */
-
+.mobile-desktop-view {
+    display: none;
+}
 @media screen and (max-width: 767px) {
     .feature-box {
         width: 50%;
+    }
+    .mobile-desktop-view {
+        display: block;
+    }
+    .home-desktop-view {
+        display: none;
     }
 }
