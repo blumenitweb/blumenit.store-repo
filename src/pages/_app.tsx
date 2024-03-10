@@ -68,7 +68,7 @@ const App: FC<AppProps> = ({ Component, pageProps }: any) => {
             <meta property="og:type" content="website" />
             <meta
               property="og:image"
-              content="https://www.startech.com.bd/image/cache/catalog/mobile/samsung/galaxy-f13/galaxy-f13-001-500x500.webp"
+              content="/og-image.jpg"
             />
 
             {/* new meta tags  */}
