@@ -19,8 +19,8 @@ const Detail = ({
         <meta property="og:title" content={blogDetail.meta_title} />
         <meta property="og:description" content={blogDetail.meta_description} />
         <meta property="og:image" content={blogDetail.meta_image} />
-        <meta property="og:image:width" content="500" />
-        <meta property="og:image:height" content="500" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
       </Head>
       <BlogDetails blogDetail={blogDetail} />
     </div>

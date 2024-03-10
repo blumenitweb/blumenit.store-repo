@@ -47,6 +47,7 @@ const StyledTopbar = styled.div`
     .link {
       padding-right: 30px;
       color: white;
+      cursor: pointer;
     }
     .dropdown-handler {
       cursor: pointer;

@@ -38,8 +38,8 @@ const ProductDetails = ({
           property="og:image"
           content="https://www.startech.com.bd/image/cache/catalog/laptop/msi/gf63-thin-10scsr/gf63-thin-10scsr-1-500x500.jpg"
         />
-        <meta property="og:image:width" content="500" />
-        <meta property="og:image:height" content="500" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
       </Head>
       <ProductIntro {...product} />
 

@@ -75,42 +75,6 @@ export default class extends Document {
           <meta name="msapplication-TileColor" content="#da532c" />
           <meta name="theme-color" content="#ffffff" />
 
-          <meta
-            name="viewport"
-            content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
-          />
-          <meta property="og:type" content="website" />
-          <meta
-            property="og:title"
-            content="Blumen Computer-Middle East Gaming PC - Buy Custom Gaming PCs Assembled Gaming PC in UAE"
-          />
-          <meta
-            property="og:description"
-            content="Blumen Gamers Gaming Pc Shop, Custom Gaming PC, Assembled PC, workstations, rendering, Buy Gaming PCs, Computers, Computer Parts, Computer Components editing PCs and all computer parts much more with 24 Hour delivery in Dubai, Abu Dhabi, UAE | Oman | Qatar | Saudi Arabia and all GCC"
-          />
-          <meta property="og:url" content="https://www.blumenit.com/" />
-          <meta property="og:site_name" content="BlumenIt" />
-          <meta
-            property="article:publisher"
-            content="https://web.facebook.com/blumenit/"
-          />
-          <meta property="og:image:width" content="500" />
-          <meta property="og:image:height" content="500" />
-          <meta property="og:image:type" content="image/png" />
-          <meta name="twitter:card" content="summary_large_image" />
-
-          {/* Additional meta tags */}
-          <meta
-            name="viewport"
-            content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
-          />
-          <meta property="og:type" content="website" />
-          <meta property="og:title" content="Blumenit" />
-          <meta property="og:description" content="Bluman It Website" />
-          <meta
-            property="og:image"
-            content="https://www.startech.com.bd/image/cache/catalog/mobile/samsung/galaxy-f13/galaxy-f13-001-500x500.webp"
-          />
         </Head>
         <body>
           <Main />

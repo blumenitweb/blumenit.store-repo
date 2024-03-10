@@ -101,9 +101,9 @@ const navbarNavigations = [
   //   ],
   // },
   // { title: "Gaming", url: "/gaming" },
-  { title: "B2B SALES", url: "/b2b-sales" },
+  { title: "ABOUT US", url: "/about" },
   { title: "CORPORATE", url: "/corporate" },
-  { title: "BEST DEALS", url: "/best-deals" },
+  /*{ title: "BEST DEALS", url: "/best-deals" },*/
   { title: "BRANDS", url: "/brands" },
   { title: "BLOG", url: "/blogs" },
   { title: "CONTACT US", url: "/contact-us" },
