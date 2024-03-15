@@ -51,7 +51,7 @@ const HomeSlider: FC<Props> = ({ carouselData }) => {
             totalSlides={5}
             infinite={true}
             showDots={true}
-            autoPlay={false}
+            autoPlay={true}
             visibleSlides={1}
             showArrow={false}
         >
@@ -106,7 +106,7 @@ const HomeSlider: FC<Props> = ({ carouselData }) => {
             totalSlides={5}
             infinite={true}
             showDots={true}
-            autoPlay={false}
+            autoPlay={true}
             visibleSlides={1}
             showArrow={false}
         >
