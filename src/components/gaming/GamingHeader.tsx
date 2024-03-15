@@ -27,7 +27,7 @@ const GamingHeader: React.FC<GamingProps> = ({ className, data, data2 }) => {
               totalSlides={5}
               infinite={true}
               showDots={true}
-              autoPlay={false}
+              autoPlay={true}
               visibleSlides={1}
               showArrow={false}
           >
