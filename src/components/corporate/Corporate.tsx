@@ -81,13 +81,13 @@ const Corporate: React.FC = () => {
       {/* <ToastContainer containerId="e" draggable={false} /> */}
       <Typography
         style={{
-          backgroundImage: "url(/assets/images/corporate/corporate.bmp)",
+          backgroundImage: "url(/assets/images/corporate/corporate-banner.jpg)",
           backgroundRepeat: "no-repeat",
           borderRadius: "3px",
-          marginTop: "-60px",
+          marginTop: "-20px",
           backgroundSize: "100% 100%",
           backgroundPosition: "center",
-          height: "300px",
+          height: "322px",
           textAlign: "center",
         }}
       >

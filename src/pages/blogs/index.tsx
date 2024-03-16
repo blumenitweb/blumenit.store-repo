@@ -1,19 +1,39 @@
 import CheckoutNavLayout from "@component/layout/CheckoutNavLayout";
 import React from "react";
+import Container from "@component/Container";
 import AllBolg from "@component/blog/AllBlog";
 import { GetServerSideProps, InferGetServerSidePropsType } from "next/types";
 import { API_BASE_URL } from "pages/api/hello";
 import { BlogListProps } from "@redux/types/apiProps";
+import Typography, {Paragraph} from "@component/Typography";
 const Blog = ({
   data,
 }: 
 InferGetServerSidePropsType<typeof getServerSideProps>) => {
   return (
-    <div>
-      {data?.msg ? (<div style={{textAlign: "center", margin: "40px"}}>No blogs available</div>) :
-        <AllBolg data={data} />
-      }
-    </div>
+    <Container>
+      <Typography
+          style={{
+            backgroundImage: "url(/assets/images/blogs/blog-banner.jpg)",
+            backgroundRepeat: "no-repeat",
+            borderRadius: "3px",
+            marginTop: "-20px",
+            backgroundSize: "100% 100%",
+            backgroundPosition: "center",
+            height: "322px",
+            textAlign: "center",
+            marginBottom: "50px"
+          }}
+      >
+        <Paragraph padding="17%" textAlign="center" color="#ffff" fontWeight={800} fontSize={40}> </Paragraph>
+
+      </Typography>
+      <div>
+        {data?.msg ? (<div style={{textAlign: "center", margin: "40px"}}>No blogs available</div>) :
+          <AllBolg data={data} />
+        }
+      </div>
+    </Container>
   );
 };
 
