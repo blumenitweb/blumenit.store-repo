@@ -98,13 +98,13 @@ const AllBrands: React.FC<any> = (data) => {
       {/* <ToastContainer containerId="cuponmessage" draggable={false} /> */}
       <Typography
         style={{
-          backgroundImage: "url(/assets/images/brands/logo.bmp)",
+          backgroundImage: "url(/assets/images/brands/brands-banner.jpg)",
           backgroundRepeat: "no-repeat",
           borderRadius: "3px",
-          marginTop: "-60px",
+          marginTop: "-20px",
           backgroundSize: "100% 100%",
           backgroundPosition: "center",
-          height: "300px",
+          height: "322px",
           textAlign: "center",
         }}
 

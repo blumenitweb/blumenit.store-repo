@@ -14,16 +14,16 @@ const AboutUs: React.FC<any> = ({ data }) => {
       <Container mb={5}>
         <Typography
           style={{
-            backgroundImage: "url(/assets/images/about/banner.bmp)",
+            backgroundImage: "url(/assets/images/about/about-banner.jpg)",
             backgroundRepeat: "no-repeat",
             borderRadius: "10px",
             backgroundSize: "100% 100%",
             backgroundPosition: "center",
-            height: "300px",
+            height: "322px",
             textAlign: "center",
           }}
         >
-          <Paragraph
+          {/*<Paragraph
             padding="17%"
             textAlign="center"
             color="#ffff"
@@ -31,7 +31,7 @@ const AboutUs: React.FC<any> = ({ data }) => {
             fontSize={40}
           >
            B2B Sales
-          </Paragraph>
+          </Paragraph>*/}
         </Typography>
 
         <Typography style={{ marginTop: "30px" }}>

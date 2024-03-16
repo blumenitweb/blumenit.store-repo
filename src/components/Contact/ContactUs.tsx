@@ -89,13 +89,13 @@ const ContactUs: React.FC = () => {
             {/* <ToastContainer containerId="d" draggable={false} /> */}
             <Typography
                 style={{
-                    backgroundImage: "url(/assets/images/contact/contact.bmp)",
+                    backgroundImage: "url(/assets/images/contact/contact-banner.jpg)",
                     backgroundRepeat: "no-repeat",
                     borderRadius: "3px",
-                    marginTop: "-60px",
+                    marginTop: "-20px",
                     backgroundSize: "100% 100%",
                     backgroundPosition: "center",
-                    height: "300px",
+                    height: "322px",
                     textAlign: "center",
                 }}
             >
