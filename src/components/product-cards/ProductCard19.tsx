@@ -192,6 +192,7 @@ const ProductCard19: FC<SingleProductProps> = (props) => {
         shadow={5}
         style={{ cursor: "pointer" }}
         onClick={() => router.push(`/product/${id}?slug=${slug}`)}
+        className="card-hover"
       >
         <FlexBox justifyContent="space-between" alignItems="center">
           {discount_amount ? (
@@ -294,7 +295,7 @@ const ProductCard19: FC<SingleProductProps> = (props) => {
         </CardBox>
         <div style={{ height: "3px", backgroundColor: "#F6F6FF" }} />
         <CardBox>
-          <Box p={2}>
+          <Box p={2} className="p-title">
             <Paragraph
               height={"45px"}
               fontSize={12}

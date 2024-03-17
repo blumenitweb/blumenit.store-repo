@@ -73,6 +73,10 @@ a.common-link {
 a:hover.common-link {
   color: rgb(255, 83, 0);
 }
+.card-hover:hover .p-title p,
+.card-hover:hover .p-title h4 {
+    color: rgb(255, 83, 0);
+}
 a.footer-text {
   color: #fff;
   font-size: 14px;
