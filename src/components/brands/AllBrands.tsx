@@ -254,9 +254,9 @@ const AllBrands: React.FC<any> = (data) => {
                               />
 
                             </Card>
-                            {/*<Typography textAlign="center" fontWeight="600" fontSize="16px">
-                              {item1.title}
-                            </Typography>*/}
+                            <Typography textAlign="center" fontWeight="600" fontSize="16px">
+                              abc
+                            </Typography>
                           </a>
                         </Link>
                       </Grid>
