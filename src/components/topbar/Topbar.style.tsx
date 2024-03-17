@@ -27,8 +27,8 @@ const StyledTopbar = styled.div`
         display: none;
       }
       .logo img {
-        max-width: 146px;
-        height: 25px;
+        max-width: 140px;
+        height: 21px;
       }
     }
     @media only screen and (max-width: 400px) {
@@ -37,8 +37,8 @@ const StyledTopbar = styled.div`
         max-width: 100px;
       }
       .logo img {
-        max-width: 146px;
-        height: 25px;
+        max-width: 140px;
+        height: 21px;
       }
     }
   }
