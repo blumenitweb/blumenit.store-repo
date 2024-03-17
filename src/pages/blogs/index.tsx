@@ -11,29 +11,31 @@ const Blog = ({
 }: 
 InferGetServerSidePropsType<typeof getServerSideProps>) => {
   return (
-    <Container>
-      <Typography
-          style={{
-            backgroundImage: "url(/assets/images/blogs/blog-banner.jpg)",
-            backgroundRepeat: "no-repeat",
-            borderRadius: "3px",
-            marginTop: "-20px",
-            backgroundSize: "100% 100%",
-            backgroundPosition: "center",
-            height: "322px",
-            textAlign: "center",
-            marginBottom: "50px"
-          }}
-      >
-        <Paragraph padding="17%" textAlign="center" color="#ffff" fontWeight={800} fontSize={40}> </Paragraph>
+    <>
+        <link rel="stylesheet" type="text/css" href="../css/style.css" />
+        <Container>
+            <Typography
+                className="custom-blog"
+                style={{
+                    backgroundRepeat: "no-repeat",
+                    borderRadius: "3px",
+                    marginTop: "-20px",
+                    backgroundSize: "100% 100%",
+                    backgroundPosition: "center",
+                    textAlign: "center",
+                    marginBottom: "50px"
+                }}
+            >
+                <Paragraph padding="17%" textAlign="center" color="#ffff" fontWeight={800} fontSize={40}> </Paragraph>
 
-      </Typography>
-      <div>
-        {data?.msg ? (<div style={{textAlign: "center", margin: "40px"}}>No blogs available</div>) :
-          <AllBolg data={data} />
-        }
-      </div>
-    </Container>
+            </Typography>
+            <div>
+                {data?.msg ? (<div style={{textAlign: "center", margin: "40px"}}>No blogs available</div>) :
+                    <AllBolg data={data} />
+                }
+            </div>
+        </Container>
+    </>
   );
 };
 

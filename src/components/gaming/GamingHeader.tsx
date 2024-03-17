@@ -34,7 +34,7 @@ const GamingHeader: React.FC<GamingProps> = ({ className, data, data2 }) => {
             <CarouselCard2
                 mode="dark"
                 title="Gaming Banner 1"
-                bgImage={"/gaming-banner/g-banner-1.png"}
+                bgImage={"/gaming-banner/g-banner-01.png"}
                 subTitle="Gaming Banner 1"
             />
             <CarouselCard2
@@ -52,13 +52,13 @@ const GamingHeader: React.FC<GamingProps> = ({ className, data, data2 }) => {
             <CarouselCard2
                 mode="dark"
                 title="Gaming Banner 4"
-                bgImage={"/gaming-banner/g-banner-4.jpg"}
+                bgImage={"/gaming-banner/banner-1.png"}
                 subTitle="Gaming Banner 4"
             />
             <CarouselCard2
                 mode="dark"
                 title="Gaming Banner 5"
-                bgImage={"/gaming-banner/g-banner-5.png"}
+                bgImage={"/gaming-banner/banner-2.png"}
                 subTitle="Gaming Banner 5"
             />
             {/*{carouselData.map((item, index) => (

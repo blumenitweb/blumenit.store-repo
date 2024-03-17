@@ -109,6 +109,7 @@ const PopularProducts: FC<Section10Props> = ({ products }) => {
                   {...(selected === i.id && { style: { color: "#FF5B60" } })}
                   key={i.id.toString()}
                   onClick={() => handleChangePopoularProduct(i)}
+                  className="common-link"
                 >
                   {i.title}
                 </Category>

@@ -47,6 +47,46 @@
 .mobile-desktop-view {
     display: none;
 }
+.custom-about {
+    background-image: url("../assets/images/about/about-banner.jpg");
+    height: 322px;
+}
+.custom-brands {
+    background-image: url("../assets/images/brands/brands-banner.jpg");
+    height: 322px;
+}
+.custom-corporate {
+    background-image: url("../assets/images/corporate/corporate-banner.jpg");
+    height: 322px;
+}
+.custom-blog {
+    background-image: url("../assets/images/blogs/blog-banner.jpg");
+    height: 322px;
+}
+.custom-contact {
+  background-image: url("../assets/images/contact/contact-banner.jpg");
+  height: 322px;
+}
+a.common-link {
+  color: #2B3445;
+}
+a:hover.common-link {
+  color: rgb(255, 83, 0);
+}
+.card-hover:hover .p-title p,
+.card-hover:hover .p-title h4 {
+    color: rgb(255, 83, 0);
+}
+a.footer-text {
+  color: #fff;
+  font-size: 14px;
+  padding: 0.3rem 0;
+  display: block;
+  transition: .3s;
+}
+a:hover.footer-text {
+  color: rgb(255, 83, 0);
+}
 @media screen and (max-width: 767px) {
     .feature-box {
         width: 50%;
@@ -56,5 +96,30 @@
     }
     .home-desktop-view {
         display: none;
+    }
+    .custom-about {
+        background-image: url(../assets/images/about/about-mobile-banner.jpg);
+        height: auto;
+        min-height: 210px;
+    }
+    .custom-brands {
+        background-image: url(../assets/images/brands/brands-mobile-banner.jpg);
+        height: auto;
+        min-height: 210px;
+    }
+    .custom-corporate {
+        background-image: url(../assets/images/corporate/corporate-mobile-banner.jpg);
+        height: auto;
+        min-height: 210px;
+    }
+    .custom-blog {
+        background-image: url("../assets/images/blogs/blog-mobile-banner.jpg");
+        height: auto;
+        min-height: 210px;
+    }
+    .custom-contact {
+        background-image: url(../assets/images/contact/contact-mobile-banner.jpg);
+        height: auto;
+        min-height: 210px;
     }
 }
