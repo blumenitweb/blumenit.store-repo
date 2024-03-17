@@ -120,10 +120,6 @@ const AllBrands: React.FC<any> = (data) => {
 
           <Typography>
             <Typography display="flex">
-
-
-
-
             </Typography>
           </Typography>
 
@@ -258,9 +254,9 @@ const AllBrands: React.FC<any> = (data) => {
                               />
 
                             </Card>
-                            <Typography textAlign="center" fontWeight="600" fontSize="16px">
+                            {/*<Typography textAlign="center" fontWeight="600" fontSize="16px">
                               {item1.title}
-                            </Typography>
+                            </Typography>*/}
                           </a>
                         </Link>
                       </Grid>
