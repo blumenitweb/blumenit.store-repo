@@ -57,6 +57,12 @@ const HomeSlider: FC<Props> = ({ carouselData }) => {
         >
           <CarouselCard2
               mode="dark"
+              title="Ramadan Banner"
+              bgImage={"/home-banner/ramadan-banner.png"}
+              subTitle="Ramadan Banner"
+          />
+          <CarouselCard2
+              mode="dark"
               title="Banner 1"
               bgImage={"/home-banner/banner-1.png"}
               subTitle="Banner 1"
@@ -78,12 +84,6 @@ const HomeSlider: FC<Props> = ({ carouselData }) => {
               title="Banner 4"
               bgImage={"/home-banner/banner-4.jpg"}
               subTitle="Banner 4"
-          />
-          <CarouselCard2
-              mode="dark"
-              title="Banner 5"
-              bgImage={"/home-banner/banner-5.jpg"}
-              subTitle="Banner 5"
           />
           {/*{carouselData.map((item, index) => (
           <CarouselCard2
