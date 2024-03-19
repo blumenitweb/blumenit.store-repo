@@ -60,7 +60,6 @@ const App: FC<AppProps> = ({ Component, pageProps }: any) => {
             <meta property="og:image:height" content="630" />
             <meta property="og:image:type" content="image/png" />
             <meta name="twitter:card" content="summary_large_image" />
-            <meta name="google-site-verification" content="E9c4NFIiXhIy-he-0fxNw_SdGcinhhO9ih5Yur9imDE" />
 
             {/* Additional meta tags */}
             <meta
@@ -74,22 +73,6 @@ const App: FC<AppProps> = ({ Component, pageProps }: any) => {
             />
 
             {/* new meta tags  */}
-
-            {/* Google analytics */}
-            <script
-                async
-                src="https://www.googletagmanager.com/gtag/js?id=GTM-WQV953R9"
-            ></script>
-            <script
-                dangerouslySetInnerHTML={{
-                  __html: `
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'GTM-WQV953R9');
-          `,
-                }}
-            ></script>
 
             <div className="App">
               <TawkMessengerReact propertyId="property_id" widgetId="default" />
