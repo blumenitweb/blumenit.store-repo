@@ -478,6 +478,10 @@ const Footer: React.FC = () => {
             }}
         />
       </FooterTop>
+      <noscript>
+        <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WQV953R9"
+                height="0" width="0" style="display:none;visibility:hidden"></iframe>
+      </noscript>
     </>
   );
 };
