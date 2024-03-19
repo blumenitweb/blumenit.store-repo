@@ -76,19 +76,20 @@ const App: FC<AppProps> = ({ Component, pageProps }: any) => {
             {/* new meta tags  */}
 
             {/* Google analytics */}
-
-            <Script id="gtm-configuration">
-              {`
-                (function(w,d,s,l,i){
-                  w[l]=w[l]||[];
-                  w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});
-                  var f=d.getElementsByTagName(s)[0],
-                  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
-                  j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
-                  f.parentNode.insertBefore(j,f);
-                })(window,document,'script','dataLayer','GTM-WQV953R9');
-              `}
-            </Script>
+            <script
+                async
+                src="https://www.googletagmanager.com/gtag/js?id=GTM-WQV953R9"
+            ></script>
+            <script
+                dangerouslySetInnerHTML={{
+                  __html: `
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'GTM-WQV953R9');
+          `,
+                }}
+            ></script>
 
             <div className="App">
               <TawkMessengerReact propertyId="property_id" widgetId="default" />
