@@ -120,6 +120,6 @@ a:hover.footer-text {
     .custom-contact {
         background-image: url(../assets/images/contact/contact-mobile-banner.jpg);
         height: auto;
-        min-height: 210px;
+        min-height: 190px;
     }
 }
