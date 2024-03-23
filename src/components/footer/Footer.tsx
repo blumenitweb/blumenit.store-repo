@@ -149,26 +149,17 @@ const Footer: React.FC = () => {
                     <a href="/contact-us" className="footer-text">
                       Contact Us
                     </a>
-                    <a href="/" className="footer-text">
+                    {/*<a href="/" className="footer-text">
                       Terms & Condition
                     </a>
                     <a href="/" className="footer-text">
                       Help/ Online Service Support
-                    </a>
-                    {/*{information.map((item, index) => (
-                        <Link key={index} href={`/informations?id=${item?.id}`} className="footer-text">
-                          <div
-                              style={{
-                                color: "white",
-                                fontWeight: "Regular",
-                                fontSize: "14px",
-                                padding: "0.3rem 0",
-                              }}
-                          >
-                            {item?.title}
-                          </div>
-                        </Link>
-                    ))}*/}
+                    </a>*/}
+                    {information.map((item, index) => (
+                        <a className={'footer-text'} key={index} href={`/informations?id=${item?.id}`}>
+                          {item?.title}
+                        </a>
+                    ))}
                   </div>
                 </Grid>
 
