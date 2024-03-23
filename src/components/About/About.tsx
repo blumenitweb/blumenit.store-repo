@@ -37,30 +37,22 @@ const AboutUs: React.FC<any> = ({ data }) => {
 
           <Typography style={{ marginTop: "30px" }}>
             <Grid container spacing={6}>
-              <Grid item lg={4} md={4} sm={12} xs={12}>
-                <img width="100%" src={data?.our_values_image} />
-              </Grid>
-              <Grid item lg={8} md={8} sm={12} xs={12}>
-                <Paragraph color="#012147">Get Introduction</Paragraph>
-                <Paragraph
-                    width="150px"
-                    borderBottom="1px solid #CCCCE3"
-                ></Paragraph>
-                {/* <Paragraph>{data?.our_values}</Paragraph> */}
-                <div
-                    dangerouslySetInnerHTML={{
-                      __html: data?.our_values && data?.our_values.trim(),
-                    }}
-                ></div>
-                {/* <Paragraph width="150px" borderBottom="1px solid #CCCCE3"></Paragraph>
-                    <Paragraph fontFamily="Montserrat" color="#2C5DAA" fontWeight={800} fontSize={25}>Welcome To Our<br/><span style={{color:"#1CAB8F"}}>Blumen Computers</span></Paragraph>
-                    <Typography fontSize={16} >Blumen started in the month of September 2015.</Typography>
-                    <div style={{width:"95%"}}>
-                    <Typography color="#012147" mt={2} fontSize={22} fontWeight="bold" >Our Values:</Typography>
-                    <Typography fontSize={16}>to spread technological happiness by sharing every information essential. Dreaming to make a colorful technological world piece by create an easy supply chain for quality IT products. For that blumen planned to keep maintaining supply world top brands of IT parts & software reach to the end-users. This concept now brought to a perfection by the blumen collective of creators & a lots of technology users. Today blumen are sold in more than 10 countries and working for every content</Typography>
-                    <Typography fontSize={16} mt={3}>Blumen features an almost endless variety of all famous IT bands, models using broad specturm of every new technologies, component varieties, laptop, desktop, printers, AIO, software & gamers demand petterns.</Typography>
+              <Grid item lg={12} md={12} sm={12} xs={12}>
+                    <Paragraph fontFamily="Montserrat" color="#000" fontWeight={800} fontSize={25}>
+                      Welcome To Our <span style={{color:"#F73F00"}}> BLUMEN COMPUTER TRADING LLC.</span>
+                    </Paragraph>
 
-                    </div> */}
+                    <div className="about-para">
+                      Our online store name is <span>Blumenit.com.</span> <span>Blumenits</span> actual role is on behalf of
+                      <span> BLUMEN COMPUTER TRADING LLC,</span> which was established in 2015. Blumen was born to become
+                      the best destination for computer enthusiasts
+                      and offers the finest custom-built computer gaming systems. We are a leading Computer components
+                      retail & wholesaler in Dubai, across UAE, Middle East, Africa and CIS countries. Our online
+                      store <span>blumenit</span> officially announced in January 2024. Our product range consists of Computer
+                      components,Gaming Peripherals, Gaming PC, Laptops, Desktop systems, Networking Products, Printers,
+                      Toner crtridge, Ink Supplies, Projectors, POS, Office Supplies, and other Electronics.
+                    </div>
+
               </Grid>
             </Grid>
           </Typography>
@@ -83,12 +75,12 @@ const AboutUs: React.FC<any> = ({ data }) => {
                       fontWeight={800}
                       fontSize={20}
                   >
-                    Our <span style={{ color: "#1CAB8F" }}> Vision</span>
+                    Our <span style={{ color: "#F73F00" }}> Vision</span>
                   </Paragraph>
 
-                  <Paragraph fontSize={16} mt={2} pl="6%" pr="6%">
-                    {" "}
-                    {data?.our_vision}{" "}
+                  <Paragraph fontSize={16} mt={2} pl="6%" pr="6%" className="sub-para">
+                    <span>blumenit</span>  offers build custom gaming PC of your dreams. Based on your budget we customize your gaming pc.
+                    Arranging all computing products including gamer all demand would be arranged under a blumenit roof.
                   </Paragraph>
                 </div>
               </Grid>
@@ -103,11 +95,13 @@ const AboutUs: React.FC<any> = ({ data }) => {
                       fontWeight={800}
                       fontSize={20}
                   >
-                    Our <span style={{ color: "#1CAB8F" }}> Mission</span>
+                    Our <span style={{ color: "#F73F00" }}> Mission</span>
                   </Paragraph>
-                  <Paragraph fontSize={16} mt={2} pl="6%" pr="6%">
-                    {" "}
-                    {data?.our_mission}{" "}
+                  <Paragraph fontSize={16} mt={2} pl="6%" pr="6%" className="sub-para">
+                    From <span>blumenit.com</span> anyone can buy all types of Gaming pc, Computers such as laptop-desktop, computer
+                    components, total gaming solution, parts, accessories, monitors and peripherals. And we committed to
+                    deliver to your home or office with our express delivery process. Keeps free shipping across the UAE,
+                    also committing to arrange delivery goods Middle East, Africa & CIS.
                   </Paragraph>
                 </Typography>
               </Grid>
@@ -122,10 +116,10 @@ const AboutUs: React.FC<any> = ({ data }) => {
                       fontWeight={800}
                       fontSize={20}
                   >
-                    Our <span style={{ color: "#1CAB8F" }}> Goals</span>
+                    Our <span style={{ color: "#F73F00" }}> Goals</span>
                   </Paragraph>
-                  <Paragraph fontSize={16} mt={2} pl="6%" pr="6%">
-                    {data?.our_goals}
+                  <Paragraph fontSize={16} mt={2} pl="6%" pr="6%" className="sub-para">
+                    To make you happy by delivering your daily IT needs whenever your demand comes on.
                   </Paragraph>
                 </Typography>
               </Grid>
@@ -146,9 +140,11 @@ const AboutUs: React.FC<any> = ({ data }) => {
                   borderBottom="1px solid #CCCCE3"
               ></Paragraph>
               <Paragraph color="#2C5DAA" fontWeight={900} fontSize={30}>
-                Our Promise <span style={{ color: "#1CAB8F" }}> To You</span>
+                Our Promise <span style={{ color: "#F73F00" }}> To You</span>
               </Paragraph>
-              <Paragraph fontSize={16}>{data?.promise_text} </Paragraph>
+              <div className="about-para">
+                To give you best support by giving original products you need with committed warranty & service
+              </div>
             </Typography>
 
             <Promise
@@ -163,21 +159,24 @@ const AboutUs: React.FC<any> = ({ data }) => {
                   <Typography className="proItem">
                     <img width="80%" src={data?.customer_relationship_image} />
                     <Paragraph
-                        fontSize={16}
-                        mt={2}
+                        mt={1}
                         fontFamily="Montserrat"
                         color="#2C5DAA"
+                        fontWeight={800}
+                        fontSize={20}
                     >
-                      Customer{" "}
-                      <span style={{ color: "#1CAB8F" }}> Relationship</span>
+                      Customer <span style={{ color: "#F73F00" }}> Relationship</span>
                     </Paragraph>
-                    <Paragraph fontSize={16} mt={3} width="80%">
-                      {data?.customer_relationship}{" "}
+                    <Paragraph fontSize={16} mt={3} width="80%" className="sub-para">
+                      Our team is spread throughout the region in order to support all <span>blumenit</span> users wherever they are.
+                      Working harder to make your online shopping experience better. <span>blumenit</span> committed to serving quality
+                      service and puts the best standards with our client, which makes a great relationship between
+                      blumenit & customer.
                     </Paragraph>
                     <Paragraph
                         mt={2}
                         mr="85%"
-                        borderBottom="3px solid #1CAB8F"
+                        borderBottom="3px solid #F73F00"
                     ></Paragraph>
                   </Typography>
                 </Grid>
@@ -185,21 +184,22 @@ const AboutUs: React.FC<any> = ({ data }) => {
                   <Typography className="proItem">
                     <img width="80%" src={data?.our_target_market_image} />
                     <Paragraph
-                        fontSize={16}
-                        mt={2}
+                        mt={1}
                         fontFamily="Montserrat"
                         color="#2C5DAA"
+                        fontWeight={800}
+                        fontSize={20}
                     >
-                      Our Target <span style={{ color: "#1CAB8F" }}> Market</span>
+                      Our Target <span style={{ color: "#F73F00" }}> Client & Market</span>
                     </Paragraph>
-                    <Paragraph fontSize={16} mt={3} width="80%">
-                      {" "}
-                      {data?.our_target_market}
+                    <Paragraph fontSize={16} mt={3} width="80%" className="sub-para">
+                      In the gaming segment our target end-user. And Wholesale & b2b business we prepare channels in UAE
+                      & export as mentioned earlier.
                     </Paragraph>
                     <Paragraph
                         mt={2}
                         mr="85%"
-                        borderBottom="3px solid #1CAB8F"
+                        borderBottom="3px solid #F73F00"
                     ></Paragraph>
                   </Typography>
                 </Grid>
@@ -207,23 +207,24 @@ const AboutUs: React.FC<any> = ({ data }) => {
                   <Typography className="proItem">
                     <img width="80%" src={data?.retail_wholesale_trade_image} />
                     <Paragraph
-                        fontSize={16}
-                        mt={2}
+                        mt={1}
                         fontFamily="Montserrat"
                         color="#2C5DAA"
+                        fontWeight={800}
+                        fontSize={20}
                     >
-                      Retail &{" "}
-                      <span style={{ color: "#1CAB8F" }}> & Wholesale Trade</span>
+                      To Grow Better <span style={{ color: "#F73F00" }}> Business</span>
                     </Paragraph>
                     <Paragraph fontSize={16} mt={3} width="80%">
-                      {" "}
-                      {data?.retail_wholesale_trade}
+                      We are constantly looking at our way to do things and looking for ways to improve our end product,
+                      improve our client relationship skills. And become more efficient at what we do now which ultimately
+                      drives greater profitability.
                     </Paragraph>
                     <Paragraph
                         fontSize={16}
                         mt={2}
                         mr="85%"
-                        borderBottom="3px solid #1CAB8F"
+                        borderBottom="3px solid #F73F00"
                     ></Paragraph>
                   </Typography>
                 </Grid>
@@ -231,95 +232,23 @@ const AboutUs: React.FC<any> = ({ data }) => {
             </Promise>
           </Card>
 
-          <Typography pt="30px">
-            <Typography style={{ textAlign: "center" }}>
-              <Paragraph fontSize={16} mb={1} pt={3} color="#012147">
-                Our Vission
-              </Paragraph>
-              <Paragraph
-                  mb={2}
-                  mr="45%"
-                  ml="45%"
-                  borderBottom="1px solid #CCCCE3"
-              ></Paragraph>
-              <Paragraph color="#2C5DAA" fontWeight={900} fontSize={30}>
-                To Grow <span style={{ color: "#1CAB8F" }}> Better Business</span>
-              </Paragraph>
-              <Paragraph fontSize={16}> {data?.footer_text} </Paragraph>
-            </Typography>
 
-            <Typography mt={4}>
-              <Grid container spacing={6}>
-                <Grid item lg={2} md={2} sm={3} xs={12}>
-                  <About>
-                    <img className="SideImg" src="/assets/images/about/up.png" />
-                  </About>
-                </Grid>
+          <Typography style={{ marginTop: "30px", textAlign: "center" }}>
+            <Grid container spacing={6}>
+              <Grid item lg={12} md={12} sm={12} xs={12}>
+                <Paragraph fontFamily="Montserrat" color="#000" fontWeight={800} fontSize={25}>
+                  <span style={{color:"#F73F00"}}> Blumenit</span>
+                </Paragraph>
 
-                <Grid item lg={8} md={8} sm={12} xs={12}>
-                  <FlexBox pl="2%" pr="2%" justifyContent="space-between">
-                    <Typography style={{ textAlign: "center" }}>
-                      <img
-                          width="30%"
-                          src="/assets/images/about/Innovation.png"
-                      />
-                      <Paragraph fontSize={16}>Innovation</Paragraph>
-                    </Typography>
+                <div className="about-para">
+                  Finally we again confirm & assuring that <span>blumenit.com.</span> is owned and managed by <span>Blumen Computer Trading LLC</span>
+                </div>
 
-                    <Typography style={{ textAlign: "center" }}>
-                      <img
-                          width="30%"
-                          src="/assets/images/about/Business Strategy.png"
-                      />
-                      <Paragraph fontSize={16}>Business Strategy</Paragraph>
-                    </Typography>
-
-                    <Typography style={{ textAlign: "center" }}>
-                      <img
-                          width="30%"
-                          src="/assets/images/about/Competitive.png"
-                      />
-                      <Paragraph fontSize={16}>Competitive</Paragraph>
-                    </Typography>
-                  </FlexBox>
-                  <FlexBox mt={4} pl="2%" pr="2%" justifyContent="space-between">
-                    <Typography style={{ textAlign: "center" }}>
-                      <img
-                          width="30%"
-                          src="/assets/images/about/Improvement.png"
-                      />
-                      <Paragraph fontSize={16}>Improvement</Paragraph>
-                    </Typography>
-
-                    <Typography style={{ textAlign: "center" }}>
-                      <img
-                          width="30%"
-                          src="/assets/images/about/Customer Relationship.png"
-                      />
-                      <Paragraph fontSize={16}>Customer Relationship</Paragraph>
-                    </Typography>
-
-                    <Typography style={{ textAlign: "center" }}>
-                      <img
-                          width="30%"
-                          src="/assets/images/about/Satisfaction.png"
-                      />
-                      <Paragraph fontSize={16}>Satisfaction</Paragraph>
-                    </Typography>
-                  </FlexBox>
-                </Grid>
-
-                <Grid item lg={2} md={2} sm={3} xs={12}>
-                  <About>
-                    <img
-                        className="SideImg"
-                        src="/assets/images/about/down.png"
-                    />
-                  </About>
-                </Grid>
               </Grid>
-            </Typography>
+            </Grid>
           </Typography>
+
+
         </Typography>
       </div>
     </>

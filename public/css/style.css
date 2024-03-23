@@ -87,6 +87,18 @@ a.footer-text {
 a:hover.footer-text {
   color: rgb(255, 83, 0);
 }
+
+.about-para {
+  padding-top: 10px;
+  color: #000;
+  line-height: 30px;
+  font-size: 15px;
+}
+.about-para span {
+    font-weight: 600;
+}
+
+
 @media screen and (max-width: 767px) {
     .feature-box {
         width: 50%;
