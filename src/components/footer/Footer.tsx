@@ -52,6 +52,7 @@ const Footer: React.FC = () => {
     }
   };
 
+
   useEffect(() => {
     callApis();
   }, []);
@@ -150,15 +151,18 @@ const Footer: React.FC = () => {
                       Contact Us
                     </a>
                     {/*<a href="/" className="footer-text">
+                      Help/ Online Service Support
+                    </a>*/}
+                    {/*<a href="/" className="footer-text">
                       Terms & Condition
                     </a>
                     <a href="/" className="footer-text">
                       Help/ Online Service Support
                     </a>*/}
                     {information.map((item, index) => (
-                        <a className={'footer-text'} key={index} href={`/informations?id=${item?.id}`}>
+                        <Link className={'footer-text'} key={index} href={`/informations?id=${item?.id}`}>
                           {item?.title}
-                        </a>
+                        </Link>
                     ))}
                   </div>
                 </Grid>
