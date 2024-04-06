@@ -57,9 +57,9 @@ const HomeSlider: FC<Props> = ({ carouselData }) => {
         >
           <CarouselCard2
               mode="dark"
-              title="Ramadan Banner"
-              bgImage={"/home-banner/ramadan-banner.png"}
-              subTitle="Ramadan Banner"
+              title="Eid Banner"
+              bgImage={"/home-banner/eid-banner.jpg"}
+              subTitle="Eid Banner"
           />
           <CarouselCard2
               mode="dark"
@@ -112,9 +112,9 @@ const HomeSlider: FC<Props> = ({ carouselData }) => {
         >
           <CarouselCard2
               mode="dark"
-              title="Ramadan Banner"
-              bgImage={"/home-banner/m-ramadan-banner.png"}
-              subTitle="Ramadan Banner"
+              title="Eid Banner"
+              bgImage={"/home-banner/m-eid-banner.jpg"}
+              subTitle="Eid Banner"
           />
           <CarouselCard2
               mode="dark"
