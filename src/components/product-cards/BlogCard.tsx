@@ -76,7 +76,7 @@ const BlogCard: React.FC<any> = (item) => {
 BlogCard.defaultProps = {
   id: "324321",
   title:
-      "lLExar 512gb Micro Sd Card.<br />(32Gb/56gb/128gb)SDXC/SDHC Flash Memory Card",
+  "lLExar 512gb Micro Sd Card.<br />(32Gb/56gb/128gb)SDXC/SDHC Flash Memory Card",
   imgUrl: "/assets/images/products/macbook.png",
   off: 50,
   price: 450,
