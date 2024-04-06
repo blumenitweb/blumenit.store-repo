@@ -98,6 +98,23 @@ a:hover.footer-text {
     font-weight: 600;
 }
 
+.blog-card-box {
+  cursor: pointer;
+    box-shadow: 0px 8px 45px rgba(3,0,71,0.09);
+}
+.blog-card-box:hover .blog-title h3 {
+    color: #F73F00;
+}
+.blog-btn {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    background-color: #234A9B;
+}
+  .blog-card-box:hover .blog-btn {
+      background-color: #F73F00;
+  }
+
 
 @media screen and (max-width: 767px) {
     .feature-box {
