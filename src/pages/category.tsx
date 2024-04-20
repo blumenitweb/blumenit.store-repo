@@ -351,7 +351,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
     fetch(
       `${API_BASE_URL}/${
         type === "cate" || type === "category"
-          ? `/product-list-by-category/${id}/20/?page=${page}`
+          ? `product-list-by-category/${id}/20/?page=${page}`
           : type === "sub" || type === "sub_category"
           ? `product-list-by-sub-category/${id}/20/?page=${page}`
           : type === "child" || type === "sub_sub_category"
@@ -362,12 +362,12 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
     fetch(
       `${API_BASE_URL}/${
         type === "cate" || type === "category"
-          ? `/only-title/?id=${id}&type=category`
+          ? `only-title/?id=${id}&type=category`
           : type === "sub" || type === "sub_category"
-          ? `/only-title/?id=${id}&type=sub_category`
+          ? `only-title/?id=${id}&type=sub_category`
           : type === "child" || type === "sub_sub_category"
-          ? `/only-title/?id=${id}&type=sub_sub_category`
-          : "/only-title/?id=1&type=category"
+          ? `only-title/?id=${id}&type=sub_sub_category`
+          : "only-title/?id=1&type=category"
       }`
     ),
   ]);
