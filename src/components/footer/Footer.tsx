@@ -52,6 +52,7 @@ const Footer: React.FC = () => {
     }
   };
 
+
   useEffect(() => {
     callApis();
   }, []);
@@ -88,426 +89,395 @@ const Footer: React.FC = () => {
   };
 
   return (
-    <FooterTop style={{ overflowX: "hidden" }}>
-      {/* <ToastContainer containerId="subscribetoastid" /> */}
-      <Box bg="#0F3460">
-        <Container color="white">
-          <Box py="2rem" overflow="hidden">
-            <Grid container spacing={6}>
-              <Grid item lg={4} md={6} sm={12} xs={12}>
-                <Link href="/">
-                  <a>
-                    <Image
+    <>
+      <link rel="stylesheet" type="text/css" href="../css/style.css" />
+      <FooterTop style={{ overflowX: "hidden" }}>
+        {/* <ToastContainer containerId="subscribetoastid" /> */}
+        <Box bg="#0F3460">
+          <Container color="white">
+            <Box py="2rem" overflow="hidden">
+              <Grid container spacing={6}>
+                <Grid item lg={4} md={6} sm={12} xs={12}>
+                  <Link href="/">
+                    <a>
+                      <Image
+                          mb="1.25rem"
+                          width="75%"
+                          src={"/assets/images/brands/logo-light.png"}
+                          alt="logo"
+                      />
+                    </a>
+                  </Link>
+
+                  <Paragraph mb="1.25rem" color="white" fontSize="16px">
+                    {homeInfo[0]?.footer_description}
+                  </Paragraph>
+                  <Button
+                      className="button-link"
+                      variant="contained"
+                      color="#ffffff"
+                      p="1rem 1.5rem"
                       mb="1.25rem"
-                      width="100%"
-                      src={"/assets/images/brands/logo-light.png"}
-                      alt="logo"
-                    />
-                  </a>
-                </Link>
+                      borderRadius="40px"
+                      bg="#1E99F8"
+                      // fontSize="15px"
+                      // fontWeight="1000"
+                      onClick={() => router.push("/about")}
+                  >
+                    More About
+                  </Button>
+                  {/* <AppStore /> */}
+                </Grid>
 
-                <Paragraph mb="1.25rem" color="white" fontSize="16px">
-                  {homeInfo[0]?.footer_description}
-                </Paragraph>
-                <Button
-                  className="button-link"
-                  variant="contained"
-                  color="#ffffff"
-                  p="1rem 1.5rem"
-                  mb="1.25rem"
-                  borderRadius="40px"
-                  bg="#1E99F8"
-                  // fontSize="15px"
-                  // fontWeight="1000"
-                  onClick={() => router.push("/about")}
-                >
-                  More About
-                </Button>
-                {/* <AppStore /> */}
-              </Grid>
+                <Grid item lg={2} md={6} sm={6} xs={12}>
+                  <Typography
+                      fontWeight="600"
+                      mb="1.25rem"
+                      lineHeight="1"
+                      // fontFamily="Montserrat"
+                      fontSize="23px"
+                  >
+                    Information
+                  </Typography>
 
-              <Grid item lg={2} md={6} sm={6} xs={12}>
-                <Typography
-                  fontWeight="600"
-                  mb="1.25rem"
-                  lineHeight="1"
-                  // fontFamily="Montserrat"
-                  fontSize="23px"
-                >
-                  Information
-                </Typography>
-
-                <div>
-                  <a href="/about">
-                    <div
-                      style={{
-                        color: "white",
-                        fontWeight: "Regular",
-                        fontSize: "14px",
-                        padding: "0.3rem 0",
-                      }}
-                    >
+                  <div className="footer-link">
+                    <a href="/about" className="footer-text">
                       About Us
-                    </div>
-                  </a>
-                  <a href="/faq">
-                    <div
-                      style={{
-                        color: "white",
-                        fontWeight: "Regular",
-                        fontSize: "14px",
-                        padding: "0.3rem 0",
-                      }}
-                    >
+                    </a>
+                    <a href="/faq" className="footer-text">
                       FAQ
-                    </div>
-                  </a>
-
-                  <a href="/contact-us">
-                    <div
-                      style={{
-                        color: "white",
-                        fontWeight: "Regular",
-                        fontSize: "14px",
-                        padding: "0.3rem 0",
-                      }}
-                    >
+                    </a>
+                    <a href="/contact-us" className="footer-text">
                       Contact Us
-                    </div>
-                  </a>
+                    </a>
+                    {/*<a href="/" className="footer-text">
+                      Help/ Online Service Support
+                    </a>*/}
+                    {/*<a href="/" className="footer-text">
+                      Terms & Condition
+                    </a>
+                    <a href="/" className="footer-text">
+                      Help/ Online Service Support
+                    </a>*/}
+                    {information.map((item, index) => (
+                        <Link className={'footer-text'} key={index} href={`/informations?id=${item?.id}`}>
+                          {item?.title}
+                        </Link>
+                    ))}
+                  </div>
+                </Grid>
 
-                  {information.map((item, index) => (
-                    <Link key={index} href={`/informations?id=${item?.id}`}>
+                <Grid item lg={3} md={6} sm={6} xs={12}>
+                  <Typography
+                      fontSize="25px"
+                      fontWeight="600"
+                      mb="1.25rem"
+                      lineHeight="1"
+                  >
+                    Customer Service
+                  </Typography>
+
+                  <div>
+                    {customerService.map((item, index) => (
+                        <a key={index} href={`/customer-services/${item?.id}`} className="footer-text">
+                          {item?.title}
+                        </a>
+                    ))}
+
+                    <Link href="/vendor-list">
                       <div
-                        style={{
-                          color: "white",
-                          fontWeight: "Regular",
-                          fontSize: "14px",
-                          padding: "0.3rem 0",
-                        }}
+                          style={{
+                            color: "white",
+                            cursor: "pointer",
+                            fontWeight: "Regular",
+                            fontSize: "14px",
+                            padding: "0.3rem 0",
+                          }}
                       >
-                        {item?.title}
+                        Vendors
                       </div>
                     </Link>
-                  ))}
-                </div>
-              </Grid>
+                  </div>
+                </Grid>
 
-              <Grid item lg={3} md={6} sm={6} xs={12}>
-                <Typography
-                  fontSize="25px"
-                  fontWeight="600"
-                  mb="1.25rem"
-                  lineHeight="1"
-                >
-                  Customer Service
-                </Typography>
-
-                <div>
-                  {customerService.map((item, index) => (
-                    <a key={index} href={`/customer-services/${item?.id}`}>
-                      <div
-                        style={{
-                          color: "white",
-                          fontWeight: "Regular",
-                          fontSize: "14px",
-                          padding: "0.3rem 0",
-                        }}
-                      >
-                        {item?.title}
-                      </div>
-                    </a>
-                  ))}
-
-                  <Link href="/vendor-list">
-                    <div
-                      style={{
-                        color: "white",
-                        cursor: "pointer",
-                        fontWeight: "Regular",
-                        fontSize: "14px",
-                        padding: "0.3rem 0",
-                      }}
-                    >
-                      Vendors
-                    </div>
-                  </Link>
-                </div>
-              </Grid>
-
-              <Grid item lg={3} md={6} sm={12} xs={12}>
-                <Typography
-                  fontSize="25px"
-                  AfontWeight="600"
-                  mb="1.25rem"
-                  lineHeight="1"
-                >
-                  Contact info
-                </Typography>
-                <Typography py="0.3rem" color="gray.500">
-                  <Grid container spacing={12}>
-                    <Grid item lg={2} md={2} sm={2} xs={2} alignItems="center">
-                      <img src="/assets/images/location.png" alt="location" />
-                    </Grid>
-                    <Grid item lg={10} md={10} sm={10} xs={10}>
-                      <div
-                        style={{
-                          color: "white",
-                          fontWeight: "Regular",
-                          fontSize: "14px",
-                        }}
-                      >
-                        {homeInfo[0]?.shop_address}
-                      </div>
-                    </Grid>
-                  </Grid>
-                </Typography>
-
-                <Typography py="0.3rem" mb="1rem" color="gray.500">
-                  <Grid container spacing={12}>
-                    <Grid item lg={2} md={2} sm={2} xs={2} alignItems="center">
-                      <img src="/assets/images/phone.png" alt="phone" />
-                    </Grid>
-                    <Grid item lg={10} md={10} sm={10} xs={10}>
-                      <a
-                        href={`tel:${homeInfo[0]?.phone && homeInfo[0]?.phone}`}
-                      >
+                <Grid item lg={3} md={6} sm={12} xs={12}>
+                  <Typography
+                      fontSize="25px"
+                      AfontWeight="600"
+                      mb="1.25rem"
+                      lineHeight="1"
+                  >
+                    Contact info
+                  </Typography>
+                  <Typography py="0.3rem" color="gray.500">
+                    <Grid container spacing={12}>
+                      <Grid item lg={2} md={2} sm={2} xs={2} alignItems="center">
+                        <img src="/assets/images/location.png" alt="location" />
+                      </Grid>
+                      <Grid item lg={10} md={10} sm={10} xs={10}>
                         <div
-                          style={{
-                            color: "#FF5300",
-                            fontWeight: "Medium",
-                            fontSize: "20px",
-                          }}
+                            style={{
+                              color: "white",
+                              fontWeight: "Regular",
+                              fontSize: "14px",
+                            }}
                         >
-                          {homeInfo[0]?.phone}
+                          {homeInfo[0]?.shop_address}
                         </div>
-                      </a>
+                      </Grid>
                     </Grid>
-                  </Grid>
-                </Typography>
+                  </Typography>
 
-                <Typography py="0.3rem" color="gray.500">
-                  <Grid container spacing={12}>
-                    <Grid item lg={2} md={2} sm={2} xs={2} alignItems="center">
-                      <img src="/assets/images/email.png" alt="email" />
-                    </Grid>
-                    <Grid item lg={10} md={10} sm={10} xs={10}>
-                      <a
-                        href={emaiLlink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <div
-                          style={{
-                            color: "#FF5300",
-                            fontWeight: "Medium",
-                            fontSize: "20px",
-                          }}
+                  <Typography py="0.3rem" mb="1rem" color="gray.500">
+                    <Grid container spacing={12}>
+                      <Grid item lg={2} md={2} sm={2} xs={2} alignItems="center">
+                        <img src="/assets/images/phone.png" alt="phone" />
+                      </Grid>
+                      <Grid item lg={10} md={10} sm={10} xs={10}>
+                        <a
+                            href={`tel:${homeInfo[0]?.phone && homeInfo[0]?.phone}`}
                         >
-                          {homeInfo[0]?.email}{" "}
-                        </div>
-                      </a>
-                      9AM-5PM, Mon-Sat, GMT+3
+                          <div
+                              style={{
+                                color: "#FF5300",
+                                fontWeight: "Medium",
+                                fontSize: "20px",
+                              }}
+                          >
+                            {homeInfo[0]?.phone}
+                          </div>
+                        </a>
+                      </Grid>
                     </Grid>
-                  </Grid>
-                </Typography>
+                  </Typography>
+
+                  <Typography py="0.3rem" color="gray.500">
+                    <Grid container spacing={12}>
+                      <Grid item lg={2} md={2} sm={2} xs={2} alignItems="center">
+                        <img src="/assets/images/email.png" alt="email" />
+                      </Grid>
+                      <Grid item lg={10} md={10} sm={10} xs={10}>
+                        <a
+                            href={emaiLlink}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                          <div
+                              style={{
+                                color: "#FF5300",
+                                fontWeight: "Medium",
+                                fontSize: "20px",
+                              }}
+                          >
+                            {homeInfo[0]?.email}{" "}
+                          </div>
+                        </a>
+                        9AM-5PM, Mon-Sat, GMT+3
+                      </Grid>
+                    </Grid>
+                  </Typography>
+                </Grid>
               </Grid>
-            </Grid>
-          </Box>
-        </Container>
-        <Typography
-          style={{
-            backgroundImage: "url(/assets/images/footer_poster.png)",
-            height: "10%",
-            width: "100%",
-            backgroundPosition: "center",
-            margin: "0 auto", // Added margin to center the component
-          }}
-          // justifyContent="center"
-          // alignItems="center"
-        >
-          <Container pb="2rem" pt="2rem" color="white">
-            <Grid container spacing={12}>
-              <Grid item lg={4} md={6} sm={6} xs={12}>
-                <Typography
-                  fontSize="33px"
-                  fontWeight="Jost-Bold"
-                  mb="1.25rem"
-                  lineHeight="1"
-                  color="white"
-                >
-                  Wholesale Price
-                </Typography>
-                <Paragraph mb="1.25rem" color="gray.500" fontSize="15px">
-                  If you want to get a better price. Please Subscribe your Email
-                  below the Box.
-                </Paragraph>
-              </Grid>
-
-              <Grid
-                item
-                lg={4}
-                md={6}
-                sm={12}
-                xs={12}
-                style={{
-                  padding: "3rem  1rem 0rem 1rem ",
-                }}
-              >
-                <StyledSearchBox>
-                  <TextField
-                    className="search-field1"
-                    placeholder="Your email address"
-                    fullwidth
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                  />
-                  <FlexBox alignItems="center">
-                    <button
-                      className="search-button1"
-                      onClick={() => subscribeHandler(email)}
-                    >
-                      SUBSCRIBE
-                    </button>
-                  </FlexBox>
-                </StyledSearchBox>
-              </Grid>
-
-              <Grid item lg={4} md={6} sm={6} xs={12}>
-                <Typography fontSize="17px">Follow with us:</Typography>
-
-                <FlexBox mt={3} className="socialLogo">
-                  <SocialLink href={homeInfo[0]?.facebook}>
-                    <img
-                      width="100%"
-                      src="/assets/images/socialIcon/facebook.svg"
-                      alt=""
-                    />
-                  </SocialLink>
-                  <SocialLink href={homeInfo[0]?.instagram}>
-                    <img
-                      width="100%"
-                      src="/assets/images/socialIcon/ingragram.svg"
-                      alt=""
-                    />
-                  </SocialLink>
-                  <SocialLink href={homeInfo[0]?.twitter}>
-                    <img
-                      width="100%"
-                      src="/assets/images/socialIcon/tweeter.svg"
-                      alt=""
-                    />
-                  </SocialLink>
-
-                  <SocialLink href={homeInfo[0]?.whatsapp}>
-                    <img
-                      width="100%"
-                      src="/assets/images/socialIcon/Group 3756.svg"
-                      alt=""
-                    />
-                  </SocialLink>
-                  <SocialLink href={homeInfo[0]?.messenger}>
-                    <img
-                      width="100%"
-                      src="/assets/images/socialIcon/messenger.svg"
-                      alt=""
-                    />
-                  </SocialLink>
-
-                  <SocialLink href={homeInfo[0]?.linkedin}>
-                    <img
-                      width="100%"
-                      src="/assets/images/socialIcon/linkIn.svg"
-                      alt=""
-                    />
-                  </SocialLink>
-                  <SocialLink href={homeInfo[0]?.youtube}>
-                    <img
-                      width="100%"
-                      src="/assets/images/socialIcon/youtube.svg"
-                      alt=""
-                    />
-                  </SocialLink>
-                </FlexBox>
-              </Grid>
-            </Grid>
+            </Box>
           </Container>
-        </Typography>
-        <FlexBox>
-          <Box
-            bg="rgba(0,0,0,0.2)"
-            color="white"
-            fontSize="14px"
-            fontWeight="400"
-            lineHeight="1.5"
+          <Typography
+              style={{
+                /*backgroundImage: "url(/assets/images/footer_poster.png)",*/
+                height: "10%",
+                width: "100%",
+                backgroundPosition: "center",
+                margin: "0 auto", // Added margin to center the component
+              }}
+              // justifyContent="center"
+              // alignItems="center"
           >
-            {/* © 2021 Blumen. All Rights
-            Reserved. */}
-          </Box>
-        </FlexBox>
+            <Container pb="2rem" pt="2rem" color="white">
+              <Grid container spacing={12}>
+                <Grid item lg={4} md={6} sm={6} xs={12}>
+                  <Typography
+                      fontSize="33px"
+                      fontWeight="Jost-Bold"
+                      mb="1.25rem"
+                      lineHeight="1"
+                      color="white"
+                  >
+                    B2B
+                  </Typography>
+                  <Paragraph mb="1.25rem" color="gray.500" fontSize="15px">
+                    If you want to get a better price. Please Subscribe your Email
+                    below the Box.
+                  </Paragraph>
+                </Grid>
 
-        <Container>
-          <FooterItem>
-            <Grid flexWrap="wrap-reverse" container spacing={6}>
-              <Grid item lg={6} md={6} sm={12} xs={12}>
-                <Typography
-                  className="footerText"
-                  fontSize="14px"
-                  fontWeight="400"
-                  width="100%"
-                  textAlign="left"
-                  color="#BDBDBD"
+                <Grid
+                    item
+                    lg={4}
+                    md={6}
+                    sm={12}
+                    xs={12}
+                    style={{
+                      padding: "3rem  1rem 0rem 1rem ",
+                    }}
                 >
-                  {" "}
-                  Copyright © 2015 - {date.getFullYear()} Blumen Computer
-                  Trading LLC - All Rights Reserved.
-                </Typography>
-              </Grid>
-
-              <Grid item lg={6} md={6} sm={12} xs={12}>
-                <Typography
-                  fontSize="14px"
-                  fontWeight="400"
-                  width="100%"
-                  textAlign="left"
-                  color="#BDBDBD"
-                  marginTop="20px"
-                  style={{ display: "flex" }}
-                >
-                  <Scroll id="btn">
-                    <img
-                      className="paymentCard"
-                      src="/assets/images/socialIcon/sslcard.png"
-                      alt=""
+                  <StyledSearchBox>
+                    <TextField
+                        className="search-field1"
+                        placeholder="Your email address"
+                        fullwidth
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
                     />
-                  </Scroll>
+                    <FlexBox alignItems="center">
+                      <button
+                          className="search-button1"
+                          onClick={() => subscribeHandler(email)}
+                      >
+                        SUBSCRIBE
+                      </button>
+                    </FlexBox>
+                  </StyledSearchBox>
+                </Grid>
 
-                  <Scroll href="#top" id="btn">
-                    <Icon
-                      className="arrowUp"
-                      size="25px"
-                      ml={4}
-                      mt={2}
-                      defaultcolor="auto"
-                    >
-                      arrowUp
-                    </Icon>
-                  </Scroll>
-                </Typography>
+                <Grid item lg={4} md={6} sm={6} xs={12}>
+                  <Typography fontSize="17px">Follow with us:</Typography>
+
+                  <FlexBox mt={3} className="socialLogo">
+                    <SocialLink href={homeInfo[0]?.facebook}>
+                      <img
+                          width="100%"
+                          src="/assets/images/socialIcon/facebook.svg"
+                          alt=""
+                      />
+                    </SocialLink>
+                    <SocialLink href={homeInfo[0]?.instagram}>
+                      <img
+                          width="100%"
+                          src="/assets/images/socialIcon/ingragram.svg"
+                          alt=""
+                      />
+                    </SocialLink>
+                    <SocialLink href={homeInfo[0]?.twitter}>
+                      <img
+                          width="100%"
+                          src="/assets/images/socialIcon/tweeter.svg"
+                          alt=""
+                      />
+                    </SocialLink>
+
+                    <SocialLink href={homeInfo[0]?.whatsapp}>
+                      <img
+                          width="100%"
+                          src="/assets/images/socialIcon/Group 3756.svg"
+                          alt=""
+                      />
+                    </SocialLink>
+                    <SocialLink href={homeInfo[0]?.messenger}>
+                      <img
+                          width="100%"
+                          src="/assets/images/socialIcon/messenger.svg"
+                          alt=""
+                      />
+                    </SocialLink>
+
+                    <SocialLink href={homeInfo[0]?.linkedin}>
+                      <img
+                          width="100%"
+                          src="/assets/images/socialIcon/linkIn.svg"
+                          alt=""
+                      />
+                    </SocialLink>
+                    <SocialLink href={homeInfo[0]?.youtube}>
+                      <img
+                          width="100%"
+                          src="/assets/images/socialIcon/youtube.svg"
+                          alt=""
+                      />
+                    </SocialLink>
+                  </FlexBox>
+                </Grid>
               </Grid>
-            </Grid>
-          </FooterItem>
-        </Container>
-      </Box>
-      <div
-        style={{
-          height: 10,
-          marginTop: 10,
-          backgroundColor: "#F73F00",
-          width: "100%",
-        }}
-      />
-    </FooterTop>
+            </Container>
+          </Typography>
+          <FlexBox>
+            <Box
+                bg="rgba(0,0,0,0.2)"
+                color="white"
+                fontSize="14px"
+                fontWeight="400"
+                lineHeight="1.5"
+            >
+              {/* © 2021 Blumen. All Rights
+            Reserved. */}
+            </Box>
+          </FlexBox>
+
+          <Container>
+            <FooterItem>
+              <Grid flexWrap="wrap-reverse" container spacing={6}>
+                <Grid item lg={6} md={6} sm={12} xs={12}>
+                  <Typography
+                      className="footerText"
+                      fontSize="14px"
+                      fontWeight="400"
+                      width="100%"
+                      textAlign="left"
+                      color="#BDBDBD"
+                  >
+                    {" "}
+                    Copyright © 2015 - {date.getFullYear()} Blumen Computer
+                    Trading LLC - All Rights Reserved.
+                  </Typography>
+                </Grid>
+
+                <Grid item lg={6} md={6} sm={12} xs={12}>
+                  <Typography
+                      fontSize="14px"
+                      fontWeight="400"
+                      width="100%"
+                      textAlign="left"
+                      color="#BDBDBD"
+                      marginTop="20px"
+                      style={{ display: "flex" }}
+                  >
+                    <Scroll id="btn">
+                      <img
+                          className="paymentCard"
+                          src="/assets/images/socialIcon/sslcard.png"
+                          alt=""
+                      />
+                    </Scroll>
+
+                    <Scroll href="#top" id="btn">
+                      <Icon
+                          className="arrowUp"
+                          size="25px"
+                          ml={4}
+                          mt={2}
+                          defaultcolor="auto"
+                      >
+                        arrowUp
+                      </Icon>
+                    </Scroll>
+                  </Typography>
+                </Grid>
+              </Grid>
+            </FooterItem>
+          </Container>
+        </Box>
+        <div
+            style={{
+              height: 10,
+              marginTop: 10,
+              backgroundColor: "#F73F00",
+              width: "100%",
+            }}
+        />
+      </FooterTop>
+      <noscript>
+        <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WQV953R9"
+                height="0" width="0" style="display:none;visibility:hidden"></iframe>
+      </noscript>
+    </>
   );
 };
 

@@ -64,7 +64,7 @@ const serviceList = [
   },
   {
     image: "/assets/images/icon3.png",
-    title: "WHOLESALE PRICE",
+    title: "B2B",
     description: "blumencomputer@gmail.com",
     link: "/request-quote",
   },
