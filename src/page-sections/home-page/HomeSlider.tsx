@@ -48,19 +48,13 @@ const HomeSlider: FC<Props> = ({ carouselData }) => {
       <StyledBox className="home-desktop-view">
         <Carousel
             spacing="0px"
-            totalSlides={5}
+            totalSlides={4}
             infinite={true}
             showDots={true}
             autoPlay={true}
             visibleSlides={1}
             showArrow={false}
         >
-          <CarouselCard2
-              mode="dark"
-              title="Eid Banner"
-              bgImage={"/home-banner/eid-banner.jpg"}
-              subTitle="Eid Banner"
-          />
           <CarouselCard2
               mode="dark"
               title="Intel"
@@ -103,19 +97,13 @@ const HomeSlider: FC<Props> = ({ carouselData }) => {
       <StyledBox className="mobile-desktop-view">
         <Carousel
             spacing="0px"
-            totalSlides={5}
+            totalSlides={4}
             infinite={true}
             showDots={true}
             autoPlay={true}
             visibleSlides={1}
             showArrow={false}
         >
-          <CarouselCard2
-              mode="dark"
-              title="Eid Banner"
-              bgImage={"/home-banner/m-eid-banner.jpg"}
-              subTitle="Eid Banner"
-          />
           <CarouselCard2
               mode="dark"
               title="Intel"

@@ -21,14 +21,6 @@ const SyledRadio = styled.input<
 >(
   (props) =>
     css({
-      /* remove standard background appearance */
-      "-webkit-appearance": "none",
-      "-moz-appearance": "none",
-      "-webkit-user-select": "none",
-      "-moz-user-select": "none",
-      "-ms-user-select": "none",
-      "user-select": "none",
-      appearance: "none",
       outline: "none",
       cursor: "pointer",
 
