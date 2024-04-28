@@ -10,74 +10,73 @@ import styled from "styled-components";
 
 const BlogCard: React.FC<any> = (item) => {
   return (
-    <StyledBlogCard>
-      <Card>
-        <Link href={`/blogs/detail?slug=${item?.slug}`}>
-          <FlexBox
-            style={{
-              backgroundImage: `url(${item?.banner && item?.banner})`,
-              backgroundRepeat: "no-repeat",
-              borderRadius: "6px",
-              backgroundSize: "cover",
-              backgroundPosition: "center",
-              height: "280px",
-              cursor: "pointer",
-            }}
-          ></FlexBox>
-        </Link>
-        <Typography mb={4}>
-          <FlexBox m="10px" justifyContent="space-between">
-            {item?.created_by_email && (
-              <Typography display="flex">
-                <Icon mt={1} size="25px">
-                  user
-                </Icon>
-                <Small mt={2} fontSize={13} ml={1}>
-                  {/* {item?.created_by_email}{" "} */}
-                  Blumenit Team
+      <Link href={`/blogs/detail?slug=${item?.slug}`}>
+        <StyledBlogCard>
+          <Card className="blog-card-box">
+            <FlexBox
+                style={{
+                  backgroundImage: `url(${item?.banner && item?.banner})`,
+                  backgroundRepeat: "no-repeat",
+                  borderRadius: "6px",
+                  backgroundSize: "cover",
+                  backgroundPosition: "center",
+                  height: "280px",
+                  cursor: "pointer",
+                }}
+            ></FlexBox>
+            <Typography mb={4}>
+              <FlexBox m="10px" justifyContent="space-between">
+                {item?.created_by_email && (
+                    <Typography display="flex">
+                      <Icon mt={1} size="25px">
+                        user
+                      </Icon>
+                      <Small mt={2} fontSize={13} ml={1}>
+                        {/* {item?.created_by_email}{" "} */}
+                        Blumenit Team
+                      </Small>
+                    </Typography>
+                )}
+                <Typography m="10px" mt={2} display="flex">
+                  <Icon size="14px">eye</Icon>
+                  <Small fontSize={13} ml={1}>
+                    View : {`${item?.view_count}`}{" "}
+                  </Small>
+                </Typography>
+              </FlexBox>
+              <Typography m="10px" mt={2} display="flex">
+                <Icon size="14px">calender</Icon>
+                <Small fontSize={13} ml={1}>
+                  {" "}
+                  {item?.created_at}{" "}
                 </Small>
               </Typography>
-            )}
-            <Typography m="10px" mt={2} display="flex">
-              <Icon size="14px">eye</Icon>
-              <Small fontSize={13} ml={1}>
-                View : {`${item?.view_count}`}{" "}
-              </Small>
+              <BlogTitle className="blog-title">
+                <H3 color="#000000">{item?.title && item?.title}</H3>
+              </BlogTitle>
+              <Paragraph mt={2} borderBottom="1px solid #DCDCDC"></Paragraph>
+              <Typography style={{ display: "flex", justifyContent: "center" }}>
+                <Link href={`/blogs/detail?slug=${item?.slug}`}>
+                  <Button
+                      mt={3}
+                      className="blog-btn"
+                  >
+                    {" "}
+                    Read More{" "}
+                  </Button>
+                </Link>
+              </Typography>
             </Typography>
-          </FlexBox>
-          <Typography m="10px" mt={2} display="flex">
-            <Icon size="14px">calender</Icon>
-            <Small fontSize={13} ml={1}>
-              {" "}
-              {item?.created_at}{" "}
-            </Small>
-          </Typography>
-          <BlogTitle>
-            <H3 color="#000000">{item?.title && item?.title}</H3>
-          </BlogTitle>
-          <Paragraph mt={2} borderBottom="1px solid #DCDCDC"></Paragraph>
-          <Typography style={{ display: "flex", justifyContent: "center" }}>
-            <Link href={`/blogs/detail?slug=${item?.slug}`}>
-              <Button
-                mt={3}
-                style={{ color: "#ffff", fontSize: "14px", fontWeight: "500" }}
-                bg="#234A9B"
-              >
-                {" "}
-                Read More{" "}
-              </Button>
-            </Link>
-          </Typography>
-        </Typography>
-      </Card>
-    </StyledBlogCard>
+          </Card>
+        </StyledBlogCard>
+      </Link>
   );
 };
 
 BlogCard.defaultProps = {
   id: "324321",
   title:
-    "lLExar 512gb Micro Sd Card.<br />(32Gb/56gb/128gb)SDXC/SDHC Flash Memory Card",
+  "lLExar 512gb Micro Sd Card.<br />(32Gb/56gb/128gb)SDXC/SDHC Flash Memory Card",
   imgUrl: "/assets/images/products/macbook.png",
   off: 50,
   price: 450,
