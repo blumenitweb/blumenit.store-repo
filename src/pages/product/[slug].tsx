@@ -31,6 +31,8 @@ const ProductDetails = ({
     <div>
       <Head>
         <title>{product.title}</title>
+        <meta name="description" content={product.meta_description} />
+        <meta name="keywords" content={product.meta_keyword ? product.meta_keyword : ''} />
         <meta property="og:url" content={shareUrl} />
         <meta property="og:title" content={product.meta_title} />
         <meta property="og:description" content={product.meta_description} />
