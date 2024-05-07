@@ -25,7 +25,7 @@ const ProductDetails = ({
     setSelectedOption(opt);
   };
   const router = useRouter();
-  const shareUrl = `${APP_URL}/product/${product.id}/?slug=${router.query.slug}`;
+  const shareUrl = `${APP_URL}/product/${router.query.slug}`;
 
   return (
     <div>
