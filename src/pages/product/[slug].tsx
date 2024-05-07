@@ -25,12 +25,14 @@ const ProductDetails = ({
     setSelectedOption(opt);
   };
   const router = useRouter();
-  const shareUrl = `${APP_URL}/product/${product.id}/?slug=${router.query.slug}`;
+  const shareUrl = `${APP_URL}/product/${router.query.slug}`;
 
   return (
     <div>
       <Head>
         <title>{product.title}</title>
+        <meta name="description" content={product.meta_description} />
+        <meta name="keywords" content={product.meta_keyword ? product.meta_keyword : ''} />
         <meta property="og:url" content={shareUrl} />
         <meta property="og:title" content={product.meta_title} />
         <meta property="og:description" content={product.meta_description} />
