@@ -10,6 +10,7 @@ import StyledAppLayout from "./AppLayoutStyle";
 
 type Props = {
   title?: string;
+  description?: string;
   navbar?: React.ReactChild;
   children?: JSX.Element | JSX.Element[];
 };
@@ -17,15 +18,26 @@ type Props = {
 const AppLayout: React.FC<Props> = ({
   children,
   navbar,
-  title = "Blumenit",
+  title = "Blumen Computer-Middle East Gaming PC - Buy Custom Gaming PCs Assembled Gaming PC in UAE",
+  description = "Blumen Gamers Gaming Pc Shop, Custom Gaming PC, Assembled PC, workstations, rendering, Buy Gaming PCs, Computers, Computer Parts, Computer Components editing PCs and all computer parts much more with 24 Hour delivery in Dubai, Abu Dhabi, UAE | Oman | Qatar | Saudi Arabia and all GCC",
 }) => (
   <StyledAppLayout>
     <Head>
       <title>{title}</title>
+      <meta name="description" content={description} />
       <meta charSet="utf-8" />
       <meta name="viewport" content="initial-scale=1.0, width=device-width" />
+      <meta property="og:site_name" content="BlumenIt" />
+         <meta
+            property="article:publisher"
+            content="https://web.facebook.com/blumenit/"
+         />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:type" content="image/png" />
+        <meta name="twitter:card" content="summary_large_image" />
     </Head>
-    {/* <MobileTopbar/> */}
+    {/* <MobileTopbar/> */}L
 
     <Topbar />
 

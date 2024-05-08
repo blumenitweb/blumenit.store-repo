@@ -61,6 +61,16 @@ export default class extends Document {
             rel="stylesheet"
           />
 
+          <meta
+              name="viewport"
+              content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+          />
+          <meta property="og:type" content="website" />
+          <meta
+              property="og:image"
+              content="/og-image.jpg"
+          />
+
           <link rel="apple-touch-icon" sizes="180x180" href="/Blumen-IT.png" />
           <link rel="icon" type="" sizes="32x32" href="/Blumen-IT.png" />
           <link

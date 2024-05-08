@@ -62,37 +62,8 @@ const App: FC<AppProps> = ({ Component, pageProps }: any) => {
         >
           <ThemeProvider theme={theme}>
             <Head>
-              <title>Blumen Computer-Middle East Gaming PC - Buy Custom Gaming PCs Assembled Gaming PC in UAE</title>
-              <meta
-                  property="og:title"
-                  content="Blumen Computer-Middle East Gaming PC - Buy Custom Gaming PCs Assembled Gaming PC in UAE"
-              />
-              <meta
-                  property="og:description"
-                  content="Blumen Gamers Gaming Pc Shop, Custom Gaming PC, Assembled PC, workstations, rendering, Buy Gaming PCs, Computers, Computer Parts, Computer Components editing PCs and all computer parts much more with 24 Hour delivery in Dubai, Abu Dhabi, UAE | Oman | Qatar | Saudi Arabia and all GCC"
-              />
               {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
               <meta property="og:url" content={canonicalUrl} />
-              <meta property="og:site_name" content="BlumenIt" />
-              <meta
-                  property="article:publisher"
-                  content="https://web.facebook.com/blumenit/"
-              />
-              <meta property="og:image:width" content="1200" />
-              <meta property="og:image:height" content="630" />
-              <meta property="og:image:type" content="image/png" />
-              <meta name="twitter:card" content="summary_large_image" />
-
-              {/* Additional meta tags */}
-              <meta
-                  name="viewport"
-                  content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
-              />
-              <meta property="og:type" content="website" />
-              <meta
-                  property="og:image"
-                  content="/og-image.jpg"
-              />
 
               {/* new meta tags  */}
 
