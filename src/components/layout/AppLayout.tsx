@@ -37,7 +37,7 @@ const AppLayout: React.FC<Props> = ({
         <meta property="og:image:type" content="image/png" />
         <meta name="twitter:card" content="summary_large_image" />
     </Head>
-    {/* <MobileTopbar/> */}L
+    {/* <MobileTopbar/> */}
 
     <Topbar />
 
