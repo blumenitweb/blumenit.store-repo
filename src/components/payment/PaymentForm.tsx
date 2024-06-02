@@ -162,8 +162,23 @@ const PaymentForm = ({ data }: { data: PaymentMethodprops[] }) => {
           body: JSON.stringify(orderData),
         });
         const data1 = await response.json();
+        const orderId = data1.id;
         if (response.status == 201) {
         
+          if (payment_type == 5) {
+            const payment_response = await fetch(`${API_BASE_URL}/utap-checkout/${orderId}`, {
+              method: "GET",
+              // headers: {
+              //   "Content-type": "application/json",
+              //   "Authorization": `Bearer ${token}`,
+              // },
+              // body: JSON.stringify(orderData),
+            });
+            const payment_data = await payment_response.json();
+            // dispatch(clearCart());
+            // dispatch(clearCoupon());
+            router.push(`${payment_data.link}`);
+          }
   
           dispatch(clearCart());
           dispatch(clearCoupon());
@@ -176,7 +191,7 @@ const PaymentForm = ({ data }: { data: PaymentMethodprops[] }) => {
             draggable: true,
             progress: undefined,
           });
-          const orderId = data1.id;
+          
   
           setTimeout(() => router.push(`/order-detail?orderId=${orderId}`), 3000);
         } else if (response.status == 400) {
