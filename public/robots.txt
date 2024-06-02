@@ -1,5 +1,20 @@
 User-agent: *
 Disallow: /src/
+Disallow: /cart/
+Disallow: /checkout/
+Disallow: /account/
+Disallow: /profile/
+Disallow: /search/
+Disallow: /admin/
+Disallow: /backend/
+Disallow: /*?sort=
+Disallow: /*?filter=
+Disallow: /wishlist/
+Disallow: /login/
+Disallow: /register/
+Disallow: /password-reset/
+
+SiteMap: https://blumenit.com/sitemap.xml
 
 User-agent: *
 Allow: /

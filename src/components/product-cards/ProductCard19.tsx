@@ -191,7 +191,7 @@ const ProductCard19: FC<SingleProductProps> = (props) => {
         height="100%"
         shadow={5}
         style={{ cursor: "pointer" }}
-        onClick={() => router.push(`/product/${id}?slug=${slug}`)}
+        onClick={() => router.push(`/product/${slug}`)}
         className="card-hover"
       >
         <FlexBox justifyContent="space-between" alignItems="center">
