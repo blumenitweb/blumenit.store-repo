@@ -12,13 +12,13 @@ import Link from "next/link";
 const Section12: React.FC = () => {
   const homeInfo = useAppSelector((state) => state.homeData.homeInfo);
   const serviceList = [
-    {
+    /*{
       image: "/assets/images/icon1.png",
       title: "CUSTOMER CARE",
       description: "Free shipping in all order",
       link:"/"
 
-    },
+    },*/
     {
       image: "/assets/images/icon2.png",
       title: "QUOTE FOR CORPORATE",
@@ -47,9 +47,9 @@ const Section12: React.FC = () => {
       }}>
          <Grid container spacing={6}>
         {serviceList.map((item, ind) => (
-          <Grid style={{cursor:"pointer"}} item lg={3} md={6} xs={12} key={ind}>
+          <Grid style={{cursor:"pointer"}} item lg={4} md={6} xs={12} key={ind}>
              <Link  href={`${item?.link}`}>
-             <FlexBox alignItems="center">
+             <FlexBox alignItems="center" justifyContent="center">
               <img src={item.image} alt="section12" />
               {item.title} <br />
               {item.description}
