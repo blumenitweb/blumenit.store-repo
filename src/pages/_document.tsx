@@ -33,10 +33,10 @@ export default class extends Document {
   }
 
   render() {
-    const tawkScript = fs.readFileSync(
+    /*const tawkScript = fs.readFileSync(
       path.join(process.cwd(), "src", "twak.html"),
       "utf-8"
-    );
+    );*/
 
     return (
       <Html lang="en">
@@ -112,7 +112,7 @@ export default class extends Document {
         <body>
           <Main />
           <NextScript />
-          <div dangerouslySetInnerHTML={{ __html: tawkScript }} />
+          {/*<div dangerouslySetInnerHTML={{ __html: tawkScript }} />*/}
         </body>
       </Html>
     );
