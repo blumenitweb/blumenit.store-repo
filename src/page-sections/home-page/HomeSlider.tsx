@@ -48,7 +48,7 @@ const HomeSlider: FC<Props> = ({ carouselData }) => {
       <StyledBox className="home-desktop-view">
         <Carousel
             spacing="0px"
-            totalSlides={4}
+            totalSlides={3}
             infinite={true}
             showDots={true}
             autoPlay={true}
@@ -73,12 +73,12 @@ const HomeSlider: FC<Props> = ({ carouselData }) => {
               bgImage={"/home-banner/msi.jpg"}
               subTitle="SSD"
           />
-          <CarouselCard2
+          {/*<CarouselCard2
               mode="dark"
               title="Networking"
               bgImage={"/home-banner/networking.jpg"}
               subTitle="Networking"
-          />
+          />*/}
           {/*{carouselData.map((item, index) => (
           <CarouselCard2
             key={index}
@@ -97,7 +97,7 @@ const HomeSlider: FC<Props> = ({ carouselData }) => {
       <StyledBox className="mobile-desktop-view">
         <Carousel
             spacing="0px"
-            totalSlides={4}
+            totalSlides={3}
             infinite={true}
             showDots={true}
             autoPlay={true}
@@ -122,12 +122,12 @@ const HomeSlider: FC<Props> = ({ carouselData }) => {
               bgImage={"/home-banner/m-msi.jpg"}
               subTitle="SSD"
           />
-          <CarouselCard2
+          {/*<CarouselCard2
               mode="dark"
               title="Networking"
               bgImage={"/home-banner/m-networking.jpg"}
               subTitle="Networking"
-          />
+          />*/}
         </Carousel>
       </StyledBox>
     </>
