@@ -48,7 +48,7 @@ const HomeSlider: FC<Props> = ({ carouselData }) => {
       <StyledBox className="home-desktop-view">
         <Carousel
             spacing="0px"
-            totalSlides={3}
+            totalSlides={5}
             infinite={true}
             showDots={true}
             autoPlay={true}
@@ -58,27 +58,33 @@ const HomeSlider: FC<Props> = ({ carouselData }) => {
           <CarouselCard2
               mode="dark"
               title="Intel"
-              bgImage={"/home-banner/intel-banner.png"}
+              bgImage={"/home-banner/Intel_Banner_02.jpg"}
               subTitle="Intel"
           />
           <CarouselCard2
               mode="dark"
               title="AMD"
-              bgImage={"/home-banner/gaming-view.jpg"}
+              bgImage={"/home-banner/AMD-Ryzen_02.jpg"}
               subTitle="AMD"
           />
           <CarouselCard2
               mode="dark"
-              title="SSD"
-              bgImage={"/home-banner/msi.jpg"}
-              subTitle="SSD"
+              title="ASRock"
+              bgImage={"/home-banner/ASRock_01.jpg"}
+              subTitle="ASRock"
           />
-          {/*<CarouselCard2
+          <CarouselCard2
               mode="dark"
-              title="Networking"
-              bgImage={"/home-banner/networking.jpg"}
-              subTitle="Networking"
-          />*/}
+              title="Lexar"
+              bgImage={"/home-banner/Lexar-Banner_01.jpg"}
+              subTitle="Lexar"
+          />
+          <CarouselCard2
+              mode="dark"
+              title="Asus"
+              bgImage={"/home-banner/Asus-gaming-Banner_01.jpg"}
+              subTitle="Asus"
+          />
           {/*{carouselData.map((item, index) => (
           <CarouselCard2
             key={index}
@@ -97,7 +103,7 @@ const HomeSlider: FC<Props> = ({ carouselData }) => {
       <StyledBox className="mobile-desktop-view">
         <Carousel
             spacing="0px"
-            totalSlides={3}
+            totalSlides={5}
             infinite={true}
             showDots={true}
             autoPlay={true}
@@ -107,27 +113,33 @@ const HomeSlider: FC<Props> = ({ carouselData }) => {
           <CarouselCard2
               mode="dark"
               title="Intel"
-              bgImage={"/home-banner/m-intel-banner.png"}
+              bgImage={"/home-banner/Intel_Mobile_Banner_02.jpg"}
               subTitle="Intel"
           />
           <CarouselCard2
               mode="dark"
               title="AMD"
-              bgImage={"/home-banner/m-gaming-view.jpg"}
+              bgImage={"/home-banner/AMD-Ryzen_Mobile-Banner_02.jpg"}
               subTitle="AMD"
           />
           <CarouselCard2
               mode="dark"
-              title="SSD"
-              bgImage={"/home-banner/m-msi.jpg"}
-              subTitle="SSD"
+              title="ASRock"
+              bgImage={"/home-banner/ASRock_Mobile-Banner_01.jpg"}
+              subTitle="ASRock"
           />
-          {/*<CarouselCard2
+          <CarouselCard2
               mode="dark"
-              title="Networking"
-              bgImage={"/home-banner/m-networking.jpg"}
-              subTitle="Networking"
-          />*/}
+              title="Lexar"
+              bgImage={"/home-banner/Lexar_Mobile-Banner_01.jpg"}
+              subTitle="Lexar"
+          />
+          <CarouselCard2
+              mode="dark"
+              title="Asus"
+              bgImage={"/home-banner/Asus-Mobile-Banner_01.jpg"}
+              subTitle="Asus"
+          />
         </Carousel>
       </StyledBox>
     </>
