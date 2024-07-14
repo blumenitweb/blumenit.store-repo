@@ -49,12 +49,12 @@ const ServiceItem = styled(FlexBox)({
 
 // ===========================================================
 const serviceList = [
-  {
+  /*{
     image: "/assets/images/icon1.png",
     title: "CUSTOMER CARE",
     description: "Free shipping in all order",
     link: "/",
-  },
+  },*/
   {
     image: "/assets/images/icon2.png",
     title: "QUOTE FOR CORPORATE",

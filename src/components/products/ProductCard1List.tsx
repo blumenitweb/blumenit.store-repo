@@ -20,7 +20,7 @@ const ProductCard1List: React.FC<any> = () => {
       )}
       <Grid container spacing={6}>
         {filteredProducts?.map((item, ind) => (
-          <Grid item lg={4} sm={6} xs={12} key={ind}>
+          <Grid item lg={3} sm={6} xs={12} key={ind}>
             <ProductCard19 {...item} />
           </Grid>
         ))}
