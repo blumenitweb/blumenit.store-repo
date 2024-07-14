@@ -165,6 +165,7 @@ const PaymentForm = ({ data }: { data: PaymentMethodprops[] }) => {
         const orderId = data1.id;
         if (response.status == 201) {
         
+          // payment_type 5 is online payment
           if (payment_type == 5) {
             const payment_response = await fetch(`${API_BASE_URL}/utap-checkout/${orderId}`, {
               method: "GET",
@@ -178,22 +179,24 @@ const PaymentForm = ({ data }: { data: PaymentMethodprops[] }) => {
             // dispatch(clearCart());
             // dispatch(clearCoupon());
             router.push(`${payment_data.link}`);
+          } else {
+            dispatch(clearCart());
+            dispatch(clearCoupon());
+            toast("Checkout Successful", {
+              position: "top-right",
+              autoClose: 5000,
+              hideProgressBar: false,
+              closeOnClick: true,
+              pauseOnHover: true,
+              draggable: true,
+              progress: undefined,
+            });
+            
+    
+            setTimeout(() => router.push(`/order-detail?orderId=${orderId}`), 3000);
           }
   
-          dispatch(clearCart());
-          dispatch(clearCoupon());
-          toast("Checkout Successful", {
-            position: "top-right",
-            autoClose: 5000,
-            hideProgressBar: false,
-            closeOnClick: true,
-            pauseOnHover: true,
-            draggable: true,
-            progress: undefined,
-          });
           
-  
-          setTimeout(() => router.push(`/order-detail?orderId=${orderId}`), 3000);
         } else if (response.status == 400) {
           toast(`Checkout Failed, Try again `, {
             position: "top-right",
