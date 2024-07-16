@@ -50,7 +50,7 @@ const OrderDetail = ({
         },
       });  
       const data1 = await data.json();
-      if (data1.payment_type_id == 5) {
+      if (data1.payment_type == 5) {
         const payment_data = await fetch(`${API_BASE_URL}/online-payment-verification/${order_id}/${transaction_token}`, {
           method: "GET",
           headers: {
