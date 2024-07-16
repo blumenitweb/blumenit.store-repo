@@ -5,6 +5,9 @@ import OrderSummary from "@component/order-detail/OrderSummary";
 import OrderCartDetail from "@component/order-detail/OrderCartDetail";
 import { useRouter } from "next/router";
 import { API_BASE_URL } from "./api/hello";
+import { clearCart } from "@redux/reducers/cartReducer";
+import { clearCoupon } from "@redux/reducers/couponReducer";
+import { toast } from "react-toastify";
 // import { useAppSelector } from "@redux/hooks";
 import {
   GetServerSideProps,
@@ -46,6 +49,30 @@ const OrderDetail = ({
         },
       });  
       const data1 = await data.json();
+      if (data1.payment_type_id == 5) {
+        const payment_data = await fetch(`${API_BASE_URL}/online-payment-verification/${order_id}/`, {
+          method: "GET",
+          headers: {
+            "Content-type": "application/json",
+            // Authorization: `Bearer ${token}`,
+          },
+        });  
+        const payment_result = await payment_data.json();
+        if(payment_result.status == 'success') {
+          dispatch(clearCart());
+          dispatch(clearCoupon());
+          toast("Checkout Successful", {
+            position: "top-right",
+            autoClose: 5000,
+            hideProgressBar: false,
+            closeOnClick: true,
+            pauseOnHover: true,
+            draggable: true,
+            progress: undefined,
+          });
+        }
+      }
+      
       setCheckoutDetails1(data1);
       dispatch(addOrderDetails(data1))
      
