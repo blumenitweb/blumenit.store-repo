@@ -17,7 +17,8 @@ import { useDispatch } from "react-redux";
 import { addOrderDetails } from "@redux/reducers/orderReducer";
 
 const OrderDetail = ({
-  order_id
+  order_id,
+  transaction_token
 }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
 
   const router = useRouter();
@@ -29,7 +30,7 @@ const OrderDetail = ({
   //   token = userInfo?.data?.access_token;
   // }
 
-  const getCheckoutDetails = async (order_id: number) => {
+  const getCheckoutDetails = async (order_id: number, transaction_token: number) => {
     // const config = {
     //   headers: {
     //     "Content-type": "application/json",
@@ -50,7 +51,7 @@ const OrderDetail = ({
       });  
       const data1 = await data.json();
       if (data1.payment_type_id == 5) {
-        const payment_data = await fetch(`${API_BASE_URL}/online-payment-verification/${order_id}/`, {
+        const payment_data = await fetch(`${API_BASE_URL}/online-payment-verification/${order_id}/${transaction_token}`, {
           method: "GET",
           headers: {
             "Content-type": "application/json",
@@ -86,8 +87,8 @@ const OrderDetail = ({
       router.push("/");
     }
 
-    if (order_id) {
-      getCheckoutDetails(order_id);
+    if (order_id && transaction_token) {
+      getCheckoutDetails(order_id, transaction_token);
     }
     // getCheckoutDetails(order_id);
 
@@ -114,8 +115,8 @@ export default OrderDetail;
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const order_id = context.query.orderId;
-
+  const transaction_token = context.query.TransactionToken;
   return {
-    props: { order_id }, // will be passed to the page component as props
+    props: { order_id,transaction_token }, // will be passed to the page component as props
   };
 };
