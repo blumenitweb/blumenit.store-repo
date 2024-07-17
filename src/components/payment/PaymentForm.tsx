@@ -171,7 +171,7 @@ const PaymentForm = ({ data }: { data: PaymentMethodprops[] }) => {
               method: "GET",
               headers: {
                 "Content-type": "application/json",
-                "Authorization": `Bearer ${process.env.NEXT_PUBLIC_BEARER_TOKEN}`,
+                "Authorization": `Token ${process.env.NEXT_PUBLIC_BEARER_TOKEN}`,
               },
               // body: JSON.stringify(orderData),
             });
