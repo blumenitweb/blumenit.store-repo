@@ -169,10 +169,10 @@ const PaymentForm = ({ data }: { data: PaymentMethodprops[] }) => {
           if (payment_type == 5) {
             const payment_response = await fetch(`${API_BASE_URL}/utap-checkout/${orderId}`, {
               method: "GET",
-              // headers: {
-              //   "Content-type": "application/json",
-              //   "Authorization": `Bearer ${token}`,
-              // },
+              headers: {
+                "Content-type": "application/json",
+                "Authorization": `Bearer ${process.env.NEXT_PUBLIC_BEARER_TOKEN}`,
+              },
               // body: JSON.stringify(orderData),
             });
             const payment_data = await payment_response.json();

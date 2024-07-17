@@ -55,7 +55,7 @@ const OrderDetail = ({
           method: "GET",
           headers: {
             "Content-type": "application/json",
-            // Authorization: `Bearer ${token}`,
+            "Authorization": `Bearer ${process.env.NEXT_PUBLIC_BEARER_TOKEN}`,
           },
         });  
         const payment_result = await payment_data.json();
