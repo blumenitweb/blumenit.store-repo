@@ -54,6 +54,7 @@ const HomeSlider: FC<Props> = ({ carouselData }) => {
             autoPlay={true}
             visibleSlides={1}
             showArrow={false}
+            interval={4000}
         >
           <CarouselCard2
               mode="dark"
@@ -109,6 +110,7 @@ const HomeSlider: FC<Props> = ({ carouselData }) => {
             autoPlay={true}
             visibleSlides={1}
             showArrow={false}
+            interval={4000}
         >
           <CarouselCard2
               mode="dark"
