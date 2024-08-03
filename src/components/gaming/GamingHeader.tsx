@@ -30,6 +30,7 @@ const GamingHeader: React.FC<GamingProps> = ({ className, data, data2 }) => {
               autoPlay={true}
               visibleSlides={1}
               showArrow={false}
+              interval={4000}
           >
             <CarouselCard2
                 mode="dark"
