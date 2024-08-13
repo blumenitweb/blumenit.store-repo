@@ -64,9 +64,9 @@ const HomeSlider: FC<Props> = ({ carouselData }) => {
           />
           <CarouselCard2
               mode="dark"
-              title="AMD"
-              bgImage={"/home-banner/AMD-Ryzen_02.jpg"}
-              subTitle="AMD"
+              title="Tenda"
+              bgImage={"/home-banner/tenda.png"}
+              subTitle="Tenda"
           />
           <CarouselCard2
               mode="dark"

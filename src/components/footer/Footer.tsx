@@ -272,7 +272,9 @@ const Footer: React.FC = () => {
                             {homeInfo[0]?.email}{" "}
                           </div>
                         </a>
-                        9AM-5PM, Mon-Sat, GMT+3
+                        Morning: 10AM–2PM, <br />
+                        Evening: 5–10PM, <br />
+                        GMT +4
                       </Grid>
                     </Grid>
                   </Typography>
