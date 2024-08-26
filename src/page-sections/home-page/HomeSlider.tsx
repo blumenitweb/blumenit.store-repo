@@ -48,7 +48,7 @@ const HomeSlider: FC<Props> = ({ carouselData }) => {
       <StyledBox className="home-desktop-view">
         <Carousel
             spacing="0px"
-            totalSlides={5}
+            totalSlides={carouselData.length}
             infinite={true}
             showDots={true}
             autoPlay={true}
@@ -56,37 +56,7 @@ const HomeSlider: FC<Props> = ({ carouselData }) => {
             showArrow={false}
             interval={4000}
         >
-          <CarouselCard2
-              mode="dark"
-              title="Intel"
-              bgImage={"/home-banner/Intel_Banner_02.jpg"}
-              subTitle="Intel"
-          />
-          <CarouselCard2
-              mode="dark"
-              title="Tenda"
-              bgImage={"/home-banner/tenda.jpg"}
-              subTitle="Tenda"
-          />
-          <CarouselCard2
-              mode="dark"
-              title="ASRock"
-              bgImage={"/home-banner/ASRock_01.jpg"}
-              subTitle="ASRock"
-          />
-          <CarouselCard2
-              mode="dark"
-              title="Lexar"
-              bgImage={"/home-banner/Lexar-Banner_01.jpg"}
-              subTitle="Lexar"
-          />
-          <CarouselCard2
-              mode="dark"
-              title="Asus"
-              bgImage={"/home-banner/Asus-gaming-Banner_01.jpg"}
-              subTitle="Asus"
-          />
-          {/*{carouselData.map((item, index) => (
+          {carouselData.map((item, index) => (
           <CarouselCard2
             key={index}
             mode="dark"
@@ -98,50 +68,7 @@ const HomeSlider: FC<Props> = ({ carouselData }) => {
             // discount={item.discount}
             subTitle={item.small_text}
           />
-        ))}*/}
-        </Carousel>
-      </StyledBox>
-      <StyledBox className="mobile-desktop-view">
-        <Carousel
-            spacing="0px"
-            totalSlides={5}
-            infinite={true}
-            showDots={true}
-            autoPlay={true}
-            visibleSlides={1}
-            showArrow={false}
-            interval={4000}
-        >
-          <CarouselCard2
-              mode="dark"
-              title="Intel"
-              bgImage={"/home-banner/Intel_Mobile_Banner_02.jpg"}
-              subTitle="Intel"
-          />
-          <CarouselCard2
-              mode="dark"
-              title="AMD"
-              bgImage={"/home-banner/AMD-Ryzen_Mobile-Banner_02.jpg"}
-              subTitle="AMD"
-          />
-          <CarouselCard2
-              mode="dark"
-              title="ASRock"
-              bgImage={"/home-banner/ASRock_Mobile-Banner_01.jpg"}
-              subTitle="ASRock"
-          />
-          <CarouselCard2
-              mode="dark"
-              title="Lexar"
-              bgImage={"/home-banner/Lexar_Mobile-Banner_01.jpg"}
-              subTitle="Lexar"
-          />
-          <CarouselCard2
-              mode="dark"
-              title="Asus"
-              bgImage={"/home-banner/Asus-Mobile-Banner_01.jpg"}
-              subTitle="Asus"
-          />
+        ))}
         </Carousel>
       </StyledBox>
     </>
