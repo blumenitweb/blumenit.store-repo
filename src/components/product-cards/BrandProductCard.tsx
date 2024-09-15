@@ -214,7 +214,7 @@ const BrandProductCard: React.FC<any> = (item) => {
         <div>
           <div>
             <Pwrapper>
-              <Link href={`/product/${item.id}?slug=${item.slug}`}>
+              <Link href={`/product/${item.slug}`}>
                 <a>
                   <Ptitle>{item.title}</Ptitle>
                 </a>
@@ -377,7 +377,7 @@ export const Ptitle = styled.p`
   font-size: 14px;
   height: 60px;
   font-family: "Montserrat";
-  font-weight: medium;
+  font-weight: 600;
   color: #000000;
   display: -webkit-box;
   -webkit-line-clamp: 3;

@@ -360,8 +360,9 @@ const Footer: React.FC = () => {
                     </SocialLink>
                     <SocialLink href={homeInfo[0]?.twitter}>
                       <img
+                          className="x-icon"
                           width="100%"
-                          src="/assets/images/socialIcon/tweeter.svg"
+                          src="/assets/images/socialIcon/twitter-1.png"
                           alt=""
                       />
                     </SocialLink>
@@ -370,13 +371,6 @@ const Footer: React.FC = () => {
                       <img
                           width="100%"
                           src="/assets/images/socialIcon/Group 3756.svg"
-                          alt=""
-                      />
-                    </SocialLink>
-                    <SocialLink href={homeInfo[0]?.messenger}>
-                      <img
-                          width="100%"
-                          src="/assets/images/socialIcon/messenger.svg"
                           alt=""
                       />
                     </SocialLink>
@@ -521,6 +515,10 @@ export const Scroll = styled.a`
   .paymentCard {
     float: right !important;
     width: 60% !important;
+  }
+
+  img.x-icon {
+    width: 38px;
   }
 
   @media (max-width: 768px) {
