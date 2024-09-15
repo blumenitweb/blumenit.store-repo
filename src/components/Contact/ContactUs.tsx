@@ -239,6 +239,21 @@ const ContactUs: React.FC = () => {
                     </Grid>
 
                 </Typography>
+
+                <Card mt={5}>
+                    <div className="map-container" style={{ textAlign: "center" }}>
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d225.5178674330305!2d55.290144!3d25.2609669!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f4339300b0449%3A0x316fc5b9d1e98827!2sBlumen%20IT!5e0!3m2!1sen!2sbd!4v1726420980022!5m2!1sen!2sbd"
+                            width="100%"
+                            height="600"
+                            style={{ border: 0 }}
+                            allowFullScreen={true}
+                            loading="lazy"
+                            referrerPolicy="no-referrer-when-downgrade"
+                        />
+                    </div>
+                </Card>
+
                 <Card pl="5%" pr="5%" mt={5}>
                     <Typography>
                         <Grid container
