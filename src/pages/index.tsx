@@ -114,7 +114,10 @@ InferGetServerSidePropsType<typeof getServerSideProps>) => {
         <HomeSliderMobile carouselData={data?.slider_images_mobile} />
         <div style={{ height: "2rem" }} />
         {/* featured categories  */}
-
+        {data.offer_product && data.offer_product.length > 0 && (
+            <OfferProducts products={data.offer_product} />
+        )}
+        <div style={{ height: "2rem" }} />
         {/* CATEGORIES AREA */}
         <Box>
           <CategoriesSection data={data?.featured_categories} />
@@ -129,10 +132,6 @@ InferGetServerSidePropsType<typeof getServerSideProps>) => {
         <HomeSliderBottomSection
           data={data?.poster_under_carousel_data_serializer}
         />
-        <div style={{ height: "2rem" }} />
-        {/* Offer PRODUCTS AREA */}
-        {/*<OfferProducts products={data.offer_product} />*/}
-        <OfferProducts products={data.featured_products} />
         <div style={{ height: "2rem" }} />
         {/* MORE PRODUCTS AREA */}
         <MoreProducts products={data.featured_products} />

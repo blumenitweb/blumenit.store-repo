@@ -28,7 +28,7 @@ const OfferProducts: FC<Props> = ({ products }) => {
                     }}
                     className="featureHEader"
                 >
-                    Offer Products
+                    Daily Deals
                 </h2>
             </FlexBox>
 
