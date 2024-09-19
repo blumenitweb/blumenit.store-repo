@@ -34,13 +34,15 @@ const ProductDescription: React.FC<SingleProductProps> = ({
           more recently with desktop publishing software like Aldus PageMaker
           including versions of Lorem Ipsum.
         </Typography> */}
-        <iframe
-          src={product?.video_link}
-          width="100%"
-          height="500"
-          allow="autoplay; encrypted-media"
-          title="video"
-        />
+          {product?.video_link && (
+              <iframe
+                  src={product.video_link}
+                  width="100%"
+                  height="500"
+                  allow="autoplay; encrypted-media"
+                  title="video"
+              />
+          )}
       </Box>
     </>
   );
