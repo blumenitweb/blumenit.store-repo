@@ -317,21 +317,26 @@ const PaymentForm = ({ data }: { data: PaymentMethodprops[] }) => {
           />
         </PaymentOption> */}
         {data && data.map((item) => (
-
-          <PaymentOption>
-            <Radio m={3}
-              name="credit-card"
-              color="secondary"
-              // checked={paymentMethod === "credit-card"}
-              onClick={() => setPayment_type(item.id)}
-              label={
-                <Typography ml="6px" fontWeight="regular" fontSize="14px">
-                  {item.type_name}
-                </Typography>
-              }
-            // onClick={handlePaymentMethodChange(item.id)}
-            />
-          </PaymentOption>
+            <PaymentOption key={item.id}>
+              <Radio
+                  m={3}
+                  name="payment-method"
+                  color="secondary"
+                  onClick={() => setPayment_type(item.id)}
+                  label={
+                    <Typography ml="6px" fontWeight="regular" fontSize="14px">
+                      {item.type_name}
+                    </Typography>
+                  }
+              />
+              {item.id === 4 && payment_type === 4 && (
+                  <Typography mt={2} pl={50} pb={20} fontSize="14px" color="#000" lineHeight="32px">
+                    {item.note.split('\r\n').map((line, index) => (
+                        <div key={index}>{line}</div>
+                    ))}
+                  </Typography>
+              )}
+            </PaymentOption>
         ))}
 
         {/* <PaymentOption>

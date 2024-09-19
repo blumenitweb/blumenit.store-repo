@@ -24,6 +24,7 @@ import HomeSliderBottomSection from "@sections/home-page/HomeSliderBottomSection
 import CategoriesSection from "@sections/home-page/CategoriesSection";
 import OfferBanner from "@sections/home-page/offerBanner";
 import MoreProducts from "@sections/home-page/moreProducts";
+import OfferProducts from "@sections/home-page/offerProducts";
 import SelectedProducts from "@sections/home-page/selectedProducts";
 import FeatureBrands from "@sections/home-page/FeatureBrands";
 import PopularProducts from "@sections/home-page/popularProducts";
@@ -128,6 +129,10 @@ InferGetServerSidePropsType<typeof getServerSideProps>) => {
         <HomeSliderBottomSection
           data={data?.poster_under_carousel_data_serializer}
         />
+        <div style={{ height: "2rem" }} />
+        {/* Offer PRODUCTS AREA */}
+        {/*<OfferProducts products={data.offer_product} />*/}
+        <OfferProducts products={data.featured_products} />
         <div style={{ height: "2rem" }} />
         {/* MORE PRODUCTS AREA */}
         <MoreProducts products={data.featured_products} />
