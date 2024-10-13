@@ -169,7 +169,7 @@ const CheckoutForm = ({
           toast("New address create Successful", {
             position: "top-right",
             autoClose: 5000,
-            hideProgressBar: false,
+            hideProgressBar: true,
             closeOnClick: true,
             pauseOnHover: true,
             draggable: true,
@@ -182,7 +182,7 @@ const CheckoutForm = ({
           toast("New address create Failed", {
             position: "top-right",
             autoClose: 5000,
-            hideProgressBar: false,
+            hideProgressBar: true,
             closeOnClick: true,
             pauseOnHover: true,
             draggable: true,
@@ -209,7 +209,7 @@ const CheckoutForm = ({
           toast("Address update Successful", {
             position: "top-right",
             autoClose: 5000,
-            hideProgressBar: false,
+            hideProgressBar: true,
             closeOnClick: true,
             pauseOnHover: true,
             draggable: true,
@@ -225,7 +225,7 @@ const CheckoutForm = ({
             },
             position: "top-right",
             autoClose: 5000,
-            hideProgressBar: false,
+            hideProgressBar: true,
             closeOnClick: true,
             pauseOnHover: true,
             draggable: true,

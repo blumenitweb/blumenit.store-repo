@@ -43,7 +43,7 @@ const Header: React.FC<HeaderProps> = ({ isFixed, className }) => {
     toast(`Logout successful!`, {
       position: "top-right",
       autoClose: 5000,
-      hideProgressBar: false,
+      hideProgressBar: true,
       closeOnClick: true,
       pauseOnHover: true,
       draggable: true,
@@ -195,14 +195,14 @@ const Header: React.FC<HeaderProps> = ({ isFixed, className }) => {
               </FlexBox>
             </Link>
 
-            <Sidenav
+            {/*<Sidenav
               handle={cartHandle}
               open={open}
               width={380}
               toggleSidenav={toggleSidenav}
             >
               <MiniCart toggleSidenav={toggleSidenav} />
-            </Sidenav>
+            </Sidenav>*/}
           </FlexBox>
         </Hidden>
 

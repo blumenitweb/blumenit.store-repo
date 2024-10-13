@@ -46,7 +46,7 @@ const BlogComment: React.FC<BlogSingleListProps> = ({
       toast("Review added successfully", {
         position: "top-right",
         autoClose: 5000,
-        hideProgressBar: false,
+        hideProgressBar: true,
         closeOnClick: true,
         pauseOnHover: true,
         draggable: true,
@@ -62,7 +62,7 @@ const BlogComment: React.FC<BlogSingleListProps> = ({
         },
         position: "top-right",
         autoClose: 5000,
-        hideProgressBar: false,
+        hideProgressBar: true,
         closeOnClick: true,
         pauseOnHover: true,
         draggable: true,

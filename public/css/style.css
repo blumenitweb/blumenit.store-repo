@@ -111,9 +111,31 @@ a:hover.footer-text {
     font-weight: 500;
     background-color: #234A9B;
 }
-  .blog-card-box:hover .blog-btn {
-      background-color: #F73F00;
-  }
+.blog-card-box:hover .blog-btn {
+  background-color: #F73F00;
+}
+
+.description-section img {
+    max-width: 100%;
+}
+
+.home-popular-products {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+}
+.home-popular-products .common-link {
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 16px;
+  border: 1px solid #222;
+}
+.home-popular-products a:hover.common-link {
+    background-color: #222;
+    border-color: #222;
+    color: white;
+}
 
 
 @media screen and (max-width: 767px) {

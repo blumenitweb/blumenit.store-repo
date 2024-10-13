@@ -81,7 +81,7 @@ const PaymentForm = ({ data }: { data: PaymentMethodprops[] }) => {
         toast("Please select a payment method", {
           position: "top-right",
           autoClose: 5000,
-          hideProgressBar: false,
+          hideProgressBar: true,
           closeOnClick: true,
           pauseOnHover: true,
           draggable: true,
@@ -170,7 +170,7 @@ const PaymentForm = ({ data }: { data: PaymentMethodprops[] }) => {
           toast("Checkout Successful", {
             position: "top-right",
             autoClose: 5000,
-            hideProgressBar: false,
+            hideProgressBar: true,
             closeOnClick: true,
             pauseOnHover: true,
             draggable: true,
@@ -183,7 +183,7 @@ const PaymentForm = ({ data }: { data: PaymentMethodprops[] }) => {
           toast(`Checkout Failed, Try again `, {
             position: "top-right",
             autoClose: 5000,
-            hideProgressBar: false,
+            hideProgressBar: true,
             closeOnClick: true,
             pauseOnHover: true,
             draggable: true,
@@ -193,7 +193,7 @@ const PaymentForm = ({ data }: { data: PaymentMethodprops[] }) => {
           toast(`Your login session expired!`, {
             position: "top-right",
             autoClose: 5000,
-            hideProgressBar: false,
+            hideProgressBar: true,
             closeOnClick: true,
             pauseOnHover: true,
             draggable: true,
@@ -207,7 +207,7 @@ const PaymentForm = ({ data }: { data: PaymentMethodprops[] }) => {
           toast("Checkout Failed", {
             position: "top-right",
             autoClose: 5000,
-            hideProgressBar: false,
+            hideProgressBar: true,
             closeOnClick: true,
             pauseOnHover: true,
             draggable: true,

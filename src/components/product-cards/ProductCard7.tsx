@@ -43,7 +43,7 @@ const ProductCard7: React.FC<any> = ({
     toast(`Added to cart`, {
       position: "top-right",
       autoClose: 5000,
-      hideProgressBar: false,
+      hideProgressBar: true,
       closeOnClick: true,
       pauseOnHover: true,
       draggable: true,
