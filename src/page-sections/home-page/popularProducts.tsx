@@ -75,7 +75,7 @@ const PopularProducts: FC<Section10Props> = ({ products }) => {
       <FlexBox
         justifyContent="space-between"
         flexWrap="wrap"
-        marginBottom={"1rem"}
+        marginBottom={"1.5rem"}
       >
         <Box>
           <h2
@@ -96,17 +96,18 @@ const PopularProducts: FC<Section10Props> = ({ products }) => {
 
         <ButtonsWrapper>
           <Typography>
-            <CategoryItem>
+            <CategoryItem className="home-popular-products">
               <Category
-                {...(selected === 0 && { style: { color: "#FF5B60" } })}
+                {...(selected === 0 && { style: { color: "#FF5B60", border: "1px solid #FF5B60" } })}
                 onClick={() => dispatch(changePopularProducts(0))}
+                className="common-link"
               >
                 All
               </Category>
 
               {slicegetCategories?.slice(0.5).map((i) => (
                 <Category
-                  {...(selected === i.id && { style: { color: "#FF5B60" } })}
+                  {...(selected === i.id && { style: { color: "#FF5B60", border: "1px solid #FF5B60" } })}
                   key={i.id.toString()}
                   onClick={() => handleChangePopoularProduct(i)}
                   className="common-link"

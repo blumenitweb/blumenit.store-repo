@@ -43,7 +43,7 @@ const Header: React.FC<HeaderProps> = ({ isFixed, className }) => {
     toast(`Logout successful!`, {
       position: "top-right",
       autoClose: 5000,
-      hideProgressBar: false,
+      hideProgressBar: true,
       closeOnClick: true,
       pauseOnHover: true,
       draggable: true,

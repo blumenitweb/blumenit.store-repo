@@ -14,7 +14,7 @@ const ProductDescription: React.FC<SingleProductProps> = ({
         {product?.full_description && 
           <>
           <H3 mb="1rem">Description:</H3>
-        <Typography mb="1rem">
+        <Typography mb="1rem" className="description-section">
 
 
         <div dangerouslySetInnerHTML={{ __html: product?.full_description && product?.full_description.trim() }}></div>

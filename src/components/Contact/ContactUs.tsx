@@ -37,7 +37,7 @@ const ContactUs: React.FC = () => {
           toast("Message sent successfully", {
             position: "top-right",
             autoClose: 5000,
-            hideProgressBar: false,
+            hideProgressBar: true,
             closeOnClick: true,
             pauseOnHover: true,
             draggable: true,
@@ -53,7 +53,7 @@ const ContactUs: React.FC = () => {
             },
             position: "top-right",
             autoClose: 5000,
-            hideProgressBar: false,
+            hideProgressBar: true,
             closeOnClick: true,
             pauseOnHover: true,
             draggable: true,
