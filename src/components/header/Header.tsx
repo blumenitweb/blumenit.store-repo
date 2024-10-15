@@ -195,14 +195,14 @@ const Header: React.FC<HeaderProps> = ({ isFixed, className }) => {
               </FlexBox>
             </Link>
 
-            {/*<Sidenav
+            <Sidenav
               handle={cartHandle}
               open={open}
               width={380}
               toggleSidenav={toggleSidenav}
             >
               <MiniCart toggleSidenav={toggleSidenav} />
-            </Sidenav>*/}
+            </Sidenav>
           </FlexBox>
         </Hidden>
 
