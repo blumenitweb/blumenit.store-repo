@@ -307,57 +307,7 @@ const Header: React.FC<HeaderProps> = ({ isFixed, className }) => {
           </FlexBox>
         </Hidden>
 
-        {/* <div className="whatsappremove">
-          <div className="row">
-            <div className="col-md-12">
-              <FlexBox justifyContent="left" flex="1 1 0" mb="2px">
-                <img src="/assets/images/wp.png" height="20px" />
 
-                <a
-                  href={link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{
-                    marginLeft: "10px",
-                    color: "#333E48",
-                    fontSize: "15px",
-                  }}
-                >
-                  {homeinfo && (
-                    <>
-                      +
-                      {homeinfo[0]?.whats_app_number &&
-                        homeinfo[0]?.whats_app_number}
-                    </>
-                  )}
-                </a>
-              </FlexBox>
-            </div>
-          </div>
-          <div className="row">
-            <div className="col-md-12">
-              <FlexBox justifyContent="left" flex="1 1 0">
-                <img
-                  style={{ marginTop: "3px" }}
-                  src="/assets/images/msg.png"
-                  height="15px"
-                />
-                <a
-                  href={emaiLlink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{
-                    marginLeft: "10px",
-                    color: "#333E48",
-                    fontSize: "15px",
-                  }}
-                >
-                  {homeinfo && <>{homeinfo[0]?.email && homeinfo[0]?.email}</>}
-                </a>
-              </FlexBox>
-            </div>
-          </div>
-        </div> */}
       </Container>
     </StyledHeader>
   );
