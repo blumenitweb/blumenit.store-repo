@@ -132,9 +132,27 @@ a:hover.footer-text {
   border: 1px solid #222;
 }
 .home-popular-products a:hover.common-link {
-    background-color: #222;
-    border-color: #222;
+    background-color: #F73F00;
+    border-color: #F73F00;
     color: white;
+}
+.home-popular-products a:hover.common-link:enabled {
+  background-color: #F73F00;
+  border-color: #F73F00;
+  color: white;
+}
+
+.tab-button:hover:enabled {
+  color: #fff;
+}
+.ufdOB.tab-button:hover:enabled {
+  background-color: #F73F00;
+  border-color: #F73F00;
+  color: white;
+}
+.selected-products .fdiHHr.tab-button {
+  background-color: #F73F00;
+  color: #fff;
 }
 
 
