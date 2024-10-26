@@ -98,7 +98,7 @@ const PopularProducts: FC<Section10Props> = ({ products }) => {
           <Typography>
             <CategoryItem className="home-popular-products">
               <Category
-                {...(selected === 0 && { style: { color: "#FF5B60", border: "1px solid #FF5B60" } })}
+                {...(selected === 0 && { style: { border: "1px solid #F73F00", backgroundColor: "#F73F00", color: "#fff" } })}
                 onClick={() => dispatch(changePopularProducts(0))}
                 className="common-link"
               >
@@ -107,7 +107,7 @@ const PopularProducts: FC<Section10Props> = ({ products }) => {
 
               {slicegetCategories?.slice(0.5).map((i) => (
                 <Category
-                  {...(selected === i.id && { style: { color: "#FF5B60", border: "1px solid #FF5B60" } })}
+                  {...(selected === i.id && { style: { border: "1px solid #F73F00", backgroundColor: "#F73F00", color: "#fff" } })}
                   key={i.id.toString()}
                   onClick={() => handleChangePopoularProduct(i)}
                   className="common-link"
