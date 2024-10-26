@@ -308,20 +308,22 @@ const Navbar: FC<NavbarProps> = ({ navListOpen }) => {
           );
         else if (nav.url)
           return (
-            <NavLink className="nav-link" href={nav.url} key={nav.title}>
-              {nav.badge ? (
-                <Badge
-                  style={{ marginRight: "0px", fontWeight: "bold" }}
-                  title={nav.badge}
-                >
-                  {nav.title}
-                </Badge>
-              ) : (
-                <Span color="white" className="nav-link">
-                  {nav.title}
-                </Span>
-              )}
-            </NavLink>
+              <Link href={nav.url} key={nav.title}>
+                <a className="nav-link" style={{ fontWeight: "bold", fontSize: "14px" }}>
+                  {nav.badge ? (
+                      <Badge
+                          style={{ marginRight: "0px", fontWeight: "bold" }}
+                          title={nav.badge}
+                      >
+                        {nav.title}
+                      </Badge>
+                  ) : (
+                      <Span color="white">
+                        {nav.title}
+                      </Span>
+                  )}
+                </a>
+              </Link>
           );
         if (nav.child)
           return (

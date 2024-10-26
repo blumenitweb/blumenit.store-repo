@@ -46,6 +46,7 @@ const SelectedProducts: FC<Section10Props> = ({ products }) => {
         justifyContent="space-between"
         flexWrap="wrap"
         mb="1.5rem"
+        className="selected-products"
       >
         <Box>
           <h2
@@ -71,6 +72,7 @@ const SelectedProducts: FC<Section10Props> = ({ products }) => {
               variant="outlined"
               color={activeColor(type)}
               onClick={handleSelected(type)}
+              className="tab-button"
             >
               {title}
             </Button>

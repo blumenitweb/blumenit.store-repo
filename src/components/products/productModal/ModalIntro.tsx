@@ -26,7 +26,18 @@ const ModalIntro: React.FC<ProductCard1Props> = ({
   return (
     <div>
       <div className="image-holder">
-        <Link href={`/brands/${id}`}>
+          <a>
+              <ModalImage
+                  style={{ objectFit: "contain" }}
+
+                  className="style"
+                  src={imgUrl}
+                  alt={title}
+                  width="100%"
+
+              />
+          </a>
+        {/*<Link href={`/brands/${id}`}>
           <a>
             <ModalImage
             style={{ objectFit: "contain" }}
@@ -38,7 +49,7 @@ const ModalIntro: React.FC<ProductCard1Props> = ({
  
             />
           </a>
-        </Link>
+        </Link>*/}
       </div>
     </div>
   );
