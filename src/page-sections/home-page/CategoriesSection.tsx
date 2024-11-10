@@ -68,8 +68,9 @@ const CategoriesSection: FC<Props> = ({ data }) => {
                 <Typography
                   className="small-font-size"
                   fontWeight="600"
-                  fontSize="14px"
+                  fontSize="12px"
                   textAlign="center"
+                  marginTop="15px"
                 >
                   {item.title}
                 </Typography>

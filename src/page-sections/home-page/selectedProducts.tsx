@@ -65,7 +65,7 @@ const SelectedProducts: FC<Section10Props> = ({ products }) => {
           </Paragraph>
         </Box>
 
-        <ButtonsWrapper>
+        {/*<ButtonsWrapper>
           {buttons.map(({ id, title, type }) => (
             <Button
               key={id}
@@ -77,7 +77,7 @@ const SelectedProducts: FC<Section10Props> = ({ products }) => {
               {title}
             </Button>
           ))}
-        </ButtonsWrapper>
+        </ButtonsWrapper>*/}
       </FlexBox>
 
       <CarouselWrapper color="dark">
