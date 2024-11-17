@@ -301,10 +301,16 @@ const Navbar: FC<NavbarProps> = ({ navListOpen }) => {
     router.push("/login");
   };
 
+  const navItems = [
+    { title: "ABOUT US", url: "/about", badge: null },
+    { title: "CORPORATE", url: "/corporate", badge: null },
+    { title: "BRANDS", url: "/brands", badge: null },
+  ];
+
   const renderNestedNav = (list: any[], isRoot = false) => {
     return list?.map((nav: Nav) => {
       if (isRoot) {
-        if (nav.url && nav.extLink)
+        if (nav.url && nav.extLink) {
           return (
               <NavLink
                   className="nav-link"
@@ -325,11 +331,14 @@ const Navbar: FC<NavbarProps> = ({ navListOpen }) => {
                 )}
               </NavLink>
           );
-        else if (nav.url)
+        } else if (nav.url) {
+          // Corrected: Only render this nav item, don't re-map navItems
+          const isActive = router.pathname === nav.url;
+
           return (
               <Link href={nav.url} key={nav.title}>
                 <a
-                    className="nav-link"
+                    className={`nav-link ${isActive ? "active" : ""}`}
                     style={{ fontWeight: "bold", fontSize: "14px" }}
                 >
                   {nav.badge ? (
@@ -345,7 +354,8 @@ const Navbar: FC<NavbarProps> = ({ navListOpen }) => {
                 </a>
               </Link>
           );
-        if (nav.child)
+        }
+        if (nav.child) {
           return (
               <FlexBox
                   className="root"
@@ -372,9 +382,11 @@ const Navbar: FC<NavbarProps> = ({ navListOpen }) => {
                 </Box>
               </FlexBox>
           );
+        }
       }
     });
   };
+
 
   return (
       <StyledNavbar>
@@ -410,10 +422,14 @@ const Navbar: FC<NavbarProps> = ({ navListOpen }) => {
 
           <FlexBox style={{ gap: 32 }} alignItems="center">
             <Link href={"/gaming"}>
-              <button className="gaming-button">
-              <span style={{ textTransform: "uppercase", fontWeight: "bold" }}>
-                Gaming
-              </span>
+              <button
+                  className={`gaming-button ${
+                      router.pathname === "/gaming" ? "active" : ""
+                  }`}
+              >
+                <span style={{ textTransform: "uppercase", fontWeight: "bold" }}>
+                  Gaming
+                </span>
               </button>
             </Link>
             {renderNestedNav(navbarNavigations, true)}
