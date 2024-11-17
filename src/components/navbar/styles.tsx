@@ -120,6 +120,43 @@ const StyledNavbar = styled.div`
       background-color: ${getTheme("colors.primary.main")};
     }
   }
+  .logout-button {
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    outline: none;
+    border: none;
+    /* background: linear-gradient(rgb(38, 71, 236) 40%, rgb(149, 67, 230) 100%); */
+    padding: 19px 1.2rem;
+    font-weight: 600;
+    background-color: #0f4569;
+    transition: all 150ms ease-in-out 0s;
+    font-size: 15px;
+    border-radius: 0px;
+
+    .injected-svg {
+      fill: white;
+      /* width: 25px; */
+      /* height: 25px; */
+      @media only screen and (max-width: 1320px) {
+        width: 15px;
+      }
+    }
+    span {
+      margin-right: 5px;
+      font-size: 15px;
+      font-weight: 600;
+      color: white;
+      @media only screen and (max-width: 1320px) {
+        font-size: 12px;
+      }
+    }
+
+    :hover {
+      background-color: ${getTheme("colors.primary.main")};
+    }
+  }
   .gaming-pc-button {
     cursor: pointer;
     display: flex;

@@ -114,7 +114,7 @@ const Login = () => {
         dispatch(changeUserInfoState(response));
         toast(`Login successful`, {
           position: "top-right",
-          autoClose: 5000,
+          autoClose: 500,
           hideProgressBar: true,
           closeOnClick: true,
           pauseOnHover: true,
