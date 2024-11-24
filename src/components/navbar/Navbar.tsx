@@ -270,7 +270,10 @@ import Categories from "../categories/Categories";
 import StyledNavbar from "./styles";
 import navbarNavigations from "@data/navbarNavigations";
 import Link from "next/link";
+import { useDispatch } from "react-redux";
 import { useRouter } from "next/router";
+import { logoutAction } from "@redux/reducers/authReducer";
+
 
 interface Nav {
   url: string;
@@ -283,8 +286,9 @@ interface Nav {
 type NavbarProps = { navListOpen?: boolean };
 
 const Navbar: FC<NavbarProps> = ({ navListOpen }) => {
-  const [userInfo, setUserInfo] = useState(null);
+  const dispatch = useDispatch();
   const router = useRouter();
+  const [userInfo, setUserInfo] = useState(null);
 
   useEffect(() => {
     // Retrieve user data from localStorage
@@ -295,10 +299,11 @@ const Navbar: FC<NavbarProps> = ({ navListOpen }) => {
   }, []);
 
   const handleLogout = () => {
+    dispatch(logoutAction()); // Dispatch action here
     // Clear user data and redirect to login
     localStorage.removeItem("userInfo");
-    setUserInfo(null);
-    router.push("/login");
+    setUserInfo(null); // Update state to clear user information
+    router.push("/login"); // Redirect to login page
   };
 
   const navItems = [
@@ -349,7 +354,7 @@ const Navbar: FC<NavbarProps> = ({ navListOpen }) => {
                         {nav.title}
                       </Badge>
                   ) : (
-                      <Span color="white">{nav.title}</Span>
+                      <Span color="white" style={{ fontWeight: "bold", fontSize: "14px" }}>{nav.title}</Span>
                   )}
                 </a>
               </Link>
