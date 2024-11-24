@@ -78,11 +78,17 @@ const StyledNavbar = styled.div`
     }
 
     :hover {
-      background-color: ${getTheme("colors.primary.main")};
+      
     }
     .active {
       background-color: #0F4569;
     }
+  }
+  .gaming-button.active {
+    background-color: #0F4569;
+  }
+  .gaming-button.active:hover {
+    background-color: ${getTheme("colors.primary.main")};
   }
   .login-button {
     cursor: pointer;
