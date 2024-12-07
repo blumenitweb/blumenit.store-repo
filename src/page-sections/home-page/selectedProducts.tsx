@@ -46,6 +46,7 @@ const SelectedProducts: FC<Section10Props> = ({ products }) => {
         justifyContent="space-between"
         flexWrap="wrap"
         mb="1.5rem"
+        className="selected-products"
       >
         <Box>
           <h2
@@ -64,18 +65,19 @@ const SelectedProducts: FC<Section10Props> = ({ products }) => {
           </Paragraph>
         </Box>
 
-        <ButtonsWrapper>
+        {/*<ButtonsWrapper>
           {buttons.map(({ id, title, type }) => (
             <Button
               key={id}
               variant="outlined"
               color={activeColor(type)}
               onClick={handleSelected(type)}
+              className="tab-button"
             >
               {title}
             </Button>
           ))}
-        </ButtonsWrapper>
+        </ButtonsWrapper>*/}
       </FlexBox>
 
       <CarouselWrapper color="dark">

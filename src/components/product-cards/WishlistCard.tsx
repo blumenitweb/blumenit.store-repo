@@ -55,7 +55,7 @@ const WishlistCard = (item) => {
     toast(`Product removed from wishlist`, {
       position: "top-right",
       autoClose: 5000,
-      hideProgressBar: false,
+      hideProgressBar: true,
       closeOnClick: true,
       pauseOnHover: true,
       draggable: true,
@@ -93,7 +93,7 @@ const WishlistCard = (item) => {
       toast(`Added to cart`, {
         position: "top-right",
         autoClose: 5000,
-        hideProgressBar: false,
+        hideProgressBar: true,
         closeOnClick: true,
         pauseOnHover: true,
         draggable: true,

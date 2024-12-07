@@ -111,9 +111,49 @@ a:hover.footer-text {
     font-weight: 500;
     background-color: #234A9B;
 }
-  .blog-card-box:hover .blog-btn {
-      background-color: #F73F00;
-  }
+.blog-card-box:hover .blog-btn {
+  background-color: #F73F00;
+}
+
+.description-section img {
+    max-width: 100%;
+}
+
+.home-popular-products {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+}
+.home-popular-products .common-link {
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 16px;
+  border: 1px solid #222;
+}
+.home-popular-products a:hover.common-link {
+    background-color: #F73F00;
+    border-color: #F73F00;
+    color: white;
+}
+.home-popular-products a:hover.common-link:enabled {
+  background-color: #F73F00;
+  border-color: #F73F00;
+  color: white;
+}
+
+.tab-button:hover:enabled {
+  color: #fff;
+}
+.ufdOB.tab-button:hover:enabled {
+  background-color: #F73F00;
+  border-color: #F73F00;
+  color: white;
+}
+.selected-products .fdiHHr.tab-button {
+  background-color: #F73F00;
+  color: #fff;
+}
 
 
 @media screen and (max-width: 767px) {
@@ -150,5 +190,10 @@ a:hover.footer-text {
         background-image: url(../assets/images/contact/contact-mobile-banner.jpg);
         height: auto;
         min-height: 190px;
+    }
+
+    .home-popular-products {
+        width: 100%;
+        flex-wrap: wrap;
     }
 }

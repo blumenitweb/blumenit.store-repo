@@ -16,6 +16,7 @@ import Link from "next/link";
 import { selectCart } from "@redux/reducers/cartReducer";
 import { useRouter } from "next/router";
 import axios from "axios";
+import Icon from "@component/icon/Icon";
 
 const CheckoutForm = ({
   lastAddress,
@@ -169,7 +170,7 @@ const CheckoutForm = ({
           toast("New address create Successful", {
             position: "top-right",
             autoClose: 5000,
-            hideProgressBar: false,
+            hideProgressBar: true,
             closeOnClick: true,
             pauseOnHover: true,
             draggable: true,
@@ -182,7 +183,7 @@ const CheckoutForm = ({
           toast("New address create Failed", {
             position: "top-right",
             autoClose: 5000,
-            hideProgressBar: false,
+            hideProgressBar: true,
             closeOnClick: true,
             pauseOnHover: true,
             draggable: true,
@@ -209,7 +210,7 @@ const CheckoutForm = ({
           toast("Address update Successful", {
             position: "top-right",
             autoClose: 5000,
-            hideProgressBar: false,
+            hideProgressBar: true,
             closeOnClick: true,
             pauseOnHover: true,
             draggable: true,
@@ -225,7 +226,7 @@ const CheckoutForm = ({
             },
             position: "top-right",
             autoClose: 5000,
-            hideProgressBar: false,
+            hideProgressBar: true,
             closeOnClick: true,
             pauseOnHover: true,
             draggable: true,
@@ -247,15 +248,43 @@ const CheckoutForm = ({
     }
   }, [lastAddress, showResults]);
 
+
+  const [email, setEmail] = useState<string | null>(null);
+
+  useEffect(() => {
+    // Retrieve user info from local storage
+    const userInfo = localStorage.getItem("userInfo");
+
+    if (userInfo) {
+      // Parse the stored JSON and access the email inside the data object
+      const parsedUserInfo = JSON.parse(userInfo);
+
+      if (parsedUserInfo?.data?.email) {
+        setEmail(parsedUserInfo.data.email);
+      } else {
+        setEmail(null);
+      }
+    } else {
+      setEmail(null);
+    }
+  }, []);
+
   return (
     <div>
       <>
         <Card2 mb={3}>
-          <p style={{ color: "#939393" }}>
-            01. Signed in with email address:{" "}
-            <span style={{ color: "#666666" }}>{userInfo?.email}</span> <br />
-            {/* <a href="/login" style={{ color: "#127DC6" }} > (Already Registered?)</a> */}
-          </p>
+          {email ? (
+              // Only show the email if it exists
+              <p style={{ color: "#000", fontWeight: "700", display: "flex", alignItems: "center", gap: "10px" }}>
+                <Icon size="28px">user</Icon>
+                {email}
+              </p>
+          ) : (
+              // Default text if email is not available
+              <p style={{ color: "#939393" }}>
+                01. Signed in with email address:{" "}
+              </p>
+          )}
         </Card2>
 
         <form>
@@ -490,35 +519,6 @@ const CheckoutForm = ({
                         <></>
                       </Grid>
                       <Grid item sm={6} lg={3} xs={12}>
-                        {/* <Label>City</Label>
-                        <select
-                          style={{
-                            width: "100%",
-                            height: "40.5px",
-                            border: "1px solid #e5e5e5",
-                            borderRadius: "5px",
-                            padding: "0 10px",
-                            fontSize: "14px",
-                            color: "#666666",
-                            outline: "none",
-                          }}
-                          {...register("city", {
-                            required: {
-                              value: showResults ? false : true,
-                              message: "City is required",
-                            },
-                          })}
-                        >
-                          <option value="">Select City</option>
-                          {cityList.map((country) => (
-                            <option key={country.value} value={country.value}>
-                              {country.label}
-                            </option>
-                          ))}
-                        </select>
-                        {errors.city?.type === "required" && (
-                          <p className="errorInput"> {errors.city.message}</p>
-                        )} */}
                         <Button
                           style={{
                             color: "white",

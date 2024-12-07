@@ -60,7 +60,7 @@ const BrandProductCard1: React.FC<any> = (item) => {
     toast(`Added to cart`, {
       position: "top-right",
       autoClose: 5000,
-      hideProgressBar: false,
+      hideProgressBar: true,
       closeOnClick: true,
       pauseOnHover: true,
       draggable: true,
@@ -95,7 +95,7 @@ const BrandProductCard1: React.FC<any> = (item) => {
     toast(`Added to wishlist`, {
       position: "top-right",
       autoClose: 5000,
-      hideProgressBar: false,
+      hideProgressBar: true,
       closeOnClick: true,
       pauseOnHover: true,
       draggable: true,
@@ -108,7 +108,7 @@ const BrandProductCard1: React.FC<any> = (item) => {
     toast(`Added to compare`, {
       position: "top-right",
       autoClose: 5000,
-      hideProgressBar: false,
+      hideProgressBar: true,
       closeOnClick: true,
       pauseOnHover: true,
       draggable: true,
