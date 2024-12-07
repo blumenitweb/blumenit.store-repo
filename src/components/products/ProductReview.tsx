@@ -39,7 +39,7 @@ const ProductReview: React.FC<SingleProductProps> = ({ ...product }) => {
       toast("Review added successfully", {
         position: "top-right",
         autoClose: 5000,
-        hideProgressBar: false,
+        hideProgressBar: true,
         closeOnClick: true,
         pauseOnHover: true,
         draggable: true,
@@ -55,7 +55,7 @@ const ProductReview: React.FC<SingleProductProps> = ({ ...product }) => {
         },
         position: "top-right",
         autoClose: 5000,
-        hideProgressBar: false,
+        hideProgressBar: true,
         closeOnClick: true,
         pauseOnHover: true,
         draggable: true,

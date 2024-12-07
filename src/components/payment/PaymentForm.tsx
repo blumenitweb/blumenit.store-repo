@@ -81,7 +81,7 @@ const PaymentForm = ({ data }: { data: PaymentMethodprops[] }) => {
         toast("Please select a payment method", {
           position: "top-right",
           autoClose: 5000,
-          hideProgressBar: false,
+          hideProgressBar: true,
           closeOnClick: true,
           pauseOnHover: true,
           draggable: true,
@@ -164,7 +164,8 @@ const PaymentForm = ({ data }: { data: PaymentMethodprops[] }) => {
         const data1 = await response.json();
         const orderId = data1.id;
         if (response.status == 201) {
-        
+
+
           // payment_type 5 is online payment
           if (payment_type == 5) {
             const payment_response = await fetch(`${API_BASE_URL}/utap-checkout/${orderId}`, {
@@ -191,17 +192,17 @@ const PaymentForm = ({ data }: { data: PaymentMethodprops[] }) => {
               draggable: true,
               progress: undefined,
             });
-            
-    
+
+
             setTimeout(() => router.push(`/order-detail?orderId=${orderId}`), 3000);
           }
-  
-          
+
+
         } else if (response.status == 400) {
           toast(`Checkout Failed, Try again `, {
             position: "top-right",
             autoClose: 5000,
-            hideProgressBar: false,
+            hideProgressBar: true,
             closeOnClick: true,
             pauseOnHover: true,
             draggable: true,
@@ -211,7 +212,7 @@ const PaymentForm = ({ data }: { data: PaymentMethodprops[] }) => {
           toast(`Your login session expired!`, {
             position: "top-right",
             autoClose: 5000,
-            hideProgressBar: false,
+            hideProgressBar: true,
             closeOnClick: true,
             pauseOnHover: true,
             draggable: true,
@@ -225,7 +226,7 @@ const PaymentForm = ({ data }: { data: PaymentMethodprops[] }) => {
           toast("Checkout Failed", {
             position: "top-right",
             autoClose: 5000,
-            hideProgressBar: false,
+            hideProgressBar: true,
             closeOnClick: true,
             pauseOnHover: true,
             draggable: true,
@@ -335,21 +336,26 @@ const PaymentForm = ({ data }: { data: PaymentMethodprops[] }) => {
           />
         </PaymentOption> */}
         {data && data.map((item) => (
-
-          <PaymentOption>
-            <Radio m={3}
-              name="credit-card"
-              color="secondary"
-              // checked={paymentMethod === "credit-card"}
-              onClick={() => setPayment_type(item.id)}
-              label={
-                <Typography ml="6px" fontWeight="regular" fontSize="14px">
-                  {item.type_name}
-                </Typography>
-              }
-            // onClick={handlePaymentMethodChange(item.id)}
-            />
-          </PaymentOption>
+            <PaymentOption key={item.id}>
+              <Radio
+                  m={3}
+                  name="payment-method"
+                  color="secondary"
+                  onClick={() => setPayment_type(item.id)}
+                  label={
+                    <Typography ml="6px" fontWeight="regular" fontSize="14px">
+                      {item.type_name}
+                    </Typography>
+                  }
+              />
+              {item.id === 4 && payment_type === 4 && (
+                  <Typography mt={2} pl={50} pb={20} fontSize="14px" color="#000" lineHeight="32px">
+                    {item.note.split('\r\n').map((line, index) => (
+                        <div key={index}>{line}</div>
+                    ))}
+                  </Typography>
+              )}
+            </PaymentOption>
         ))}
 
         {/* <PaymentOption>

@@ -272,7 +272,9 @@ const Footer: React.FC = () => {
                             {homeInfo[0]?.email}{" "}
                           </div>
                         </a>
-                        9AM-5PM, Mon-Sat, GMT+3
+                        Morning: 10AM–2PM, <br />
+                        Evening: 5–10PM, <br />
+                        GMT +4
                       </Grid>
                     </Grid>
                   </Typography>
@@ -356,11 +358,12 @@ const Footer: React.FC = () => {
                           alt=""
                       />
                     </SocialLink>
-                    <SocialLink href={homeInfo[0]?.twitter}>
+                    <SocialLink href={homeInfo[0]?.twitter} className="x-icon">
                       <img
                           width="100%"
-                          src="/assets/images/socialIcon/tweeter.svg"
+                          src="/assets/images/socialIcon/twitter-1.png"
                           alt=""
+                          style={{ width: "38px" }}
                       />
                     </SocialLink>
 
@@ -368,13 +371,6 @@ const Footer: React.FC = () => {
                       <img
                           width="100%"
                           src="/assets/images/socialIcon/Group 3756.svg"
-                          alt=""
-                      />
-                    </SocialLink>
-                    <SocialLink href={homeInfo[0]?.messenger}>
-                      <img
-                          width="100%"
-                          src="/assets/images/socialIcon/messenger.svg"
                           alt=""
                       />
                     </SocialLink>
@@ -519,7 +515,7 @@ export const Scroll = styled.a`
   .paymentCard {
     float: right !important;
     width: 60% !important;
-  }
+  }  
 
   @media (max-width: 768px) {
     .arrowUp {

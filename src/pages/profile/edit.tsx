@@ -72,7 +72,7 @@ const ProfileEditor = () => {
           toast("Profile updated successfully", {
             position: "top-right",
             autoClose: 5000,
-            hideProgressBar: false,
+            hideProgressBar: true,
             closeOnClick: true,
             pauseOnHover: true,
             draggable: true,
@@ -91,7 +91,7 @@ const ProfileEditor = () => {
         },
         position: "top-right",
         autoClose: 5000,
-        hideProgressBar: false,
+        hideProgressBar: true,
         closeOnClick: true,
         pauseOnHover: true,
         draggable: true,

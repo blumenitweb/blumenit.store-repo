@@ -14,7 +14,7 @@ const ProductDescription: React.FC<SingleProductProps> = ({
         {product?.full_description && 
           <>
           <H3 mb="1rem">Description:</H3>
-        <Typography mb="1rem">
+        <Typography mb="1rem" className="description-section">
 
 
         <div dangerouslySetInnerHTML={{ __html: product?.full_description && product?.full_description.trim() }}></div>
@@ -34,13 +34,15 @@ const ProductDescription: React.FC<SingleProductProps> = ({
           more recently with desktop publishing software like Aldus PageMaker
           including versions of Lorem Ipsum.
         </Typography> */}
-        <iframe
-          src={product?.video_link}
-          width="100%"
-          height="500"
-          allow="autoplay; encrypted-media"
-          title="video"
-        />
+          {product?.video_link && (
+              <iframe
+                  src={product.video_link}
+                  width="100%"
+                  height="500"
+                  allow="autoplay; encrypted-media"
+                  title="video"
+              />
+          )}
       </Box>
     </>
   );
