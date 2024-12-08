@@ -89,9 +89,9 @@ const OrderDetail = ({
 
     if (order_id && transaction_token) {
       getCheckoutDetails(order_id, transaction_token);
+    } else if(order_id) {
+      getCheckoutDetails(order_id,1);
     }
-    // getCheckoutDetails(order_id);
-
     else {
       router.push("../login");
     }
