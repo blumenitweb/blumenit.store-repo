@@ -5,6 +5,9 @@ import OrderSummary from "@component/order-detail/OrderSummary";
 import OrderCartDetail from "@component/order-detail/OrderCartDetail";
 import { useRouter } from "next/router";
 import { API_BASE_URL } from "./api/hello";
+import { clearCart } from "@redux/reducers/cartReducer";
+import { clearCoupon } from "@redux/reducers/couponReducer";
+import { toast } from "react-toastify";
 // import { useAppSelector } from "@redux/hooks";
 import {
   GetServerSideProps,
@@ -14,7 +17,8 @@ import { useDispatch } from "react-redux";
 import { addOrderDetails } from "@redux/reducers/orderReducer";
 
 const OrderDetail = ({
-  order_id
+  order_id,
+  transaction_token
 }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
 
   const router = useRouter();
@@ -26,7 +30,7 @@ const OrderDetail = ({
   //   token = userInfo?.data?.access_token;
   // }
 
-  const getCheckoutDetails = async (order_id: number) => {
+  const getCheckoutDetails = async (order_id: number, transaction_token: number) => {
     // const config = {
     //   headers: {
     //     "Content-type": "application/json",
@@ -46,6 +50,30 @@ const OrderDetail = ({
         },
       });  
       const data1 = await data.json();
+      if (data1.payment_type == 5) {
+        const payment_data = await fetch(`${API_BASE_URL}/online-payment-verification/${order_id}/${transaction_token}`, {
+          method: "GET",
+          headers: {
+            "Content-type": "application/json",
+            "Authorization": `Token ${process.env.NEXT_PUBLIC_BEARER_TOKEN}`,
+          },
+        });  
+        const payment_result = await payment_data.json();
+        if(payment_result.status == 'success') {
+          dispatch(clearCart());
+          dispatch(clearCoupon());
+          toast("Checkout Successful", {
+            position: "top-right",
+            autoClose: 5000,
+            hideProgressBar: false,
+            closeOnClick: true,
+            pauseOnHover: true,
+            draggable: true,
+            progress: undefined,
+          });
+        }
+      }
+      
       setCheckoutDetails1(data1);
       dispatch(addOrderDetails(data1))
      
@@ -59,11 +87,11 @@ const OrderDetail = ({
       router.push("/");
     }
 
-    if (order_id) {
-      getCheckoutDetails(order_id);
+    if (order_id && transaction_token) {
+      getCheckoutDetails(order_id, transaction_token);
+    } else if(order_id) {
+      getCheckoutDetails(order_id,1);
     }
-    // getCheckoutDetails(order_id);
-
     else {
       router.push("../login");
     }
@@ -87,8 +115,8 @@ export default OrderDetail;
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const order_id = context.query.orderId;
-
+  const transaction_token = context.query.TransactionToken;
   return {
-    props: { order_id }, // will be passed to the page component as props
+    props: { order_id,transaction_token }, // will be passed to the page component as props
   };
 };
