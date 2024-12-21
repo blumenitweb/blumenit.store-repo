@@ -26,6 +26,7 @@ import OfferBanner from "@sections/home-page/offerBanner";
 import MoreProducts from "@sections/home-page/moreProducts";
 import OfferProducts from "@sections/home-page/offerProducts";
 import SelectedProducts from "@sections/home-page/selectedProducts";
+import AllProducts from "@sections/home-page/allProducts";
 import FeatureBrands from "@sections/home-page/FeatureBrands";
 import PopularProducts from "@sections/home-page/popularProducts";
 import NavbarLayout from "@component/layout/NavbarLayout";
@@ -104,6 +105,35 @@ InferGetServerSidePropsType<typeof getServerSideProps>) => {
     (state) => state.homeData.popularProducts
   );
 
+  // Extract the Featured Graphics Card section
+  const featuredMonitorSection = data?.home_sections?.find(
+      (section) => section.title === "Featured Monitor"
+  );
+  const featuredCPUSection = data?.home_sections?.find(
+      (section) => section.title === "Featured CPU"
+  );
+  const featuredDealsSection = data?.home_sections?.find(
+      (section) => section.title === "Deals Today"
+  );
+  const featuredBestSellingSection = data?.home_sections?.find(
+      (section) => section.title === "Best Selling Products"
+  );
+  const featuredRamSection = data?.home_sections?.find(
+      (section) => section.title === "Featured RAM"
+  );
+  const featuredGamingPCSection = data?.home_sections?.find(
+      (section) => section.title === "Featured Gaming PC"
+  );
+  const featuredGraphicsSection = data?.home_sections?.find(
+      (section) => section.title === "Featured Graphics Card"
+  );
+  const featuredCuttingEdgeSection = data?.home_sections?.find(
+      (section) => section.title === "Cutting Edge Items"
+  );
+  const featuredFeaturedAccessoriesSection = data?.home_sections?.find(
+      (section) => section.title === "Featured Accessories"
+  );
+
   return (
     <main>
       <link rel="stylesheet" type="text/css" href="/css/style.css" />
@@ -123,9 +153,12 @@ InferGetServerSidePropsType<typeof getServerSideProps>) => {
           <CategoriesSection data={data?.featured_categories} />
         </Box>
         <div style={{ height: "2rem" }} />
+
+
+
         {/* SELECTED PRODUCTS AREA */}
-        <PopularProducts products={popular_productData} />
-        <div style={{ height: "2rem" }} />
+        {/*<PopularProducts products={popular_productData} />
+        <div style={{ height: "2rem" }} />*/}
         {/* SALE OFFER BANNERS AREA */}
         {/* <OfferBanner img="/assets/images/offer-banner1.jpg" /> */}
 
@@ -133,17 +166,110 @@ InferGetServerSidePropsType<typeof getServerSideProps>) => {
           data={data?.poster_under_carousel_data_serializer}
         />
         <div style={{ height: "2rem" }} />
+
         {/* MORE PRODUCTS AREA */}
-        <MoreProducts products={data.featured_products} />
+        {/*<MoreProducts products={data.featured_products} />
+        <div style={{ height: "2rem" }} />*/}
+
+        {/* Featured Monitor */}
+        {featuredDealsSection && (
+            <AllProducts
+                title={featuredDealsSection.title}
+                subtitle=""
+                products={featuredDealsSection.product_data}
+            />
+        )}
         <div style={{ height: "2rem" }} />
+
+        {featuredCPUSection && (
+            <AllProducts
+                title={featuredCPUSection.title}
+                subtitle=""
+                products={featuredCPUSection.product_data}
+            />
+        )}
+        <div style={{ height: "2rem" }} />
+
+        {/* Featured Graphics Card */}
+
+        {featuredGraphicsSection && (
+            <AllProducts
+                title={featuredGraphicsSection.title}
+                subtitle=""
+                products={featuredGraphicsSection.product_data}
+            />
+        )}
+        <div style={{ height: "2rem" }} />
+
+        {/* Featured Gaming PC */}
+        {featuredGamingPCSection && (
+            <AllProducts
+                title={featuredGamingPCSection.title}
+                subtitle=""
+                products={featuredGamingPCSection.product_data}
+            />
+        )}
+        <div style={{ height: "2rem" }} />
+
+        {/* Cutting Edge Items */}
+        {featuredCuttingEdgeSection && (
+            <AllProducts
+                title={featuredCuttingEdgeSection.title}
+                subtitle=""
+                products={featuredCuttingEdgeSection.product_data}
+            />
+        )}
+        <div style={{ height: "2rem" }} />
+
+        {/* Featured Monitor */}
+        {featuredMonitorSection && (
+            <AllProducts
+                title={featuredMonitorSection.title}
+                subtitle=""
+                products={featuredMonitorSection.product_data}
+            />
+        )}
+        <div style={{ height: "2rem" }} />
+
+        {/* Featured RAM */}
+        {featuredRamSection && (
+            <AllProducts
+                title={featuredRamSection.title}
+                subtitle=""
+                products={featuredRamSection.product_data}
+            />
+        )}
+        <div style={{ height: "2rem" }} />
+
+        {/* Best Selling */}
+        {featuredBestSellingSection && (
+            <AllProducts
+                title={featuredBestSellingSection.title}
+                subtitle=""
+                products={featuredBestSellingSection.product_data}
+            />
+        )}
+        <div style={{ height: "2rem" }} />
+
         {/* SALE OFFER BANNERS AREA */}
         <OfferBanner
           img={data?.poster_under_static_data_serializer[1]?.image}
         />
         <div style={{ height: "2rem" }} />
-        {/* SELECTED PRODUCTS AREA */}
-        <SelectedProducts products={data.featured_products} />
+
+        {/* Best Selling */}
+        {featuredFeaturedAccessoriesSection && (
+            <AllProducts
+                title={featuredFeaturedAccessoriesSection.title}
+                subtitle=""
+                products={featuredFeaturedAccessoriesSection.product_data}
+            />
+        )}
         <div style={{ height: "2rem" }} />
+
+        {/* SELECTED PRODUCTS AREA */}
+        {/*<SelectedProducts products={data.featured_products} />
+        <div style={{ height: "2rem" }} />*/}
 
         {/* DISCOUNT OFFER BANNER AREA */}
         <OfferBanner
