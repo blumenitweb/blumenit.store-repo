@@ -133,6 +133,9 @@ InferGetServerSidePropsType<typeof getServerSideProps>) => {
   const featuredFeaturedAccessoriesSection = data?.home_sections?.find(
       (section) => section.title === "Featured Accessories"
   );
+  const featuredNewYearOfferSection = data?.home_sections?.find(
+      (section) => section.title === "New Year offer"
+  );
 
   return (
     <main>
@@ -170,6 +173,16 @@ InferGetServerSidePropsType<typeof getServerSideProps>) => {
         {/* MORE PRODUCTS AREA */}
         {/*<MoreProducts products={data.featured_products} />
         <div style={{ height: "2rem" }} />*/}
+
+        {/* Featured Monitor */}
+        {featuredNewYearOfferSection && (
+            <AllProducts
+                title={featuredNewYearOfferSection.title}
+                subtitle=""
+                products={featuredNewYearOfferSection.product_data}
+            />
+        )}
+        <div style={{ height: "2rem" }} />
 
         {/* Featured Monitor */}
         {featuredDealsSection && (
