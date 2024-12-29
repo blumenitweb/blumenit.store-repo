@@ -128,13 +128,16 @@ InferGetServerSidePropsType<typeof getServerSideProps>) => {
       (section) => section.title === "Featured Graphics Card"
   );
   const featuredCuttingEdgeSection = data?.home_sections?.find(
-      (section) => section.title === "Cutting Edge Items"
+      (section) => section.title === "Exclusive Items"
   );
   const featuredFeaturedAccessoriesSection = data?.home_sections?.find(
       (section) => section.title === "Featured Accessories"
   );
   const featuredNewYearOfferSection = data?.home_sections?.find(
-      (section) => section.title === "New Year offer"
+      (section) => section.title === "New Year Offer"
+  );
+  const featuredSummerOfferSection = data?.home_sections?.find(
+      (section) => section.title === "Promotional Campaign"
   );
 
   return (
@@ -146,6 +149,17 @@ InferGetServerSidePropsType<typeof getServerSideProps>) => {
         <HomeSlider carouselData={data?.slider_images} />
         <HomeSliderMobile carouselData={data?.slider_images_mobile} />
         <div style={{ height: "2rem" }} />
+
+        {featuredSummerOfferSection && (
+            <AllProducts
+                title={featuredSummerOfferSection.title}
+                subtitle=""
+                products={featuredSummerOfferSection.product_data}
+            />
+        )}
+        <div style={{ height: "2rem" }} />
+
+
         {/* featured categories  */}
         {data.offer_product && data.offer_product.length > 0 && (
             <OfferProducts products={data.offer_product} />
@@ -174,7 +188,7 @@ InferGetServerSidePropsType<typeof getServerSideProps>) => {
         {/*<MoreProducts products={data.featured_products} />
         <div style={{ height: "2rem" }} />*/}
 
-        {/* Featured Monitor */}
+        {/* New year */}
         {featuredNewYearOfferSection && (
             <AllProducts
                 title={featuredNewYearOfferSection.title}
