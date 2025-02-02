@@ -1,7 +1,7 @@
 import Box from "@component/Box";
 import IconButton from "@component/buttons/IconButton";
 import Card from "@component/Card";
-// import CarouselCard1 from "@component/carousel-cards/CarouselCard1";
+
 import Carousel from "@component/carousel/Carousel";
 import FlexBox from "@component/FlexBox";
 import Grid from "@component/grid/Grid";
@@ -10,8 +10,7 @@ import Icon from "@component/icon/Icon";
 import NavbarLayout from "@component/layout/NavbarLayout";
 import ProductCard1List from "@component/products/ProductCard1List";
 import ProductCard9List from "@component/products/ProductCard9List";
-// import ProductFilterCard from "@component/products/ProductFilterCard";
-// import Select from "@component/Select";
+
 import Sidenav from "@component/sidenav/Sidenav";
 import { H1, Paragraph, SemiSpan } from "@component/Typography";
 import React, { useCallback, useState, useEffect } from "react";
@@ -20,12 +19,12 @@ import type { GetServerSideProps, InferGetServerSidePropsType } from "next";
 import { API_BASE_URL } from "pages/api/hello";
 import useWindowSize from "@hook/useWindowSize";
 import Pagination from "@component/pagination/Pagination";
-// import { CategoryProductListProps } from "@redux/types/apiProps";
+
 import { useDispatch } from "react-redux";
 
 import ProductFilterCardCat from "@component/products/ProductFilterCardCat";
 import { useSelector } from "react-redux";
-// import { HomeApiProps } from "@redux/types/apiProps";
+
 import Spinner from "@component/Spinner";
 import {
   selectFilteredProducts,
@@ -58,19 +57,11 @@ const ProductSearchResult = ({
   const { query } = useRouter();
   const [filterStart, setFilterStart] = useState(false);
 
-  // const { prices, ids } = useSelector(selectCategoryItems);
 
   useEffect(() => {
     dispatch(setCatSelected(titleData && titleData));
 
-    // if (
-    //   categoriesData &&
-    //   ids === null &&
-    //   prices[0] === 0 &&
-    //   prices[1] === 100000
-    // ) {
-    //   dispatch(setFilteredProducts(categoriesData));
-    // }
+
   }, [titleData, categoriesData]);
 
   useEffect(() => {
@@ -143,35 +134,19 @@ const ProductSearchResult = ({
                 className="image-holder"
                 style={{
                   backgroundImage: `url(${item?.file && item?.file})`,
-                  // width: "100%",
-                  // height: "320px",
-                  // backgroundRepeat: "no-repeat",
-                  // backgroundSize: "cover",
-                  // backgroundPosition: "center",
+
                 }}
               >
                 <div>
-                  {/* <h1 className="title">{item?.item?.bold_text && item?.item?.bold_text}</h1> */}
+
                   <Typography color="white" mb="1.35rem" ml="30px">
-                    {/* {item?.item?.small_text && item?.item?.small_text} */}
+
                   </Typography>
-                  {/* <Button
-                 className="button-link"
-                 variant="contained"
-                 color="primary"
-                 p="1rem 1.5rem"
-               >
-                 Visit Collections
-               </Button> */}
+
                 </div>
               </div>
 
-              {/* <div className="image-holder">
-               <img
-                 src="/assets/images/Header_poster.png"
-                 alt="apple-watch-1"
-               />
-             </div> */}
+
             </StyledCarouselCard1CAT>
           ))}
         </Carousel>
@@ -189,30 +164,12 @@ const ProductSearchResult = ({
           {titleData.title}
         </H1>
         <FlexBox alignItems="center" flexWrap="wrap">
-          {/* <Paragraph color="text.muted" mr="1rem">
-            Show:
-          </Paragraph>
-          <Box flex="1 1 0" mr="1.75rem" minWidth="150px">
-            <Select
-              placeholder="20"
-              defaultValue={showOptions[0]}
-              options={showOptions}
-            />
-          </Box> */}
 
           <Paragraph color="text.muted" mr="1rem">
             Sort By :
           </Paragraph>
           <Box flex="1 1 0" mr="1.75rem" minWidth="150px">
-            {/* <Select
-              placeholder="   Sort By "
-              defaultValue={0}
-              options={sortOptions}
-              value={0}
-              onChange={(e) => {
-                setSort(e.target.value)
-              }}
-            /> */}
+
             <select
               style={{
                 width: "100%",
@@ -332,12 +289,7 @@ const sortOptions = [
   { label: "Price Low to High", value: 1 },
   { label: "Price High to Low", value: 2 },
 ];
-// const showOptions = [
-//   { label: "20", value: "20" },
-//   { label: "15", value: "15" },
-//   { label: "10", value: "10" },
-//   { label: "5", value: "5" },
-// ];
+
 
 ProductSearchResult.layout = NavbarLayout;
 
@@ -374,8 +326,6 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 
   const categoriesData = await cateGoriesRes.json();
   const titleData = await title.json();
-  // const res = await fetch(`${API_BASE_URL}/home-data/`);
-  // const data: HomeApiProps = await res.json();
 
   if (cateGoriesRes.status !== 200) {
     return {
@@ -389,6 +339,6 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   }
 
   return {
-    props: { categoriesData, id, type, page, titleData }, // will be passed to the page component as props
+    props: { categoriesData, id, type, page, titleData },
   };
 };
