@@ -1,18 +1,16 @@
-// pages/category/[slug].tsx
-
 import React from "react";
 import { useRouter } from "next/router";
-import { API_BASE_URL } from "pages/api/hello"; // Make sure this is correct
+import { API_BASE_URL } from "pages/api/hello";
 import Box from "@component/Box";
 import Grid from "@component/grid/Grid";
 import FlexBox from "@component/FlexBox";
 import { H1, Paragraph } from "@component/Typography";
-import ProductCard1List from "@component/products/ProductCard1List"; // Your product card components
+import ProductCard1List from "@component/products/ProductCard1List";
 import ProductCard9List from "@component/products/ProductCard9List";
 import Pagination from "@component/pagination/Pagination";
 import Spinner from "@component/Spinner";
-import useWindowSize from "@hook/useWindowSize"; // Custom hook to manage window size
-import { useDispatch, useSelector } from "react-redux"; // For state management
+import useWindowSize from "@hook/useWindowSize";
+import { useDispatch, useSelector } from "react-redux";
 import NavbarLayout from "@component/layout/NavbarLayout";
 import Carousel from "@component/carousel/Carousel";
 import { StyledCarouselCard1CAT } from "@component/carousel-cards/CarouselCardStyle";
@@ -32,17 +30,22 @@ const ProductSearchResult = ({ categoriesData, page, titleData }) => {
     const { filteredProducts, count, loading } = useSelector(selectFilteredProducts);
     const { sortBy } = useSelector(selectCategoryItems);
     const router = useRouter();
-    const { slug } = router.query;  // Get slug from URL
+    const { slug } = router.query;
     const [filterStart, setFilterStart] = React.useState(false);
 
+    // Avoid dispatching on every render, check for changes
     React.useEffect(() => {
-        dispatch(setCatSelected(titleData));
-        dispatch(setFilteredProducts(categoriesData));
-    }, [titleData, categoriesData]);
+        if (titleData && categoriesData) {
+            dispatch(setCatSelected(titleData));
+            dispatch(setFilteredProducts(categoriesData));
+        }
+    }, [titleData, categoriesData, dispatch]);
 
     React.useEffect(() => {
-        dispatch(restoreFiltering());
-    }, [slug]);
+        if (slug) {
+            dispatch(restoreFiltering());
+        }
+    }, [slug, dispatch]);
 
     const [view, setView] = React.useState("grid");
     const width = useWindowSize();
@@ -107,8 +110,8 @@ ProductSearchResult.layout = NavbarLayout;
 export default ProductSearchResult;
 
 export const getServerSideProps = async ({ params, query }) => {
-    const { slug } = params;  // Get the dynamic slug, e.g. 'gaming' from /category/gaming
-    const { page = 1 } = query;  // Get the page query parameter, default to 1
+    const { slug } = params;
+    const { page = 1 } = query;
 
     try {
         const categoriesRes = await fetch(`${API_BASE_URL}/product-list-by-category/${slug}/20/?page=${page}`);
