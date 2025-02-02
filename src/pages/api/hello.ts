@@ -15,5 +15,6 @@ export default function handler(
   res.status(200).json({ name: "John Doe" });
 }
 
-export const API_BASE_URL = "https://apis.blumenit.com/api";
+export const API_BASE_URL = "http://68.183.222.20:3008/api";
+//export const API_BASE_URL = "https://apis.blumenit.com/api";
 export const APP_URL = "https://blumanit.vercel.app";
