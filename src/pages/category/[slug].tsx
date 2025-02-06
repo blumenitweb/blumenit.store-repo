@@ -44,6 +44,7 @@ import { StyledCarouselCard1CAT } from "@component/carousel-cards/CarouselCardSt
 const ProductSearchResult = ({
          categoriesData,
          id,
+         slug,
          type,
          page,
          titleData,

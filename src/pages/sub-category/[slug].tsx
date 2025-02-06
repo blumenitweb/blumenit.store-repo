@@ -44,6 +44,7 @@ import { StyledCarouselCard1CAT } from "@component/carousel-cards/CarouselCardSt
 const ProductSearchResult = ({
          categoriesData,
          id,
+         slug,
          type,
          page,
          titleData,
@@ -66,8 +67,7 @@ const ProductSearchResult = ({
 
     useEffect(() => {
         dispatch(setFilteredProducts(categoriesData));
-        if (type === "cate" || type === "category") {
-            fetch(`${API_BASE_URL}/filtering-attributes/${id}/category/`)
+        fetch(`${API_BASE_URL}/filtering-attributes/${slug}/sub_category/`)
                 .then((res) => res.json())
                 .then((data) => {
                     if (data.msg) {
@@ -76,27 +76,6 @@ const ProductSearchResult = ({
                         setFilterOption(data);
                     }
                 });
-        } else if (type === "sub" || type === "sub_category") {
-            fetch(`${API_BASE_URL}/filtering-attributes/${id}/sub_category/`)
-                .then((res) => res.json())
-                .then((data) => {
-                    if (data.msg) {
-                        setFilterOption(null);
-                    } else {
-                        setFilterOption(data);
-                    }
-                });
-        } else if (type === "child" || type === "sub_sub_category") {
-            fetch(`${API_BASE_URL}/filtering-attributes/${id}/sub_sub_category/`)
-                .then((res) => res.json())
-                .then((data) => {
-                    if (data.msg) {
-                        setFilterOption(null);
-                    } else {
-                        setFilterOption(data);
-                    }
-                });
-        }
     }, [query]);
 
     useEffect(() => {
@@ -299,11 +278,11 @@ export const getServerSideProps = async ({ params, query }) => {
     const { page = 1 } = query;
 
     try {
-        const categoriesRes = await fetch(`${API_BASE_URL}/product-list-by-category/${slug}/20/?page=${page}`);
+        const categoriesRes = await fetch(`${API_BASE_URL}/product-list-by-sub-category/${slug}/20/?page=${page}`);
         if (!categoriesRes.ok) throw new Error(`HTTP error! Status: ${categoriesRes.status}`);
         const categoriesData = await categoriesRes.json();
 
-        const titleRes = await fetch(`${API_BASE_URL}/only-title/?slug=${slug}&type=category`);
+        const titleRes = await fetch(`${API_BASE_URL}/only-title/?slug=${slug}&type=sub_category`);
         if (!titleRes.ok) throw new Error(`HTTP error! Status: ${titleRes.status}`);
         const titleData = await titleRes.json();
 
