@@ -46,6 +46,7 @@ const ProductSearchResult = ({
          id,
          slug,
          type,
+         pageType,
          page,
          titleData,
      }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
@@ -68,7 +69,7 @@ const ProductSearchResult = ({
     useEffect(() => {
         dispatch(setFilteredProducts(categoriesData));
         if (type === "cate" || type === "category") {
-            fetch(`${API_BASE_URL}/filtering-attributes/${id}/category/`)
+            fetch(`${API_BASE_URL}/filtering-attributes/${slug}/category/`)
                 .then((res) => res.json())
                 .then((data) => {
                     if (data.msg) {
@@ -78,7 +79,7 @@ const ProductSearchResult = ({
                     }
                 });
         } else if (type === "sub" || type === "sub_category") {
-            fetch(`${API_BASE_URL}/filtering-attributes/${id}/sub_category/`)
+            fetch(`${API_BASE_URL}/filtering-attributes/${slug}/sub_category/`)
                 .then((res) => res.json())
                 .then((data) => {
                     if (data.msg) {
@@ -88,7 +89,7 @@ const ProductSearchResult = ({
                     }
                 });
         } else if (type === "child" || type === "sub_sub_category") {
-            fetch(`${API_BASE_URL}/filtering-attributes/${id}/sub_sub_category/`)
+            fetch(`${API_BASE_URL}/filtering-attributes/${slug}/sub_sub_category/`)
                 .then((res) => res.json())
                 .then((data) => {
                     if (data.msg) {
@@ -273,7 +274,8 @@ const ProductSearchResult = ({
                                 pageCount={pagecount}
                                 categoriesData={filteredProducts && filteredProducts}
                                 id={id}
-                                type={type}
+                                pageType="category"
+                                slug={slug}
                                 page3={page}
                             />
                         </FlexBox>
@@ -309,7 +311,7 @@ export const getServerSideProps = async ({ params, query }) => {
         const titleData = await titleRes.json();
 
         return {
-            props: { categoriesData, page, titleData },
+            props: { categoriesData, page, titleData, slug },
         };
     } catch (error) {
         return { props: { categoriesData: [], page, titleData: null } };

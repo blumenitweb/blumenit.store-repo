@@ -251,7 +251,8 @@ const ProductSearchResult = ({
                                 pageCount={pagecount}
                                 categoriesData={filteredProducts && filteredProducts}
                                 id={id}
-                                type={type}
+                                slug={slug}
+                                pageType="sub-sub-category"
                                 page3={page}
                             />
                         </FlexBox>
@@ -287,7 +288,7 @@ export const getServerSideProps = async ({ params, query }) => {
         const titleData = await titleRes.json();
 
         return {
-            props: { categoriesData, page, titleData },
+            props: { categoriesData, page, titleData, slug },
         };
     } catch (error) {
         return { props: { categoriesData: [], page, titleData: null } };
