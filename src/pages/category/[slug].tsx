@@ -68,8 +68,7 @@ const ProductSearchResult = ({
 
     useEffect(() => {
         dispatch(setFilteredProducts(categoriesData));
-        if (type === "cate" || type === "category") {
-            fetch(`${API_BASE_URL}/filtering-attributes/${slug}/category/`)
+        fetch(`${API_BASE_URL}/filtering-attributes/${slug}/category/`)
                 .then((res) => res.json())
                 .then((data) => {
                     if (data.msg) {
@@ -78,27 +77,6 @@ const ProductSearchResult = ({
                         setFilterOption(data);
                     }
                 });
-        } else if (type === "sub" || type === "sub_category") {
-            fetch(`${API_BASE_URL}/filtering-attributes/${slug}/sub_category/`)
-                .then((res) => res.json())
-                .then((data) => {
-                    if (data.msg) {
-                        setFilterOption(null);
-                    } else {
-                        setFilterOption(data);
-                    }
-                });
-        } else if (type === "child" || type === "sub_sub_category") {
-            fetch(`${API_BASE_URL}/filtering-attributes/${slug}/sub_sub_category/`)
-                .then((res) => res.json())
-                .then((data) => {
-                    if (data.msg) {
-                        setFilterOption(null);
-                    } else {
-                        setFilterOption(data);
-                    }
-                });
-        }
     }, [query]);
 
     useEffect(() => {
