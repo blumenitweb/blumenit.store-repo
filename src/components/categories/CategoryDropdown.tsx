@@ -65,7 +65,7 @@ const CategoryDropdown: React.FC<CategoryDropdownProps> = ({
         return (
           <CategoryMenuItem
             title={item.title}
-            href={`/category/${item.slug}?page=1`}
+            href={`/${item.slug}?page=1`}
 
             
 
