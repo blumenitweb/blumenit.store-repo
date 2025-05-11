@@ -13,6 +13,29 @@ import Head from "next/head";
 import { useRouter } from "next/router";
 import {API_BASE_URL, APP_URL} from "./api/hello";
 
+import { useDispatch } from "react-redux";
+import { useSelector } from "react-redux";
+import Spinner from "@component/Spinner";
+import { selectFilteredProducts, setFilteredProducts } from "@redux/reducers/filteredProducts";
+import { setCatSelected, setSortBy, restoreFiltering, selectCategoryItems } from "@redux/reducers/categoryReducer";
+import useWindowSize from "@hook/useWindowSize";
+import Pagination from "@component/pagination/Pagination";
+import { CenteredDiv } from "@component/home-1/Section1";
+import { H1, Paragraph, SemiSpan } from "@component/Typography";
+import ProductFilterCardCat from "@component/products/ProductFilterCardCat";
+import { StyledCarouselCard1CAT } from "@component/carousel-cards/CarouselCardStyle";
+import Sidenav from "@component/sidenav/Sidenav";
+import IconButton from "@component/buttons/IconButton";
+import Icon from "@component/icon/Icon";
+import ProductCard1List from "@component/products/ProductCard1List";
+import ProductCard9List from "@component/products/ProductCard9List";
+import Carousel from "@component/carousel/Carousel";
+import Grid from "@component/grid/Grid";
+import Hidden from "@component/hidden/Hidden";
+
+
+
+
 type ProductType = {
     type: "product";
     data: {
@@ -144,13 +167,6 @@ const DynamicPage = ({ type, data }: PageProps) => {
                 <Box mt="40px">
                     <h1>{data.details.title}</h1>
                     {data.details.subtitle && <p>{data.details.subtitle}</p>}
-                    {data.details.banner && (
-                        <img
-                            src={`http://68.183.222.20:3008${data.details.banner}`}
-                            alt="Category Banner"
-                            style={{ maxWidth: "100%", height: "auto", marginBottom: "20px" }}
-                        />
-                    )}
 
                     <FlexBox flexWrap="wrap" gap="20px">
                         {data.product_list.map((product: any) => (
@@ -166,6 +182,7 @@ const DynamicPage = ({ type, data }: PageProps) => {
                             </Box>
                         ))}
                     </FlexBox>
+
                 </Box>
 
             )}
