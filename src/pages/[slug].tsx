@@ -11,7 +11,7 @@ import React, { useState } from "react";
 import { GetServerSideProps } from "next";
 import Head from "next/head";
 import { useRouter } from "next/router";
-import {API_BASE_URL} from "./api/hello";
+import {API_BASE_URL, APP_URL} from "./api/hello";
 
 type ProductType = {
     type: "product";
@@ -32,7 +32,7 @@ type ProductType = {
     };
 };
 
-type CategoryType = {
+/*type CategoryType = {
     type: "category";
     data: {
         id: number;
@@ -42,20 +42,38 @@ type CategoryType = {
         icon: string;
         banner: string;
     };
+};*/
+
+type CategoryType = {
+    type: "category";
+    data: {
+        details: {
+            id: number;
+            title: string;
+            slug: string;
+            subtitle: string;
+            icon: string;
+            banner: string;
+        };
+        product_list: any[]; // Ideally replace with a typed `Product[]`
+        category_banner_data: any[]; // Add structure if needed
+        title: string;
+    };
 };
+
 
 type PageProps = ProductType | CategoryType;
 
 const DynamicPage = ({ type, data }: PageProps) => {
     const [selectedOption, setSelectedOption] = useState("specifications");
     const router = useRouter();
-    const shareUrl = `http://localhost:3000/${router.query.slug}`;
+    const shareUrl = `${APP_URL}/${router.query.slug}`;
 
     const handleOptionClick = (opt: string) => () => {
         setSelectedOption(opt);
     };
 
-    return (  
+    return (
         <div>
             <Head>
                 <title>{data.title}</title>
@@ -124,16 +142,32 @@ const DynamicPage = ({ type, data }: PageProps) => {
                 </>
             ) : (
                 <Box mt="40px">
-                    <h1>{data.title}</h1>
-                    <p>{data.subtitle}</p>
-                    {data.banner && (
+                    <h1>{data.details.title}</h1>
+                    {data.details.subtitle && <p>{data.details.subtitle}</p>}
+                    {data.details.banner && (
                         <img
-                            src={`http://68.183.222.20:3008${data.banner}`}
+                            src={`http://68.183.222.20:3008${data.details.banner}`}
                             alt="Category Banner"
-                            style={{ maxWidth: "100%", height: "auto" }}
+                            style={{ maxWidth: "100%", height: "auto", marginBottom: "20px" }}
                         />
                     )}
+
+                    <FlexBox flexWrap="wrap" gap="20px">
+                        {data.product_list.map((product: any) => (
+                            <Box key={product.id} width="100%" maxWidth="300px" border="1px solid #eee" p="10px" borderRadius="8px">
+                                <img
+                                    src={`http://68.183.222.20:3008${product.thumbnail}`}
+                                    alt={product.title}
+                                    style={{ width: "100%", height: "auto", objectFit: "cover" }}
+                                />
+                                <H5 mt="10px">{product.title}</H5>
+                                <p><strong>Price:</strong> AED {product.price_after_offer_discount ?? product.price}</p>
+                                <p style={{ fontSize: "0.9rem", color: "#666" }}>{product.short_description}</p>
+                            </Box>
+                        ))}
+                    </FlexBox>
                 </Box>
+
             )}
         </div>
     );
@@ -151,10 +185,18 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 
         const json = await res.json();
 
+        // Support either top-level or nested "results"
+        const type = json.type || json.results?.type;
+        const data = json.data || json.results?.data;
+
+        if (!type || !data) {
+            throw new Error("Missing type or data in API response");
+        }
+
         return {
             props: {
-                type: json.type,
-                data: json.data,
+                type,
+                data,
             },
         };
     } catch (err) {
@@ -164,4 +206,13 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
     }
 };
 
+
+
 export default DynamicPage;
+
+
+
+
+
+
+
