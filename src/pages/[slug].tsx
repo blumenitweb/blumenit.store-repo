@@ -1,40 +1,47 @@
+import React, { useState, useEffect } from "react";
+import { GetServerSideProps } from "next";
+import Head from "next/head";
+import { useRouter } from "next/router";
+
 import Box from "@component/Box";
 import FlexBox from "@component/FlexBox";
+import Grid from "@component/grid/Grid";
+import Hidden from "@component/hidden/Hidden";
+import Icon from "@component/icon/Icon";
+import IconButton from "@component/buttons/IconButton";
+import Card from "@component/Card";
 import NavbarLayout from "@component/layout/NavbarLayout";
 import ProductDescription from "@component/products/ProductDescription";
 import ProductIntro from "@component/products/ProductIntro";
 import ProductReview from "@component/products/ProductReview";
 import ProductSpecification from "@component/products/ProductSpecification";
 import RelatedProducts from "@component/products/RelatedProducts";
-import { H5 } from "@component/Typography";
-import React, { useState } from "react";
-import { GetServerSideProps } from "next";
-import Head from "next/head";
-import { useRouter } from "next/router";
-import {API_BASE_URL, APP_URL} from "./api/hello";
-
-import { useDispatch } from "react-redux";
-import { useSelector } from "react-redux";
-import Spinner from "@component/Spinner";
-import { selectFilteredProducts, setFilteredProducts } from "@redux/reducers/filteredProducts";
-import { setCatSelected, setSortBy, restoreFiltering, selectCategoryItems } from "@redux/reducers/categoryReducer";
-import useWindowSize from "@hook/useWindowSize";
-import Pagination from "@component/pagination/Pagination";
-import { CenteredDiv } from "@component/home-1/Section1";
-import { H1, Paragraph, SemiSpan } from "@component/Typography";
-import ProductFilterCardCat from "@component/products/ProductFilterCardCat";
-import { StyledCarouselCard1CAT } from "@component/carousel-cards/CarouselCardStyle";
 import Sidenav from "@component/sidenav/Sidenav";
-import IconButton from "@component/buttons/IconButton";
-import Icon from "@component/icon/Icon";
+import Spinner from "@component/Spinner";
+import Pagination from "@component/pagination/Pagination";
+import { H5, H1, Paragraph, SemiSpan } from "@component/Typography";
 import ProductCard1List from "@component/products/ProductCard1List";
 import ProductCard9List from "@component/products/ProductCard9List";
-import Carousel from "@component/carousel/Carousel";
-import Grid from "@component/grid/Grid";
-import Hidden from "@component/hidden/Hidden";
+import ProductFilterCardCat from "@component/products/ProductFilterCardCat";
+import useWindowSize from "@hook/useWindowSize";
+import { useDispatch, useSelector } from "react-redux";
+import { APP_URL, API_BASE_URL } from "./api/hello";
 
+import {
+    setFilteredProducts,
+    selectFilteredProducts,
+} from "@redux/reducers/filteredProducts";
+import {
+    setCatSelected,
+    setSortBy,
+    restoreFiltering,
+    selectCategoryItems,
+} from "@redux/reducers/categoryReducer";
+import { CenteredDiv } from "@component/home-1/Section1";
+import Typography from "@component/Typography";
+import { StyledCarouselCard1CAT } from "@component/carousel-cards/CarouselCardStyle";
 
-
+// ---------------------------- TYPES ----------------------------
 
 type ProductType = {
     type: "product";
@@ -55,18 +62,6 @@ type ProductType = {
     };
 };
 
-/*type CategoryType = {
-    type: "category";
-    data: {
-        id: number;
-        title: string;
-        slug: string;
-        subtitle: string;
-        icon: string;
-        banner: string;
-    };
-};*/
-
 type CategoryType = {
     type: "category";
     data: {
@@ -78,23 +73,59 @@ type CategoryType = {
             icon: string;
             banner: string;
         };
-        product_list: any[]; // Ideally replace with a typed `Product[]`
-        category_banner_data: any[]; // Add structure if needed
+        product_list: any[];
+        category_banner_data: any[];
         title: string;
     };
 };
 
-
 type PageProps = ProductType | CategoryType;
+
+// ------------------------- COMPONENT ---------------------------
 
 const DynamicPage = ({ type, data }: PageProps) => {
     const [selectedOption, setSelectedOption] = useState("specifications");
     const router = useRouter();
     const shareUrl = `${APP_URL}/${router.query.slug}`;
+    const dispatch = useDispatch();
+    const width = useWindowSize();
+    const isTablet = width < 1025;
 
-    const handleOptionClick = (opt: string) => () => {
-        setSelectedOption(opt);
-    };
+    const { filteredProducts, count, loading } = useSelector(selectFilteredProducts);
+    const { sortBy } = useSelector(selectCategoryItems);
+    const [filterOption, setFilterOption] = useState<any>([]);
+    const [filterStart, setFilterStart] = useState(false);
+    const page = Number(router.query.page || 1);
+    const slug = router.query.slug as string;
+
+    // Inject Category Data to Redux on mount
+    useEffect(() => {
+        if (type === "category" && "product_list" in data) {
+            dispatch(setFilteredProducts(data.product_list));
+            dispatch(setCatSelected(data));
+        }
+    }, [type, data, dispatch]);
+
+    useEffect(() => {
+        if (type === "category") {
+            fetch(`${API_BASE_URL}/filtering-attributes/${slug}/category/`)
+                .then((res) => res.json())
+                .then((filterData) => {
+                    if (filterData?.msg) setFilterOption(null);
+                    else setFilterOption(filterData);
+                });
+        }
+    }, [slug]);
+
+    useEffect(() => {
+        if (type === "category") dispatch(restoreFiltering());
+    }, [type, data]);
+
+    const handleOptionClick = (opt: string) => () => setSelectedOption(opt);
+    const toggleView = (v) => () => setView(v);
+    const [view, setView] = useState("grid");
+
+    const pagecount = Math.ceil((count || 0) / 20);
 
     return (
         <div>
@@ -104,10 +135,7 @@ const DynamicPage = ({ type, data }: PageProps) => {
                 <meta name="keywords" content={"meta_keyword" in data && data.meta_keyword ? data.meta_keyword : ""} />
                 <meta property="og:url" content={shareUrl} />
                 <meta property="og:title" content={"meta_title" in data ? data.meta_title : data.title} />
-                <meta
-                    property="og:description"
-                    content={"meta_description" in data ? data.meta_description : ""}
-                />
+                <meta property="og:description" content={"meta_description" in data ? data.meta_description : ""} />
                 <meta property="og:image" content="/og-image.jpg" />
                 <meta property="og:image:width" content="1200" />
                 <meta property="og:image:height" content="630" />
@@ -118,40 +146,28 @@ const DynamicPage = ({ type, data }: PageProps) => {
                     <ProductIntro {...data} />
 
                     <FlexBox borderBottom="1px solid" borderColor="gray.400" mt="80px" mb="26px">
-                        <H5
-                            className="cursor-pointer"
-                            mr="25px"
-                            p="4px 10px"
+                        <H5 className="cursor-pointer" mr="25px" p="4px 10px"
                             color={selectedOption === "specifications" ? "customColors.base" : "text.muted"}
                             borderBottom={selectedOption === "specifications" && "2px solid"}
                             borderColor="customColors.base"
-                            onClick={handleOptionClick("specifications")}
-                        >
+                            onClick={handleOptionClick("specifications")}>
                             Specifications
                         </H5>
 
-                        <H5
-                            className="cursor-pointer"
-                            mr="25px"
-                            p="4px 10px"
+                        <H5 className="cursor-pointer" mr="25px" p="4px 10px"
                             color={selectedOption === "description" ? "primary.main" : "text.muted"}
                             borderBottom={selectedOption === "description" && "2px solid"}
                             borderColor="primary.main"
-                            onClick={handleOptionClick("description")}
-                        >
+                            onClick={handleOptionClick("description")}>
                             Description
                         </H5>
 
-                        <H5
-                            className="cursor-pointer"
-                            p="4px 10px"
+                        <H5 className="cursor-pointer" p="4px 10px"
                             color={selectedOption === "review" ? "primary.main" : "text.muted"}
-                            onClick={handleOptionClick("review")}
                             borderBottom={selectedOption === "review" && "2px solid"}
                             borderColor="primary.main"
-                        >
-                            Review{" "}
-                            {data?.product_reviews && `(${data?.product_reviews?.length})`}
+                            onClick={handleOptionClick("review")}>
+                            Review {data?.product_reviews && `(${data?.product_reviews?.length})`}
                         </H5>
                     </FlexBox>
 
@@ -165,10 +181,55 @@ const DynamicPage = ({ type, data }: PageProps) => {
                 </>
             ) : (
                 <Box mt="40px">
-                    <h1>{data.details.title}</h1>
-                    {data.details.subtitle && <p>{data.details.subtitle}</p>}
 
-                    <FlexBox flexWrap="wrap" gap="20px">
+
+                    <FlexBox p="1.25rem" flexWrap="wrap" justifyContent="space-between" alignItems="center" mb="55px" elevation={5} as={Card}>
+                        <H1 fontSize={25} fontWeight={500}>{data.title}</H1>
+                        <FlexBox alignItems="center" flexWrap="wrap">
+                            <Paragraph color="text.muted" mr="1rem">Sort By :</Paragraph>
+                            <Box flex="1 1 0" mr="1.75rem" minWidth="150px">
+                                <select
+                                    style={{
+                                        width: "100%", height: "40.5px", border: "1px solid #e5e5e5",
+                                        borderRadius: "5px", padding: "0 10px", fontSize: "14px", color: "#666", outline: "none",
+                                    }}
+                                    value={sortBy}
+                                    onChange={(e) => {
+                                        setFilterStart(true);
+                                        dispatch(setSortBy(e.target.value));
+                                    }}
+                                >
+                                    <option value={0}>Select....</option>
+                                    {sortOptions.map((opt) => (
+                                        <option key={opt.value} value={opt.value}>{opt.label}</option>
+                                    ))}
+                                </select>
+                            </Box>
+
+                            <Paragraph color="text.muted" mr="0.5rem">View:</Paragraph>
+                            <IconButton size="small" onClick={toggleView("grid")}>
+                                <Icon variant="small" color={view === "grid" ? "primary" : "inherit"}>grid</Icon>
+                            </IconButton>
+                            <IconButton size="small" onClick={toggleView("list")}>
+                                <Icon variant="small" color={view === "list" ? "primary" : "inherit"}>menu</Icon>
+                            </IconButton>
+
+                            {isTablet && (
+                                <Sidenav position="left" scroll handle={
+                                    <IconButton size="small"><Icon>options</Icon></IconButton>
+                                }>
+                                    <ProductFilterCardCat
+                                        filterStart={filterStart}
+                                        setFilterStart={setFilterStart}
+                                        filterOption={filterOption}
+                                        titleData={data}
+                                    />
+                                </Sidenav>
+                            )}
+                        </FlexBox>
+                    </FlexBox>
+
+                    {/*<FlexBox flexWrap="wrap" gap="20px">
                         {data.product_list.map((product: any) => (
                             <Box key={product.id} width="100%" maxWidth="300px" border="1px solid #eee" p="10px" borderRadius="8px">
                                 <img
@@ -181,10 +242,37 @@ const DynamicPage = ({ type, data }: PageProps) => {
                                 <p style={{ fontSize: "0.9rem", color: "#666" }}>{product.short_description}</p>
                             </Box>
                         ))}
-                    </FlexBox>
+                    </FlexBox>*/}
 
+                    <Grid container spacing={6}>
+                        <Hidden as={Grid} item lg={3} xs={12} down={1024}>
+                            <ProductFilterCardCat
+                                filterStart={filterStart}
+                                setFilterStart={setFilterStart}
+                                filterOption={filterOption}
+                                titleData={data}
+                            />
+                        </Hidden>
+
+                        {loading ? (
+                            <CenteredDiv><Spinner /></CenteredDiv>
+                        ) : (
+                            <Grid item lg={9} xs={12}>
+                                {view === "grid" ? <ProductCard1List title={data} /> : <ProductCard9List title={data} />}
+                                <FlexBox flexWrap="wrap" justifyContent="space-between" alignItems="center" mt="32px">
+                                    <SemiSpan>Showing {filteredProducts?.length} of {count} Products</SemiSpan>
+                                    <Pagination
+                                        pageCount={pagecount}
+                                        categoriesData={filteredProducts}
+                                        id={data.details.id}
+                                        slug={data.details.slug}
+                                        page3={page}
+                                    />
+                                </FlexBox>
+                            </Grid>
+                        )}
+                    </Grid>
                 </Box>
-
             )}
         </div>
     );
@@ -201,35 +289,22 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
         if (!res.ok) throw new Error("Not found");
 
         const json = await res.json();
-
-        // Support either top-level or nested "results"
         const type = json.type || json.results?.type;
         const data = json.data || json.results?.data;
 
-        if (!type || !data) {
-            throw new Error("Missing type or data in API response");
-        }
+        if (!type || !data) throw new Error("Missing type or data in API response");
 
         return {
-            props: {
-                type,
-                data,
-            },
+            props: { type, data },
         };
     } catch (err) {
-        return {
-            notFound: true,
-        };
+        return { notFound: true };
     }
 };
 
-
-
 export default DynamicPage;
 
-
-
-
-
-
-
+const sortOptions = [
+    { label: "Price Low to High", value: 1 },
+    { label: "Price High to Low", value: 2 },
+];

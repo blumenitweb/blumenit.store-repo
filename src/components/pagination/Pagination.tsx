@@ -32,38 +32,43 @@ const Pagination: React.FC<PaginationProps> = ({
 }) => {
   const router = useRouter();
   useEffect(() => {
-
     if (categoriesData == undefined) {
-      router.push(`/${pageType}/${slug}?page=1`);
+      router.push(`/${slug}?page=1`);
     }
   }, [categoriesData]);
+
   const handlePageChange = async (page) => {
     if (onChange) onChange(page.selected);
     var page1 = page.selected + 1;
     onChange && onChange(page1);
-    router.push(`/${pageType}/${slug}?page=${page1}`);
+    router.push(`/${slug}?page=${page1}`);
+  };
+
+  const extractPathFromUrl = (fullUrl: string) => {
+    try {
+      const urlObj = new URL(fullUrl);
+      const path = urlObj.pathname.replace('/api/page', ''); // removes `/api/page`
+      return `${path}${urlObj.search}`; // returns e.g., `/all-in-one-pc/?page=2`
+    } catch {
+      return '/';
+    }
   };
 
   const nextHandler = () => {
-
-    if (categoriesData == undefined) {
-      router.push(`/${pageType}/${slug}?page=1`);
-    } else if (categoriesData?.next != null) {
-      var page1 = parseInt(page3) + 1;
-      router.push(`/${pageType}/${slug}?page=${page1}`);
+    if (!categoriesData?.next) {
+      router.push(`/${slug}?page=1`);
     } else {
-      router.push(`/${pageType}/${slug}?page=1`);
+      const nextPath = extractPathFromUrl(categoriesData.next);
+      router.push(nextPath);
     }
   };
 
   const prevHandler = () => {
-    if (categoriesData == undefined) {
-      router.push(`/${pageType}/${slug}?page=1`);
-    } else if (categoriesData?.previous != null) {
-      var page1 = parseInt(page3) - 1;
-      router.push(`/${pageType}/${slug}?page=${page1}`);
+    if (!categoriesData?.previous) {
+      router.push(`/${slug}?page=1`);
     } else {
-      router.push(`/${pageType}/${slug}?page=1`);
+      const prevPath = extractPathFromUrl(categoriesData.previous);
+      router.push(prevPath);
     }
   };
 
