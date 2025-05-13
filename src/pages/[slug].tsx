@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { GetServerSideProps } from "next";
 import Head from "next/head";
 import { useRouter } from "next/router";
-
+import Carousel from "@component/carousel/Carousel";
 import Box from "@component/Box";
 import FlexBox from "@component/FlexBox";
 import Grid from "@component/grid/Grid";
@@ -181,8 +181,39 @@ const DynamicPage = ({ type, data }: PageProps) => {
                 </>
             ) : (
                 <Box mt="40px">
-
-
+                    {data?.category_banner_data && (
+                        <Carousel
+                            totalSlides={data?.category_banner_data?.length}
+                            visibleSlides={1}
+                            infinite={true}
+                            autoPlay={true}
+                            showDots={true}
+                            showArrow={false}
+                            spacing="0px"
+                        >
+                            {data?.category_banner_data?.map((item: any, ind: any) => (
+                                <StyledCarouselCard1CAT key={ind}>
+                                    <div
+                                        className="image-holder"
+                                        style={{
+                                            backgroundImage: `url(${item?.file && item?.file})`,
+        
+                                        }}
+                                    >
+                                        <div>
+        
+                                            <Typography color="white" mb="1.35rem" ml="30px">
+        
+                                            </Typography>
+        
+                                        </div>
+                                    </div>
+        
+        
+                                </StyledCarouselCard1CAT>
+                            ))}
+                        </Carousel>
+                    )}
                     <FlexBox p="1.25rem" flexWrap="wrap" justifyContent="space-between" alignItems="center" mb="55px" elevation={5} as={Card}>
                         <H1 fontSize={25} fontWeight={500}>{data.title}</H1>
                         <FlexBox alignItems="center" flexWrap="wrap">
@@ -260,7 +291,7 @@ const DynamicPage = ({ type, data }: PageProps) => {
                             <Grid item lg={9} xs={12}>
                                 {view === "grid" ? <ProductCard1List title={data} /> : <ProductCard9List title={data} />}
                                 <FlexBox flexWrap="wrap" justifyContent="space-between" alignItems="center" mt="32px">
-                                    <SemiSpan>Showing {filteredProducts?.length} of {count} Products</SemiSpan>
+                                    <SemiSpan>Showing {data.product_list?.length} of {count} Products</SemiSpan>
                                     <Pagination
                                         pageCount={pagecount}
                                         categoriesData={filteredProducts}
@@ -283,7 +314,7 @@ DynamicPage.layout = NavbarLayout;
 export const getServerSideProps: GetServerSideProps = async (context) => {
     const slug = context.params?.slug as string;
     const apiUrl = `${API_BASE_URL}/page/${slug}/`;
-
+    const { page = 1 } = context.query;
     try {
         const res = await fetch(apiUrl);
         if (!res.ok) throw new Error("Not found");
@@ -295,7 +326,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
         if (!type || !data) throw new Error("Missing type or data in API response");
 
         return {
-            props: { type, data },
+            props: { type, data, page },
         };
     } catch (err) {
         return { notFound: true };
