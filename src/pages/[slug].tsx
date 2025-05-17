@@ -79,11 +79,11 @@ type CategoryType = {
     };
 };
 
-type PageProps = ProductType | CategoryType;
+type PageProps = (ProductType | CategoryType) & { count: number; page: number };
 
 // ------------------------- COMPONENT ---------------------------
 
-const DynamicPage = ({ type, data }: PageProps) => {
+const DynamicPage = ({ type, data, count }: PageProps) => {
     const [selectedOption, setSelectedOption] = useState("specifications");
     const router = useRouter();
     const shareUrl = `${APP_URL}/${router.query.slug}`;
@@ -91,7 +91,6 @@ const DynamicPage = ({ type, data }: PageProps) => {
     const width = useWindowSize();
     const isTablet = width < 1025;
 
-    const { filteredProducts, count, loading } = useSelector(selectFilteredProducts);
     const { sortBy } = useSelector(selectCategoryItems);
     const [filterOption, setFilterOption] = useState<any>([]);
     const [filterStart, setFilterStart] = useState(false);
@@ -105,7 +104,8 @@ const DynamicPage = ({ type, data }: PageProps) => {
             dispatch(setCatSelected(data));
         }
     }, [type, data, dispatch]);
-
+    const { filteredProducts, loading } = useSelector(selectFilteredProducts);
+    
     useEffect(() => {
         if (type === "category") {
             fetch(`${API_BASE_URL}/filtering-attributes/${slug}/category/`)
@@ -125,7 +125,7 @@ const DynamicPage = ({ type, data }: PageProps) => {
     const toggleView = (v) => () => setView(v);
     const [view, setView] = useState("grid");
 
-    const pagecount = Math.ceil((count || 0) / 20);
+    const pagecount = count && count / 20;
 
     return (
         <div>
@@ -260,21 +260,6 @@ const DynamicPage = ({ type, data }: PageProps) => {
                         </FlexBox>
                     </FlexBox>
 
-                    {/*<FlexBox flexWrap="wrap" gap="20px">
-                        {data.product_list.map((product: any) => (
-                            <Box key={product.id} width="100%" maxWidth="300px" border="1px solid #eee" p="10px" borderRadius="8px">
-                                <img
-                                    src={`http://68.183.222.20:3008${product.thumbnail}`}
-                                    alt={product.title}
-                                    style={{ width: "100%", height: "auto", objectFit: "cover" }}
-                                />
-                                <H5 mt="10px">{product.title}</H5>
-                                <p><strong>Price:</strong> AED {product.price_after_offer_discount ?? product.price}</p>
-                                <p style={{ fontSize: "0.9rem", color: "#666" }}>{product.short_description}</p>
-                            </Box>
-                        ))}
-                    </FlexBox>*/}
-
                     <Grid container spacing={6}>
                         <Hidden as={Grid} item lg={3} xs={12} down={1024}>
                             <ProductFilterCardCat
@@ -313,8 +298,8 @@ DynamicPage.layout = NavbarLayout;
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
     const slug = context.params?.slug as string;
-    const apiUrl = `${API_BASE_URL}/page/${slug}/`;
     const { page = 1 } = context.query;
+    const apiUrl = `${API_BASE_URL}/page/${slug}/?page=${page}`;
     try {
         const res = await fetch(apiUrl);
         if (!res.ok) throw new Error("Not found");
@@ -322,11 +307,11 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
         const json = await res.json();
         const type = json.type || json.results?.type;
         const data = json.data || json.results?.data;
-
+        const count = json.count || null;
         if (!type || !data) throw new Error("Missing type or data in API response");
 
         return {
-            props: { type, data, page },
+            props: { type, data, page, count },
         };
     } catch (err) {
         return { notFound: true };
