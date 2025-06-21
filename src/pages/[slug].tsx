@@ -282,7 +282,7 @@ const DynamicPage = ({ type, data, count }: PageProps) => {
                                         categoriesData={filteredProducts}
                                         id={data.details.id}
                                         slug={data.details.slug}
-                                        page3={page}
+                                        page3={page} // CHANGE: Now passed as number (not string)
                                     />
                                 </FlexBox>
                             </Grid>
@@ -298,8 +298,21 @@ DynamicPage.layout = NavbarLayout;
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
     const slug = context.params?.slug as string;
-    const { page = 1 } = context.query;
+    const rawPage = context.query.page;
+    const page = rawPage ? Number(rawPage) : 1;
+
+    // Redirect to clean URL if page=1 is explicitly in URL
+    if (rawPage === "1") {
+        return {
+            redirect: {
+                destination: `/${slug}`,
+                permanent: true,
+            },
+        };
+    }
+
     const apiUrl = `${API_BASE_URL}/page/${slug}/?page=${page}`;
+
     try {
         const res = await fetch(apiUrl);
         if (!res.ok) throw new Error("Not found");
@@ -308,15 +321,17 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
         const type = json.type || json.results?.type;
         const data = json.data || json.results?.data;
         const count = json.count || null;
+
         if (!type || !data) throw new Error("Missing type or data in API response");
 
         return {
-            props: { type, data, page, count },
+            props: { type, data, count, page },
         };
     } catch (err) {
         return { notFound: true };
     }
 };
+
 
 export default DynamicPage;
 
