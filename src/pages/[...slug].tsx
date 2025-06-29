@@ -81,14 +81,22 @@ const DynamicMultiSlugPage = ({ type, data, count, page }: PageProps) => {
 
     const pagecount = count && count / 20;
 
+    const decodeHtml = (html) => {
+        if (typeof window === "undefined") return html;
+        const txt = document.createElement("textarea");
+        txt.innerHTML = html;
+        return txt.value;
+    };
+
     return (
         <div>
             <Head>
-                <title>{data?.title}</title>
-                <meta name="description" content={data?.subtitle || ""} />
+                <title>{data?.title || data?.details?.title}</title>
+                <meta name="description" content={data?.meta_description || data?.details?.meta_description || ""} />
+                <meta name="keywords" content={data?.details?.used_keywords || data?.meta_keyword || data?.details?.meta_keyword ||""} />
                 <meta property="og:url" content={`${APP_URL}/${slug}`} />
-                <meta property="og:title" content={data?.meta_title || data?.title} />
-                <meta property="og:description" content={data?.meta_description || ""} />
+                <meta property="og:title" content={data?.meta_title || data?.details?.meta_title || data?.title || data?.details?.title} />
+                <meta property="og:description" content={data?.meta_description || data?.details?.meta_description || ""} />
                 <meta property="og:image" content="/og-image.jpg" />
                 <meta property="og:image:width" content="1200" />
                 <meta property="og:image:height" content="630" />
@@ -118,11 +126,26 @@ const DynamicMultiSlugPage = ({ type, data, count, page }: PageProps) => {
                     </Carousel>
                 )}
 
-                <FlexBox p="1.25rem" flexWrap="wrap" justifyContent="space-between" alignItems="center" mb="55px" as={Card}>
-                    <H1 fontSize={25} fontWeight={500}>{data.title}</H1>
-                    <FlexBox alignItems="center" flexWrap="wrap">
-                        <Paragraph color="text.muted" mr="1rem">Sort By :</Paragraph>
-                        <Box flex="1 1 0" mr="1.75rem" minWidth="150px">
+                <FlexBox
+                    p="1.25rem"
+                    flexWrap="wrap"
+                    justifyContent="space-between"
+                    alignItems="center"
+                    mb="55px"
+                    as={Card}
+                >
+                    <Box flex="1 1 50%" minWidth="300px">
+                        <H1 fontSize={25} fontWeight={500}>
+                            {data.details?.meta_description}
+                        </H1>
+                    </Box>
+
+                    <FlexBox flex="1 1 50%" flexWrap="wrap" alignItems="center" justifyContent="flex-end" minWidth="300px">
+                        <Paragraph color="text.muted" mr="1rem">
+                            Sort By :
+                        </Paragraph>
+
+                        <Box mr="1.75rem" minWidth="150px" maxWidth="200px" width="100%">
                             <select
                                 style={{
                                     width: "100%",
@@ -149,18 +172,32 @@ const DynamicMultiSlugPage = ({ type, data, count, page }: PageProps) => {
                             </select>
                         </Box>
 
-                        <Paragraph color="text.muted" mr="0.5rem">View:</Paragraph>
+                        <Paragraph color="text.muted" mr="0.5rem">
+                            View:
+                        </Paragraph>
+
                         <IconButton size="small" onClick={() => setView("grid")}>
-                            <Icon variant="small" color={view === "grid" ? "primary" : "inherit"}>grid</Icon>
+                            <Icon variant="small" color={view === "grid" ? "primary" : "inherit"}>
+                                grid
+                            </Icon>
                         </IconButton>
+
                         <IconButton size="small" onClick={() => setView("list")}>
-                            <Icon variant="small" color={view === "list" ? "primary" : "inherit"}>menu</Icon>
+                            <Icon variant="small" color={view === "list" ? "primary" : "inherit"}>
+                                menu
+                            </Icon>
                         </IconButton>
 
                         {isTablet && (
-                            <Sidenav position="left" scroll handle={
-                                <IconButton size="small"><Icon>options</Icon></IconButton>
-                            }>
+                            <Sidenav
+                                position="left"
+                                scroll
+                                handle={
+                                    <IconButton size="small">
+                                        <Icon>options</Icon>
+                                    </IconButton>
+                                }
+                            >
                                 <ProductFilterCardCat
                                     filterStart={filterStart}
                                     setFilterStart={setFilterStart}
@@ -171,6 +208,7 @@ const DynamicMultiSlugPage = ({ type, data, count, page }: PageProps) => {
                         )}
                     </FlexBox>
                 </FlexBox>
+
 
                 <Grid container spacing={6}>
                     <Hidden as={Grid} item lg={3} xs={12} down={1024}>
@@ -187,6 +225,14 @@ const DynamicMultiSlugPage = ({ type, data, count, page }: PageProps) => {
                     ) : (
                         <Grid item lg={9} xs={12}>
                             {view === "grid" ? <ProductCard1List title={data} /> : <ProductCard9List title={data} />}
+
+                            <div
+                                className="category-info"
+                                dangerouslySetInnerHTML={{
+                                    __html: decodeHtml(data.details?.details_1),
+                                }}
+                            ></div>
+
                             <FlexBox flexWrap="wrap" justifyContent="space-between" alignItems="center" mt="32px">
                                 <SemiSpan>
                                     Showing {data.product_list?.length} of {count} Products

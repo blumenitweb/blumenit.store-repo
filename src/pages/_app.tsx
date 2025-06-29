@@ -70,6 +70,7 @@ const App: FC<AppProps> = ({ Component, pageProps }: any) => {
               <div className="App">
                 <TawkMessengerReact propertyId="property_id" widgetId="default" />
               </div>
+              <link rel="stylesheet" href="/css/style.css" />
             </Head>
             <GlobalStyles />
             <Provider store={store}>

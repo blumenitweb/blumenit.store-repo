@@ -155,6 +155,15 @@ a:hover.footer-text {
   color: #fff;
 }
 
+.category-info {
+  margin-top: 35px;
+}
+.category-info h1 {
+  font-size: 16px;
+  margin: 0;
+}
+
+
 
 @media screen and (max-width: 767px) {
     .feature-box {
