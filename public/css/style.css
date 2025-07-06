@@ -155,6 +155,15 @@ a:hover.footer-text {
   color: #fff;
 }
 
+.blog-details img {
+  max-width: 100%;
+}
+
+.youtube-player {
+  max-width: 100%;
+  height: 600px;
+  width: calc(100vw - 350px);
+}
 
 @media screen and (max-width: 767px) {
     .feature-box {
@@ -195,5 +204,11 @@ a:hover.footer-text {
     .home-popular-products {
         width: 100%;
         flex-wrap: wrap;
+    }
+
+    .youtube-player {
+        max-width: 100%;
+        height: 270px;
+        width: 100%;
     }
 }

@@ -184,7 +184,7 @@ const Footer: React.FC = () => {
                         </a>
                     ))}
 
-                    <Link href="/vendor-list">
+                    {/*<Link href="/vendor-list">
                       <div
                           style={{
                             color: "white",
@@ -196,7 +196,7 @@ const Footer: React.FC = () => {
                       >
                         Vendors
                       </div>
-                    </Link>
+                    </Link>*/}
                   </div>
                 </Grid>
 

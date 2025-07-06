@@ -756,10 +756,11 @@ const CustomButton = Styled.button`
   background-color: ${({ theme }: any) => theme.colors.customColors.green};
   color: ${({ theme }: any) => theme.colors.secondary.text};
   margin: 0.5rem;  
-  cursor: pointer;
+  cursor: text;
   border: none;
   padding-left: 15px;
   padding-right: 15px;
+  user-select: text;
 `;
 const OfferButton = Styled.button`
   border-radius: 05px;
