@@ -134,13 +134,13 @@ const DynamicMultiSlugPage = ({ type, data, count, page }: PageProps) => {
                     mb="55px"
                     as={Card}
                 >
-                    <Box flex="1 1 50%" minWidth="300px">
-                        <H1 fontSize={25} fontWeight={500}>
+                    <Box flex="1 1 60%" minWidth="300px">
+                        <H1 fontSize={16} fontWeight={500}>
                             {data.details?.meta_description}
                         </H1>
                     </Box>
 
-                    <FlexBox flex="1 1 50%" flexWrap="wrap" alignItems="center" justifyContent="flex-end" minWidth="300px">
+                    <FlexBox flex="1 1 40%" flexWrap="wrap" alignItems="center" justifyContent="flex-end" minWidth="300px">
                         <Paragraph color="text.muted" mr="1rem">
                             Sort By :
                         </Paragraph>
