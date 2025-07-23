@@ -163,6 +163,9 @@ a:hover.footer-text {
   margin: 0;
 }
 
+.footer-category-info a {
+    color: #fff;
+}
 
 
 @media screen and (max-width: 767px) {
