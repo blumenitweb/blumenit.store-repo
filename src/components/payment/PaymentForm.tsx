@@ -341,13 +341,15 @@ const PaymentForm = ({ data }: { data: PaymentMethodprops[] }) => {
                   m={3}
                   name="payment-method"
                   color="secondary"
-                  onClick={() => setPayment_type(item.id)}
+                  disabled={item.id === 5} // disable payment method with ID 5
+                  onClick={() => item.id !== 5 && setPayment_type(item.id)} // prevent setting it
                   label={
-                    <Typography ml="6px" fontWeight="regular" fontSize="14px">
-                      {item.type_name}
+                    <Typography ml="6px" fontWeight="regular" fontSize="14px" color={item.id === 5 ? "gray" : "inherit"}>
+                      {item.type_name} {item.id === 5 && "(Temporary Unavailable)"}
                     </Typography>
                   }
               />
+
               {item.id === 4 && payment_type === 4 && (
                   <Typography mt={2} pl={50} pb={20} fontSize="14px" color="#000" lineHeight="32px">
                     {item.note.split('\r\n').map((line, index) => (
