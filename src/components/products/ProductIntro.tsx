@@ -170,7 +170,26 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
     // { iconName: "instagram", url: "/" },
   ];
 
-  useEffect(() => {
+    const stockStatus = product?.availibility_upcoming_status
+        ? "UPCOMING"
+        : product?.availibility_pre_order_status
+            ? "Pre Order"
+            : product?.quantity > 0
+                ? "IN STOCK"
+                : "OUT OF STOCK";
+
+    const stockClass =
+        stockStatus === "IN STOCK" ? "in-stock" :
+            stockStatus === "OUT OF STOCK" ? "out-of-stock" :
+                "";
+
+
+    const isOutOfStock =
+        product?.availibility_upcoming_status ||
+        product?.quantity === null ||
+        product?.quantity === 0;
+
+    useEffect(() => {
     setAmount(1);
   }, [routerId]);
 
@@ -242,19 +261,10 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
                   <Customspan>SKU:</Customspan> {product?.sku}
                 </Typography>
                 <FlexBox justifyContent="flex-end">
-                  <CustomButton>
-                    <Small>
-                      {product?.availibility_upcoming_status
-                        ? "UPCOMING"
-                        : product?.availibility_pre_order_status
-                        ? "Pre Order"
-                        : product?.quantity > 0
-                        ? "IN STOCK"
-                        : "OUT OF STOCK"}
-                      {/* {product?.quantity > 0 ? "IN STOCK" : "OUT OF STOCK"} */}
-                    </Small>
-                  </CustomButton>
-                  {product?.offer_discount_price > 0 && (
+                    <CustomButton className={stockClass}>
+                        <Small>{stockStatus}</Small>
+                    </CustomButton>
+                    {product?.offer_discount_price > 0 && (
                     <OfferButton>
                       <Small>OFFER</Small>
                     </OfferButton>
@@ -592,33 +602,29 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
                 />
 
                 <FlexBox>
-                  <Button
-                    variant="contained"
-                    size="small"
-                    style={{ color: "white" }}
-                    bg="customColors.green"
-                    color="primary"
-                    max-value={product?.quantity}
-                    min-value={1}
-                    // mb="36px"
-                    onClick={() => handleCartAmountChange(amount)}
-                    disabled={
-                      product?.quantity === null ||
-                      product?.quantity === 0 ||
-                      amount < 1 ||
-                      amount > product?.quantity ||
-                      product?.availibility_upcoming_status
-                    }
-                  >
-                    <Icon
-                      className="favorite-icon outlined-icon"
-                      variant="small"
-                      mr=".5rem"
+                    <Button
+                        variant="contained"
+                        size="small"
+                        color="primary"
+                        style={{
+                            color: "white",
+                            cursor: isOutOfStock ? "not-allowed" : "pointer",
+                            backgroundColor: isOutOfStock ? "#ccc" : "#4CAF50",
+                        }}
+                        disabled={
+                            isOutOfStock || amount < 1 || amount > product?.quantity
+                        }
+                        onClick={() => handleCartAmountChange(amount)}
                     >
-                      cartLogo
-                    </Icon>
-                    Add to Cart
-                  </Button>
+                        <Icon
+                            className="favorite-icon outlined-icon"
+                            variant="small"
+                            mr=".5rem"
+                        >
+                            cartLogo
+                        </Icon>
+                        Add to Cart
+                    </Button>
 
                   {product.product_condition === "null" && (
                     <FlexBox alignItems="center" ml="20px" mt="-0.5rem">
@@ -761,6 +767,18 @@ const CustomButton = Styled.button`
   padding-left: 15px;
   padding-right: 15px;
   user-select: text;
+  
+  &.in-stock {
+    background-color: #e0ffe0;
+    border: 1px solid green;
+    color: green;
+  }
+
+  &.out-of-stock {
+    background-color: #ffe0e0;
+    border: 1px solid red;
+    color: red;
+  }
 `;
 const OfferButton = Styled.button`
   border-radius: 05px;
