@@ -201,7 +201,7 @@ const productCompare = () => {
                         src={item.thumbnail && item.thumbnail}
                         alt=""
                       />
-                      <Title>{item.title && item.title}</Title>
+                      <Title className="ellipsis-4-lines" title={item.title && item.title}>{item.title && item.title}</Title>
                       <Price>AED: {item?.offer_discount_price && item?.offer_discount_price_type === "percentage" || item?.offer_discount_price && item?.offer_discount_price_type === "%" ? (item.price - (item.price * item.offer_discount_price) / 100).toFixed(2) : item?.offer_discount_price && item?.offer_discount_price_type === "flat" ? (item.price - item.offer_discount_price) : item.price?.toFixed(2)}</Price>
                       <DelPrice>
                         {(item?.offer_discount_price && item?.offer_discount_price_type === "percentage" || item?.offer_discount_price && item?.offer_discount_price_type === "%" ? (item.price - (item.price * item.offer_discount_price) / 100).toFixed(2) : item?.offer_discount_price && item?.offer_discount_price_type === "flat" ? (item.price - item.offer_discount_price) : item.price?.toFixed(2)) == item.price ? null : <del>Was {item.price} AED</del>}
@@ -248,24 +248,25 @@ const productCompare = () => {
                 </TableRow>
                 <TableRow>
                   <TableData>Availability</TableData>
-                  {CompareproductList.map((item) => (
-                    <TableData>
-                      
-                      {
-                        item?.availibility_upcoming_status?
-                        "Upcoming" : item?.availibility_preorder_status?
-                        "Preorder" : 
-                        (item.total_quantity && item.total_quantity > 0) || (item.quantity && item.quantity > 0) ? "IN STOCK" : "OUT OF STOCK"
+                    {CompareproductList.map((item) => {
+                      const status = item?.availibility_upcoming_status
+                          ? "Upcoming"
+                          : item?.availibility_preorder_status
+                              ? "Preorder"
+                              : (item.total_quantity && item.total_quantity > 0) || (item.quantity && item.quantity > 0)
+                                  ? "IN STOCK"
+                                  : "OUT OF STOCK";
 
-                        
+                      const statusClass =
+                          status === "IN STOCK" ? "in-stock" :
+                              status === "OUT OF STOCK" ? "out-of-stock" : "";
 
-                      
-                      // (item.total_quantity && item.total_quantity > 0) || (item.quantity && item.quantity > 0) ? "IN STOCK" : "OUT OF STOCK"
-                      
-                      }
-                      
-                      </TableData>
-                  ))}
+                      return (
+                          <TableData className={statusClass}>
+                            {status}
+                          </TableData>
+                      );
+                    })}
                 </TableRow>
                 <TableRow>
                   <TableData>Rating</TableData>
@@ -364,10 +365,6 @@ const productCompare = () => {
                       </TableData>
                     </>
                   ))}
-
-
-
-
 
                 </TableRow>
               </TableBody>
@@ -499,9 +496,32 @@ const productCompare = () => {
             <TableBody>
               <TableRow>
                 <Typography pt={5} mt={5}> </Typography>
-                {CompareproductList.map((item) => (
-                  <TableButton><Button style={{ width: "90%", color: "white", fontSize: "12px", fontWeight: "500" }} bg="#4CAF50" onClick={() => handleCartAmountChange(1, item)} disabled={item.total_quantity <= 0 || item.quantity <= 0 || item?.availibility_upcoming_status}>Buy Now</Button></TableButton>
-                ))}
+                {CompareproductList.map((item) => {
+                  const isOutOfStock =
+                      item?.availibility_upcoming_status ||
+                      item?.availibility_preorder_status ||
+                      (!item?.total_quantity && !item?.quantity) ||
+                      (item?.total_quantity <= 0 && item?.quantity <= 0);
+
+                  return (
+                      <TableButton key={item.id}>
+                        <Button
+                            style={{
+                              width: "90%",
+                              color: "white",
+                              fontSize: "12px",
+                              fontWeight: "500",
+                              backgroundColor: isOutOfStock ? "#ccc" : "#4CAF50",
+                              cursor: isOutOfStock ? "not-allowed" : "pointer",
+                            }}
+                            onClick={() => handleCartAmountChange(1, item)}
+                            disabled={isOutOfStock}
+                        >
+                          {isOutOfStock ? "Out of Stock" : "Buy Now"}
+                        </Button>
+                      </TableButton>
+                  );
+                })}
               </TableRow>
             </TableBody>
           </Table>
