@@ -165,6 +165,26 @@ a:hover.footer-text {
   width: calc(100vw - 350px);
 }
 
+.ellipsis-4-lines {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: normal
+}
+
+.in-stock {
+  color: #008000FF;
+  font-weight: bold;
+}
+
+.out-of-stock {
+  color: #f00;
+  font-weight: bold;
+}
+
+
 @media screen and (max-width: 767px) {
     .feature-box {
         width: 50%;
