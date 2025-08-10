@@ -184,6 +184,45 @@ a:hover.footer-text {
   font-weight: bold;
 }
 
+.fav-btn, .compare-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: #f3f5f9;
+  border-radius: 50%;
+  cursor: pointer;
+  padding: 6px;
+}
+.compare-btn {
+  margin-left: 8px;
+  margin-right: 10px;
+}
+.fav-btn .fav-icon, .compare-btn .compare-icon {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+
+.image-holder.card-area {
+  position: relative;
+  text-align: center;
+  display: flex  ;
+  align-items: center;
+  justify-content: flex-end;
+  height: 55px;
+}
+.image-holder..card-area .extra-icons {
+  display: block;
+  position: relative;
+  z-index: 0;
+  margin-right: 20px;
+}
+
+
+
 
 @media screen and (max-width: 767px) {
     .feature-box {

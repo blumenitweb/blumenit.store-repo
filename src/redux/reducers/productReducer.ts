@@ -68,32 +68,18 @@ export const wishlistSlice = createSlice({
       let wishListItem = action.payload;
       let exist = wishList.find((item) => item.id === wishListItem.id);
 
-      if (wishListItem.qty < 1) {
+      if (exist) {
+        // Remove if already exists (toggle off)
         state.wishList = wishList.filter((item) => item.id !== wishListItem.id);
-      } else if (exist) {
-        state.wishList = wishList.map((item) => {
-          if (item.id === wishListItem.id) {
-            return { ...item, qty: wishListItem.qty };
-          } else {
-            return item;
-          }
-        });
       } else {
-        return {
-          wishList: [...wishList, wishListItem],
-        };
+        // Add if not exists (toggle on)
+        state.wishList = [...wishList, wishListItem];
       }
     },
-
     removeFromWishlist: (state, action: PayloadAction<any>) => {
-      let wishList = state.wishList;
-      let wishListItem = action.payload;
-      let exist = wishList.find((item) => item.id === wishListItem.id);
-      if (exist) {
-        wishList = wishList.filter((item) => item.id !== wishListItem.id);
-        state.wishList = wishList;
-        return state;
-      }
+      state.wishList = state.wishList.filter(
+          (item) => item.id !== action.payload.id
+      );
     },
   },
 });

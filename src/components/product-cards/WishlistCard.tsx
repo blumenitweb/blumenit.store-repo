@@ -157,11 +157,9 @@ const WishlistCard = (item) => {
             </Chip>
           )}
         </Pheader>
-        <div className="image-holder">
-          <FlexBox mr={2} mt={4} className="extra-icons">
+        <div className="image-holder card-area">
+          <FlexBox className="extra-icons">
             <Icon
-              mt={2}
-              ml={2}
               style={{ cursor: "pointer" }}
               className="favorite-icon"
               size="15px"
@@ -187,7 +185,7 @@ const WishlistCard = (item) => {
             borderRadius: "6px",
             backgroundSize: "cover",
             backgroundPosition: "center",
-            margin: "10px",
+            margin: "20px",
             maxHeight: "225px",
           }}
         >
@@ -260,9 +258,6 @@ const WishlistCard = (item) => {
         <Card p="1rem" position="relative">
           {/* <ProductIntro imgUrl={[item.imgUrl]} title={item.name} price={item.price} id={item.id} /> */}
           <Box
-            position="absolute"
-            top="0.75rem"
-            right="0.75rem"
             cursor="pointer"
           >
             <Icon
