@@ -198,7 +198,7 @@ const WishlistCard = (item) => {
             <Pwrapper>
               <Link href={`/product/${item.id}?slug=${item.slug}`}>
                 <a>
-                  <Ptitle>{item.name}</Ptitle>
+                  <Ptitle className="ellipsis-3-lines">{item.name}</Ptitle>
                 </a>
               </Link>
             </Pwrapper>
@@ -236,13 +236,27 @@ const WishlistCard = (item) => {
                 ) : item?.total_quantity <= 0 ? (
                   <div
                     style={{
-                      color: "red",
+                      color: "#fff",
+                      backgroundColor: "rgb(204, 204, 204)",
+                      cursor: "not-allowed",
+                      borderRadius: "5px",
+                      padding: "11px 1.2rem"
                     }}
                   >
                     Out of Stock
                   </div>
                 ) : (
-                  "Add to Cart"
+                    <div
+                        style={{
+                            color: "#fff",
+                            backgroundColor: "rgb(76, 175, 80)",
+                            cursor: "pointer",
+                            borderRadius: "5px",
+                            padding: "11px 1.2rem"
+                        }}
+                    >
+                        Add to Cart
+                    </div>
                 )}
               </AddButton>
               {/* <AddButton
@@ -307,12 +321,9 @@ export const AddtoCart = styled.div`
 `;
 
 export const AddButton = styled.button`
-  width: 100%;
-  padding: 8px;
+  width: 100%;  
   margin-bottom: 10px;
   border: none;
-  color: #3648b8;
-  background: #e2e5ec;
   hover-effect: true;
   cursor: pointer;
 `;
@@ -323,9 +334,10 @@ export const Pwrapper = styled.div`
 `;
 
 export const Ptitle = styled.h3`
-  margin: 8px 12px 8px 12px;
+  margin: 8px 22px 8px 22px;
   font-size: 12px;
-  height: 60px;
+  line-height: 18px;
+  height: 57px;
   font-family: "Montserrat";
 `;
 
