@@ -20,10 +20,30 @@ const FooterV2: React.FC = () => {
     const [customerService, setCustomerService] = useState<any[]>([]);
     const [information, setInformation] = useState<any[]>([]);
     const [details2, setDetails2] = useState<string>("");
+    const [relatedLinks, setRelatedLinks] = useState<{ href: string; text: string }[]>([]);
 
     // Build slug based on current path
     // Remove leading slash, remove query params, keep pathname as slug for API
     const slug = router.asPath.split("?")[0].replace(/^\/|\/$/g, ""); // remove leading/trailing slash
+
+    const parseRelatedLinks = (htmlString: string) => {
+        if (!htmlString) return [];
+        const decoded = decodeHtml(htmlString); // decode &lt; &gt; → < >
+        const regex = /<a\s+href="([^"]+)"[^>]*>(.*?)<\/a>/g;
+        let match;
+        const links: { href: string; text: string }[] = [];
+        while ((match = regex.exec(decoded)) !== null) {
+            links.push({ href: match[1], text: match[2] });
+        }
+        return links;
+    };
+
+    const cleanHtml = (html: string) => {
+        if (!html) return "";
+        const decoded = decodeHtml(html);       // decode &lt; → <
+        return decoded.replace(/<br\s*\/?>/gi, " "); // remove <br> or <br/>
+    };
+
 
     // API URL
     const apiUrl = slug
@@ -44,8 +64,12 @@ const FooterV2: React.FC = () => {
             if (pageRes) {
                 const pageData = await pageRes.json();
                 setDetails2(pageData?.results?.data?.details?.details_2 || "");
+
+                const linksHtml = pageData?.results?.data?.details?.related_links || "";
+                setRelatedLinks(parseRelatedLinks(linksHtml));
             } else {
                 setDetails2("");
+                setRelatedLinks([]);
             }
         } catch (error) {
             console.error("API fetch error:", error);
@@ -60,6 +84,8 @@ const FooterV2: React.FC = () => {
 
     const homeInfo = useAppSelector((state) => state.homeData.homeInfo);
     const emailLink = `https://mail.google.com/mail/?view=cm&fs=1&to=${homeInfo[0]?.email}&su=SUBJECT&body=BODY`;
+
+    let date = new Date();
 
     const subscribeHandler = async (emailToSubscribe: string) => {
         try {
@@ -102,7 +128,7 @@ const FooterV2: React.FC = () => {
                                     {details2 ? (
                                         <div
                                             className="footer-category-info"
-                                            dangerouslySetInnerHTML={{ __html: decodeHtml(details2) }}
+                                            dangerouslySetInnerHTML={{ __html: cleanHtml(details2) }}
                                         ></div>
                                     ) : (
                                         <p>No details available</p>
@@ -112,7 +138,27 @@ const FooterV2: React.FC = () => {
                                 {/* Information links */}
                                 <Grid item lg={2} md={6} sm={6} xs={12}>
                                     <Typography fontWeight="600" mb="1.25rem" fontSize="23px">
-                                        Information
+                                        Related Links
+                                    </Typography>
+                                    <div className="footer-link">
+                                        {relatedLinks.length > 0 ? (
+                                            relatedLinks.map((link, index) => (
+                                                <div key={index}>
+                                                    <Link href={link.href}>
+                                                        <a className="footer-text">{link.text}</a>
+                                                    </Link>
+                                                </div>
+                                            ))
+                                        ) : (
+                                            <p>No related links available</p>
+                                        )}
+                                    </div>
+                                </Grid>
+
+                                {/* Customer Service links */}
+                                <Grid item lg={3} md={6} sm={6} xs={12}>
+                                    <Typography fontSize="25px" fontWeight="600" mb="1.25rem">
+                                        Customer Service
                                     </Typography>
                                     <div className="footer-link">
                                         <a href="/about" className="footer-text">About Us</a>
@@ -124,13 +170,6 @@ const FooterV2: React.FC = () => {
                                             </Link>
                                         ))}
                                     </div>
-                                </Grid>
-
-                                {/* Customer Service links */}
-                                <Grid item lg={3} md={6} sm={6} xs={12}>
-                                    <Typography fontSize="25px" fontWeight="600" mb="1.25rem">
-                                        Customer Service
-                                    </Typography>
                                     <div>
                                         {customerService.map((item, index) => (
                                             <a key={index} href={`/customer-services/${item?.id}`} className="footer-text">
@@ -210,10 +249,187 @@ const FooterV2: React.FC = () => {
                         </Box>
                     </Container>
 
-                    {/* ...rest of footer content (subscribe, social links, copyright, etc.)... */}
+                    <Typography
+                        style={{
+                            /*backgroundImage: "url(/assets/images/footer_poster.png)",*/
+                            height: "10%",
+                            width: "100%",
+                            backgroundPosition: "center",
+                            margin: "0 auto", // Added margin to center the component
+                        }}
+                        // justifyContent="center"
+                        // alignItems="center"
+                    >
+                        <Container pb="2rem" pt="2rem" color="white">
+                            <Grid container spacing={12}>
+                                <Grid item lg={4} md={6} sm={6} xs={12}>
+                                    <Typography
+                                        fontSize="33px"
+                                        fontWeight="Jost-Bold"
+                                        mb="1.25rem"
+                                        lineHeight="1"
+                                        color="white"
+                                    >
+                                        B2B
+                                    </Typography>
+                                    <Paragraph mb="1.25rem" color="gray.500" fontSize="15px">
+                                        If you want to get a better price. Please Subscribe your Email
+                                        below the Box.
+                                    </Paragraph>
+                                </Grid>
+
+                                <Grid
+                                    item
+                                    lg={4}
+                                    md={6}
+                                    sm={12}
+                                    xs={12}
+                                    style={{
+                                        padding: "3rem  1rem 0rem 1rem ",
+                                    }}
+                                >
+                                    <StyledSearchBox>
+                                        <TextField
+                                            className="search-field1"
+                                            placeholder="Your email address"
+                                            fullwidth
+                                            value={email}
+                                            onChange={(e) => setEmail(e.target.value)}
+                                        />
+                                        <FlexBox alignItems="center">
+                                            <button
+                                                className="search-button1"
+                                                onClick={() => subscribeHandler(email)}
+                                            >
+                                                SUBSCRIBE
+                                            </button>
+                                        </FlexBox>
+                                    </StyledSearchBox>
+                                </Grid>
+
+                                <Grid item lg={4} md={6} sm={6} xs={12}>
+                                    <Typography fontSize="17px">Follow with us:</Typography>
+
+                                    <FlexBox mt={3} className="socialLogo">
+                                        <SocialLink href={homeInfo[0]?.facebook}>
+                                            <img
+                                                width="100%"
+                                                src="/assets/images/socialIcon/facebook.svg"
+                                                alt=""
+                                            />
+                                        </SocialLink>
+                                        <SocialLink href={homeInfo[0]?.instagram}>
+                                            <img
+                                                width="100%"
+                                                src="/assets/images/socialIcon/ingragram.svg"
+                                                alt=""
+                                            />
+                                        </SocialLink>
+                                        <SocialLink href={homeInfo[0]?.twitter} className="x-icon">
+                                            <img
+                                                width="100%"
+                                                src="/assets/images/socialIcon/twitter-1.png"
+                                                alt=""
+                                                style={{ width: "38px" }}
+                                            />
+                                        </SocialLink>
+
+                                        <SocialLink href={homeInfo[0]?.whatsapp}>
+                                            <img
+                                                width="100%"
+                                                src="/assets/images/socialIcon/Group 3756.svg"
+                                                alt=""
+                                            />
+                                        </SocialLink>
+
+                                        <SocialLink href={homeInfo[0]?.linkedin}>
+                                            <img
+                                                width="100%"
+                                                src="/assets/images/socialIcon/linkIn.svg"
+                                                alt=""
+                                            />
+                                        </SocialLink>
+                                        <SocialLink href={homeInfo[0]?.youtube}>
+                                            <img
+                                                width="100%"
+                                                src="/assets/images/socialIcon/youtube.svg"
+                                                alt=""
+                                            />
+                                        </SocialLink>
+                                    </FlexBox>
+                                </Grid>
+                            </Grid>
+                        </Container>
+                    </Typography>
+
+                    <Container>
+                        <FooterItem>
+                            <Grid flexWrap="wrap-reverse" container spacing={6}>
+                                <Grid item lg={6} md={6} sm={12} xs={12}>
+                                    <Typography
+                                        className="footerText"
+                                        fontSize="14px"
+                                        fontWeight="400"
+                                        width="100%"
+                                        textAlign="left"
+                                        color="#BDBDBD"
+                                    >
+                                        {" "}
+                                        Copyright © 2015 - {date.getFullYear()} Blumen Computer
+                                        Trading LLC - All Rights Reserved.
+                                    </Typography>
+                                </Grid>
+
+                                <Grid item lg={6} md={6} sm={12} xs={12}>
+                                    <Typography
+                                        fontSize="14px"
+                                        fontWeight="400"
+                                        width="100%"
+                                        textAlign="left"
+                                        color="#BDBDBD"
+                                        marginTop="20px"
+                                        style={{ display: "flex" }}
+                                    >
+                                        <Scroll id="btn">
+                                            <img
+                                                className="paymentCard"
+                                                src="/assets/images/socialIcon/sslcard.png"
+                                                alt=""
+                                            />
+                                        </Scroll>
+
+                                        <Scroll href="#top" id="btn">
+                                            <Icon
+                                                className="arrowUp"
+                                                size="25px"
+                                                ml={4}
+                                                mt={2}
+                                                defaultcolor="auto"
+                                            >
+                                                arrowUp
+                                            </Icon>
+                                        </Scroll>
+                                    </Typography>
+                                </Grid>
+                            </Grid>
+                        </FooterItem>
+                    </Container>
+
+                    <div
+                        style={{
+                            height: 10,
+                            marginTop: 10,
+                            backgroundColor: "#F73F00",
+                            width: "100%",
+                        }}
+                    />
 
                 </Box>
             </FooterTop>
+            <noscript>
+                <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WQV953R9"
+                        height="0" width="0" style="display:none;visibility:hidden"></iframe>
+            </noscript>
         </>
     );
 };
@@ -236,7 +452,37 @@ export const Scroll = styled.a`
   #btn:hover {
     background-color: white;
   }
-  /* ...rest of your styles */
+  .paymentCard {
+    float: right !important;
+    width: 60% !important;
+  }
+
+  @media (max-width: 768px) {
+    .arrowUp {
+      margin-top: -15px;
+    }
+  }
+
+  .paymentCard {
+    @media (max-width: 768px) {
+      float: left !important;
+      margin-top: -30px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .arrowUp {
+      margin-top: -25px;
+    }
+  }
+
+  .paymentCard {
+    @media (max-width: 400px) {
+      float: left !important;
+      width: 106% !important;
+      margin-top: -30px;
+    }
+  }
 `;
 
 
