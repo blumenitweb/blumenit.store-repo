@@ -71,7 +71,7 @@ const AllProducts: React.FC<Section10Props> = ({ title, subtitle, products }) =>
                     </h2>
 
                     {/* ✅ See More link */}
-                    {products.length > 6 && (
+                    {/*{products.length > 6 && (
                         <Link href="/more-details" passHref>
                             <a
                                 style={{
@@ -85,7 +85,7 @@ const AllProducts: React.FC<Section10Props> = ({ title, subtitle, products }) =>
                                 See More
                             </a>
                         </Link>
-                    )}
+                    )}*/}
                 </Box>
 
                 <Paragraph>{subtitle}</Paragraph>

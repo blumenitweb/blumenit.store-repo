@@ -184,6 +184,7 @@ const ProductCard19: FC<SingleProductProps> = (props) => {
   };
 
   const [isCompared, setIsCompared] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
 
   const router = useRouter();
   return (
@@ -265,17 +266,21 @@ const ProductCard19: FC<SingleProductProps> = (props) => {
               </FlexBox>
               <CardBox mt={"5px"} mb={"6px"}>
                 <CardMedia>
-                  <Link href={`/product/${slug}`}>
-                    <Image
-                        src={thumbnail}
-                        width={300}
-                        height={300}
-                        alt="category"
-                        objectFit="cover"
-                        layout="responsive"
-                        className="product-img"
-                    />
-                  </Link>
+                    <Link href={`/product/${slug}`} passHref>
+                        <div className="image-wrapper">
+                            {isLoading && <div className="shimmer" />}
+                            <Image
+                                src={thumbnail}
+                                width={300}
+                                height={300}
+                                alt={title}
+                                objectFit="cover"
+                                layout="responsive"
+                                className="product-img"
+                                onLoadingComplete={() => setIsLoading(false)}
+                            />
+                        </div>
+                    </Link>
 
                   <AddToCartButton
                       className="product-actions"
