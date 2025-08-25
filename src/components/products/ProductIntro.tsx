@@ -325,8 +325,8 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
                           Number(real_price) +
                           (Number(real_price) / 100) * warranty_value
                         ).toFixed(2)
-                      : warranty_value !== 0 && warranty_type === "FLAT"
-                      ? (warranty_value * Number(real_price)).toFixed(2)
+                      : warranty_value !== 0 && warranty_type === "FIX"
+                      ? (warranty_value + Number(real_price)).toFixed(2)
                       : Number(real_price).toFixed(2)}
                   </H2>
 
@@ -509,9 +509,9 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
                 >
                   {product?.product_warranties?.length > 0 && (
                     <>
-                      <Typography fontSize="14px" fontWeight="600" mb="0.5rem">
-                        Select Your Product Warranty
-                      </Typography>
+                        <Typography fontSize="14px" fontWeight="600" mb="0.5rem">
+                           { product?.product_warranties?.length == 1 ? "Product Warranty" : "Select Your Product Warranty" }
+                        </Typography>
                       {/* <Radio
                 name="warranty"
                 mb="1.5rem"
@@ -522,8 +522,9 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
                   </Typography>
                 }
               /> */}
-                      {product?.product_warranties &&
-                        product?.product_warranties?.map((warranty) => (
+                       {product?.product_warranties ?.length > 1 &&
+                         product?.product_warranties?.map((warranty) => (
+                          console.log("warranty", warranty),
                           <Radio
                             value={warranty?.id}
                             onChange={(e) => (
@@ -551,14 +552,29 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
                                 {warranty?.warranty_value_type ===
                                   "PERCENTAGE" && warranty?.warranty_value !== 0
                                   ? "%"
-                                  : warranty?.warranty_value_type === "FLAT" &&
+                                  : warranty?.warranty_value_type === "" &&
                                     warranty?.warranty_value !== 0
-                                  ? "Flat"
+                                  ? "FIX"
                                   : ""}
                               </Typography>
                             }
                           />
-                        ))}
+                       ))}
+                        {product?.product_warranties?.length === 1 && (
+                            <Typography ml="6px" fontWeight="300" fontSize="12px">
+                                {product?.product_warranties[0]?.warranty_title} :{" "}
+                                {product?.product_warranties[0]?.warranty_value === 0
+                                    ? "Free"
+                                    : product?.product_warranties[0]?.warranty_value}{" "}
+                                {product?.product_warranties[0]?.warranty_value_type === "PERCENTAGE" &&
+                                product?.product_warranties[0]?.warranty_value !== 0
+                                    ? "%"
+                                    : product?.product_warranties[0]?.warranty_value_type === "FIX" &&
+                                    product?.product_warranties[0]?.warranty_value !== 0
+                                        ? "FIX"
+                                        : ""}
+                            </Typography>
+                        )}
                       {/* <Typography fontSize="14px" fontWeight="600" mb="1rem">
                 Additional Warranty - Free
               </Typography>
