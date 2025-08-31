@@ -259,7 +259,14 @@ a:hover.footer-text {
   }
 
 
-
+.review-btn {
+    border: 1px solid;
+}
+.review-btn:hover {
+  background-color: #F73F00;
+  border-color: #F73F00;
+  color: #ffffff;
+}
 
 @media screen and (max-width: 767px) {
     .feature-box {

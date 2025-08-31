@@ -12,7 +12,6 @@ import { SingleProductProps } from "@redux/types/apiProps";
 import { API_BASE_URL } from "pages/api/hello";
 import { useAppSelector } from "@redux/hooks";
 import { toast } from "react-toastify";
-
 export interface ProductReviewProps {}
 
 const ProductReview: React.FC<SingleProductProps> = ({ ...product }) => {
@@ -49,11 +48,12 @@ const ProductReview: React.FC<SingleProductProps> = ({ ...product }) => {
         window.location.reload();
       }, 1000);
     } else {
-      toast("Review add Failed", {
+      toast("You need to purchase this product before leaving a review.", {
         style: {
           color: "#F85633",
+          fontWeight: "600"
         },
-        position: "top-right",
+        position: "top-center",
         autoClose: 5000,
         hideProgressBar: true,
         closeOnClick: true,
