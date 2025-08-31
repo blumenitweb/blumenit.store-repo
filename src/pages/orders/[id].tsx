@@ -14,7 +14,7 @@ import Typography, { H5, H6, Paragraph } from "@component/Typography";
 import useWindowSize from "@hook/useWindowSize";
 // import { format } from "date-fns";
 import { useRouter } from "next/router";
-import { API_BASE_URL } from "pages/api/hello";
+import {API_BASE_URL} from "pages/api/hello";
 import React, { Fragment, useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
 import { toast } from "react-toastify";
@@ -171,21 +171,21 @@ const OrderDetails = () => {
             <Typography fontSize="14px" color="text.muted" mr="4px">
               Order ID:
             </Typography>
-            <Typography fontSize="14px">{orderDetails1?.order_id}</Typography>
+            <Typography fontSize="14px" fontWeight="600">{orderDetails1?.order_id}</Typography>
           </FlexBox>
-          <FlexBox className="pre" m="6px" alignItems="center">
+          <FlexBox className="pre" m="6px" alignItems="center" justifyContent="center">
             <Typography fontSize="14px" color="text.muted" mr="4px">
               Placed on:
             </Typography>
-            <Typography fontSize="14px">
+            <Typography fontSize="14px" fontWeight="600">
               {/* {format(new Date(), "dd MMM, yyyy")} */}{orderDetails1?.order_date}
             </Typography>
           </FlexBox>
-          <FlexBox className="pre" m="6px" alignItems="center">
+          <FlexBox className="pre" m="6px" alignItems="center" justifyContent="end">
             <Typography fontSize="14px" color="text.muted" mr="4px">
               Delivered on:
             </Typography>
-            <Typography fontSize="14px">
+            <Typography fontSize="14px" fontWeight="600">
               {/* {format(new Date(), "dd MMM, yyyy")} */} {orderDetails1?.delivery_date ? orderDetails1?.delivery_date : orderDetails1?.order_status}
             </Typography>
           </FlexBox>
@@ -215,8 +215,8 @@ const OrderDetails = () => {
                 </Box>
               </FlexBox>
             
-              <FlexBox flex="160px" m="6px" alignItems="center">
-                <Button variant="text" color="primary" onClick={() => router.push(`/product/${item.id}?slug=${item.product_slug}`)}>
+              <FlexBox flex="160px" m="6px" alignItems="center" justifyContent="end">
+                <Button className="review-btn" variant="text" color="primary" onClick={() => router.push(`/product/${item.product_slug}`)}>
                   <Typography fontSize="14px">Write a Review</Typography>
                 </Button>
               </FlexBox>
