@@ -46,7 +46,8 @@ type Section10Props = {
 // ======================================================================
 
 
-const AllProducts: React.FC<Section10Props> = ({ title, subtitle, products }) => {
+const AllProducts: FC<Section10Props> = ({ title, subtitle, products }) => {
+    const { visibleSlides } = useVisibleSlide();
 
     return (
         <>
@@ -91,11 +92,19 @@ const AllProducts: React.FC<Section10Props> = ({ title, subtitle, products }) =>
                 <Paragraph>{subtitle}</Paragraph>
             </FlexBox>
 
-            <ProductsGrid>
+            {/*<ProductsGrid>
                 {products.map((product) => (
                     <ProductCard19 key={product.id} {...product} />
                 ))}
-            </ProductsGrid>
+            </ProductsGrid>*/}
+
+            <CarouselWrapper color="dark">
+                <Carousel totalSlides={products.length} visibleSlides={visibleSlides}>
+                    {products.map((product) => (
+                        <ProductCard19 {...product} />
+                    ))}
+                </Carousel>
+            </CarouselWrapper>
         </>
     );
 };
