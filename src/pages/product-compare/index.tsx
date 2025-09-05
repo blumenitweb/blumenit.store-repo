@@ -89,7 +89,7 @@ const productCompare = () => {
       );
       toast(`Added to cart`, {
         position: "top-right",
-        autoClose: 5000,
+        autoClose: 2000,
         hideProgressBar: true,
         closeOnClick: true,
         pauseOnHover: true,
@@ -201,7 +201,7 @@ const productCompare = () => {
                         src={item.thumbnail && item.thumbnail}
                         alt=""
                       />
-                      <Title className="ellipsis-4-lines" title={item.title && item.title}>{item.title && item.title}</Title>
+                      <Title className="ellipsis-4-lines compare-product-title" title={item.title && item.title}>{item.title && item.title}</Title>
                       <Price>AED: {item?.offer_discount_price && item?.offer_discount_price_type === "percentage" || item?.offer_discount_price && item?.offer_discount_price_type === "%" ? (item.price - (item.price * item.offer_discount_price) / 100).toFixed(2) : item?.offer_discount_price && item?.offer_discount_price_type === "flat" ? (item.price - item.offer_discount_price) : item.price?.toFixed(2)}</Price>
                       <DelPrice>
                         {(item?.offer_discount_price && item?.offer_discount_price_type === "percentage" || item?.offer_discount_price && item?.offer_discount_price_type === "%" ? (item.price - (item.price * item.offer_discount_price) / 100).toFixed(2) : item?.offer_discount_price && item?.offer_discount_price_type === "flat" ? (item.price - item.offer_discount_price) : item.price?.toFixed(2)) == item.price ? null : <del>Was {item.price} AED</del>}

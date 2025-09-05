@@ -103,7 +103,7 @@ const PCproductCard: React.FC<any> = ({
     );
     toast(`Added to wishlist`, {
       position: "top-right",
-      autoClose: 5000,
+      autoClose: 2000,
       hideProgressBar: true,
       closeOnClick: true,
       pauseOnHover: true,
@@ -118,7 +118,7 @@ const PCproductCard: React.FC<any> = ({
     );
     toast(`Added to compare`, {
       position: "top-right",
-      autoClose: 5000,
+      autoClose: 2000,
       hideProgressBar: true,
       closeOnClick: true,
       pauseOnHover: true,
