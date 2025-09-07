@@ -56,13 +56,7 @@ const MoreDetailsPage = ({ title, products, slug }: MoreDetailsPageProps) => {
                 {/* ✅ Back to Home Page option */}
                 <Link href={`/#${slug}`} passHref>
                     <a
-                        style={{
-                            fontSize: "14px",
-                            color: "#0070f3",
-                            textDecoration: "underline",
-                            cursor: "pointer",
-                            fontFamily: "montserrat",
-                        }}
+                        className="see-more-btn"
                     >
                         Back to {title} Section
                     </a>

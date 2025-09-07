@@ -282,6 +282,9 @@ a:hover.footer-text {
   display: block;
   margin-top: 5px;
 }
+.see-more-btn:hover {
+  text-decoration: underline;
+}
 
 @media screen and (max-width: 767px) {
     .feature-box {
