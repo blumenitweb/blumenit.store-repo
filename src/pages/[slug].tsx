@@ -371,12 +371,57 @@ const DynamicPage = ({ type, data, count }: PageProps) => {
 
 DynamicPage.layout = NavbarLayout;
 
+
+
 export const getServerSideProps: GetServerSideProps = async (context) => {
     const slug = context.params?.slug as string;
     const rawPage = context.query.page;
     const page = rawPage ? Number(rawPage) : 1;
 
-    // Redirect to clean URL if page=1 is explicitly in URL
+
+    // 🔹 Check for old category redirect
+    const { id, type } = context.query;
+
+    if (slug === "category" && id && type === "cate") {
+        try {
+            const mappingRes = await fetch(
+                `${process.env.NEXT_PUBLIC_MAPPING_BASE_URL}/old_category_mapping.json`
+            );
+            const mapping = await mappingRes.json();
+
+            // Build current path WITHOUT domain
+            const currentPath = `/category?id=${id}&type=${type}&page=${page}`;
+
+            // Normalize keys in mapping (strip domain)
+            let redirectUrl: string | null = null;
+            for (const [key, value] of Object.entries(mapping)) {
+                const urlObj = new URL(key);
+                if (urlObj.pathname + urlObj.search === currentPath) {
+                    const dest = new URL(value);
+                    redirectUrl = dest.pathname + dest.search;
+                    break;
+                }
+            }
+
+            if (redirectUrl) {
+                console.log(`Redirecting old → ${currentPath} → ${redirectUrl}`);
+                return {
+                    redirect: {
+                        destination: redirectUrl,
+                        permanent: true,
+                    },
+                };
+            } else {
+                console.warn(`No mapping found for ${currentPath}`);
+                return { notFound: true };
+            }
+        } catch (err) {
+            console.error("Mapping fetch failed:", err);
+            return { notFound: true };
+        }
+    }
+
+    // 🔹 Redirect to clean URL if page=1
     if (rawPage === "1") {
         return {
             redirect: {
