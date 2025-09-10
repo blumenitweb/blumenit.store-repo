@@ -26,6 +26,8 @@ import ProductFilterCardCat from "@component/products/ProductFilterCardCat";
 import useWindowSize from "@hook/useWindowSize";
 import { useDispatch, useSelector } from "react-redux";
 import { APP_URL, API_BASE_URL } from "./api/hello";
+import fs from "fs";
+import path from "path"
 
 import {
     setFilteredProducts,
@@ -378,26 +380,27 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
     const rawPage = context.query.page;
     const page = rawPage ? Number(rawPage) : 1;
 
-
-    // 🔹 Check for old category redirect
     const { id, type } = context.query;
 
+
+    // 🔹 Check for old category redirect
     if (slug === "category" && id && type === "cate") {
         try {
-            const mappingRes = await fetch(
-                `${process.env.NEXT_PUBLIC_MAPPING_BASE_URL}/old_category_mapping.json`
+            const filePath = path.join(
+                process.cwd(),
+                "public",
+                "old_category_mapping.json"
             );
-            const mapping = await mappingRes.json();
+            const fileContents = fs.readFileSync(filePath, "utf-8");
+            const mapping = JSON.parse(fileContents);
 
-            // Build current path WITHOUT domain
             const currentPath = `/category?id=${id}&type=${type}&page=${page}`;
 
-            // Normalize keys in mapping (strip domain)
             let redirectUrl: string | null = null;
             for (const [key, value] of Object.entries(mapping)) {
                 const urlObj = new URL(key);
                 if (urlObj.pathname + urlObj.search === currentPath) {
-                    const dest = new URL(value);
+                    const dest = new URL(value as string);
                     redirectUrl = dest.pathname + dest.search;
                     break;
                 }
@@ -416,7 +419,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
                 return { notFound: true };
             }
         } catch (err) {
-            console.error("Mapping fetch failed:", err);
+            console.error("Mapping file read failed:", err);
             return { notFound: true };
         }
     }
