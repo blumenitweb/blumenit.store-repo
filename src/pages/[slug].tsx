@@ -384,19 +384,16 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 
 
     // 🔹 Check for old category redirect
-    if (slug === "category" && id && type === "cate") {
+    if (slug === "category" && id && type) {
         try {
-            const filePath = path.join(
-                process.cwd(),
-                "public",
-                "old_category_mapping.json"
-            );
+            const filePath = path.join(process.cwd(), "public", "old_category_mapping.json");
             const fileContents = fs.readFileSync(filePath, "utf-8");
             const mapping = JSON.parse(fileContents);
 
+            // Construct current path relative to host
             const currentPath = `/category?id=${id}&type=${type}&page=${page}`;
-
             let redirectUrl: string | null = null;
+
             for (const [key, value] of Object.entries(mapping)) {
                 const urlObj = new URL(key);
                 if (urlObj.pathname + urlObj.search === currentPath) {
