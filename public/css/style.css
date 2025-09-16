@@ -286,6 +286,18 @@ a:hover.footer-text {
   text-decoration: underline;
 }
 
+.footer-text {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    justify-content: center;
+    color: #fff;
+}
+.footer-icon img {
+    width: 33px;
+    height: 33px;
+}
+
 @media screen and (max-width: 767px) {
     .feature-box {
         width: 50%;
