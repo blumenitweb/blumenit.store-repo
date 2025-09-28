@@ -33,9 +33,9 @@ cursor: pointer;
 
 
 `
-export const Price = styled.h1`
+export const Price = styled.h3`
 color: #E9590F;
-font-size: 22px ;
+font-size: 18px ;
 text-align: center;
 font-weight:bold;
 
@@ -90,7 +90,6 @@ export const Title = styled.h3`
 font-size: 14px;
 font-weight:bold;
  text-align: center;
- height: 70px;
 `
 export const Review = styled.p`
     line-height: 1;

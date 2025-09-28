@@ -58,7 +58,7 @@ const Topbar: FC = () => {
             Need Help?
           </NavLink>*/}
 
-          <Menu
+          {/*<Menu
             direction="right"
             handler={
               <FlexBox
@@ -84,7 +84,7 @@ const Topbar: FC = () => {
                 <Small fontWeight="600">{item.title}</Small>
               </MenuItem>
             ))}
-          </Menu>
+          </Menu>*/}
 
           <Menu
             direction="right"
@@ -96,7 +96,7 @@ const Topbar: FC = () => {
               >
                 <Image src={currency.imgUrl} alt={currency.title} />
                 <Small fontWeight="600">{currency.title}</Small>
-                <Icon size="1rem">chevron-down</Icon>
+                {/*<Icon size="1rem">chevron-down</Icon>*/}
               </FlexBox>
             }
           >
@@ -124,7 +124,7 @@ const languageList = [
 ];
 
 const currencyList = [
-  { title: "USD", imgUrl: "/assets/images/flags/usa.png" },
+  /*{ title: "USD", imgUrl: "/assets/images/flags/usa.png" },*/
   { title: "AED", imgUrl: "/assets/images/flags/aed.png" },
   // { title: "BDT", imgUrl: "/assets/images/flags/bd.png" },
   // { title: "INR", imgUrl: "/assets/images/flags/in.png" },

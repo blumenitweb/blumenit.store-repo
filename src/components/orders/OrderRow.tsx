@@ -43,13 +43,8 @@ const OrderRow: React.FC<any> = ({ item }) => {
     <Link href={`/orders/${item.id}?id=${item.id}`}>
       <TableRow as="a" href={`/orders/${item.id}?id=${item.id}`} my="1rem" padding="6px 18px">
         <H5 m="6px" textAlign="left">
-          {item.id}
+          {item.order_id}
         </H5>
-        <Box m="6px">
-          
-            {item?.order_status==="PICKED-UP" ?(<Chip p="0.25rem 1rem" bg="#F0F2A4"> <Small color="#848804">{item.order_status}</Small></Chip>) : (<Chip p="0.25rem 1rem" bg={`${getColor(item.order_status)}.light`}><Small color={`${getColor(item.order_status)}.main`}>{item.order_status}</Small></Chip>)}
-          
-        </Box>
         <Typography className="flex-grow pre" m="6px" textAlign="left">
           {/* {format(new Date(item.order_date), "DD-MM-YYYY")} */}
           {item.order_date}
@@ -57,6 +52,9 @@ const OrderRow: React.FC<any> = ({ item }) => {
         <Typography m="6px" textAlign="left">
           AED {item.total_price.toFixed(2)}
         </Typography>
+        <Box m="6px">
+            {item?.order_status==="PICKED-UP" ?(<Chip p="0.25rem 1rem" bg="#F0F2A4"> <Small color="#848804">{item.order_status}</Small></Chip>) : (<Chip p="0.25rem 1rem" bg={`${getColor(item.order_status)}.light`}><Small color={`${getColor(item.order_status)}.main`}>{item.order_status}</Small></Chip>)}
+        </Box>
 
         <Hidden flex="0 0 0 !important" down={769}>
           <Typography textAlign="center" color="text.muted">

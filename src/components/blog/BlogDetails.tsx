@@ -24,7 +24,7 @@ const BlogDetails: React.FC<any> = (blogDetail) => {
         <Box flex="1 1 0" minWidth="0px">
           <Grid container spacing={6}>
             <Grid item lg={7} xl={8.4} sm={12} xs={12}>
-              <Card pb={3}>
+              <Card pb={3} className="blog-details">
                 <Typography mt="10px">
                   <img
                     width="100%"
@@ -116,12 +116,12 @@ const BlogDetails: React.FC<any> = (blogDetail) => {
                     {blogDetails?.popular_blog?.map((item: any) => (
                       <>
                         <FlexBox mt={3}>
-                          <img
+                          {/*<img
                             width="30%"
                             height="100px"
                             src={item?.thumbnail}
                             alt=""
-                          />
+                          />*/}
 
                           <H5 ml={2} color="#000000">
                             {item?.title}
