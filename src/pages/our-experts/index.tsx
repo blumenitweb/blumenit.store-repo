@@ -16,17 +16,18 @@ import {
     Stack,
     IconButton,
 } from "@mui/material";
+import Image from "@component/Image";
 
 
 // Placeholder image URLs (replace with real ones later)
 const expertImages = {
-    arman: "https://via.placeholder.com/300x300?text=Arman",
-    mahtab: "https://via.placeholder.com/300x300?text=Mahtab",
-    tariq: "https://via.placeholder.com/300x300?text=Tariq",
-    osman: "https://via.placeholder.com/300x300?text=Osman",
-    tamarah: "https://via.placeholder.com/300x300?text=Tamarah",
-    ahmed: "https://via.placeholder.com/300x300?text=Ahmed",
-    aqib: "https://via.placeholder.com/300x300?text=Aqib",
+    arman: "/assets/images/experts/1.jpg",
+    mahtab: "/assets/images/experts/1.jpg",
+    tariq: "/assets/images/experts/1.jpg",
+    osman: "/assets/images/experts/1.jpg",
+    tamarah: "/assets/images/experts/2.jpg",
+    ahmed: "/assets/images/experts/1.jpg",
+    aqib: "/assets/images/experts/1.jpg",
 };
 
 // Expert Data
@@ -55,14 +56,14 @@ const experts = [
         whatsapp: "+971 56 664 4965",
         href: "/our-experts/tariq-networking-gaming-specialist",
     },
-    {
+    /*{
         id: "osman",
         name: "Mr. Osman",
         title: "Server, Storage & Cooling Expert",
         desc: "Dell PowerEdge, ASUS servers, data storage solutions, cooling systems, and also supports networking and export logistics.",
         whatsapp: "+971 50 846 3523",
         href: "/our-experts/osman-server-cooling-networking-specialist",
-    },
+    },*/
     {
         id: "tamarah",
         name: "Ms. Tamarah",
@@ -70,6 +71,14 @@ const experts = [
         desc: "Your go-to for sales, export logistics, client support, plus expert advice on CPUs, motherboards, and gaming monitors.",
         whatsapp: "+880 1722-053170",
         href: "/our-experts/tamarah-customer-service-export-support",
+    },
+    {
+        id: "ahmed",
+        name: "Mr. Ahmed",
+        title: "Laptop & Workstation Expert",
+        desc: "Specializes in business laptops, gaming laptops, office workstations, servers, and data storage solutions across Dubai, Abu Dhabi, and Sharjah.",
+        whatsapp: "+971 54 724 4972",
+        href: "/our-experts/ahmed-laptop-workstation-expert", // ✅ Correct href
     },
     {
         id: "aqib",
@@ -83,10 +92,10 @@ const experts = [
 
 const About = () => {
     return (
-        <Container maxWidth="lg" sx={{ py: 4 }}>
-            <Typography variant="h1" component="h1" gutterBottom className="">
+        <Container>
+            <h1 className="our-experts-title">
                 Meet Our Experts – Gaming PC, Server & Export Specialists in Dubai, Sharjah, Abu Dhabi UAE
-            </Typography>
+            </h1>
 
             <Typography paragraph>
                 At <strong>BlumenIT Dubai</strong>, our strength lies in our people. Our team of{" "}
@@ -114,9 +123,9 @@ const About = () => {
 
             <Divider sx={{ my: 4 }} />
 
-            <Typography variant="h2" component="h2" gutterBottom>
+            <h2 className="our-experts-title">
                 Our Specialists
-            </Typography>
+            </h2>
 
             <Grid container spacing={3}>
                 {experts.map((expert, index) => (
@@ -162,7 +171,7 @@ const About = () => {
                                     {expert.desc}
                                 </Typography>
                                 <Typography variant="body2" sx={{ mt: 1 }}>
-                                    <strong>Speak with {expert.name.split(" ")[1]}</strong> —{" "}
+
                                     <Link
                                         href={`https://wa.me/${expert.whatsapp.replace(/\D/g, "")}`}
                                         target="_blank"
@@ -185,11 +194,11 @@ const About = () => {
 
             <Divider sx={{ my: 4 }} />
 
-            <Typography variant="h2" component="h2" align="center" gutterBottom>
+            <h2 className="our-experts-title">
                 Featured Categories We Support
-            </Typography>
+            </h2>
 
-            <Typography variant="body1" color="text.secondary" align="center" paragraph sx={{ mb: 4 }}>
+            <Typography variant="body1" color="text.secondary" align="left" paragraph sx={{ mb: 4 }}>
                 Comprehensive technology solutions from gaming PCs to enterprise servers, delivered with expert guidance and support across Dubai, Sharjah, and Abu Dhabi.
             </Typography>
 
@@ -229,9 +238,13 @@ const About = () => {
                                 mb: 2,
                             }}
                         >
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="white" viewBox="0 0 24 24">
-                                <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-2 14H6v-6h12v6zm0-8H6V6h12v4z"/>
-                            </svg>
+                            <Image
+                                src={`/assets/images/experts/knob.svg`}
+                                alt=""
+                                width={40}
+                                height={40}
+                                style={{ width: "100%", height: "auto", display: "block", padding: "12px" }}
+                            />
                         </Box>
                         <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
                             Gaming Desktop Computers
@@ -276,9 +289,13 @@ const About = () => {
                                 mb: 2,
                             }}
                         >
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="white" viewBox="0 0 24 24">
-                                <path d="M17 13h-2v-2h2v2zm0-4h-2V7h2v2zm0-4h-2V3h2v2zM13 13h-2v-2h2v2zm0-4h-2V7h2v2zm0-4h-2V3h2v2zM9 13H7v-2h2v2zm0-4H7V7h2v2zm0-4H7V3h2v2zM19 15H5v-2h14v2z"/>
-                            </svg>
+                            <Image
+                                src={`/assets/images/experts/cpu-tower.svg`}
+                                alt=""
+                                width={40}
+                                height={40}
+                                style={{ width: "100%", height: "auto", display: "block", padding: "12px" }}
+                            />
                         </Box>
                         <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
                             Latest AMD Ryzen CPUs
@@ -323,9 +340,13 @@ const About = () => {
                                 mb: 2,
                             }}
                         >
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="white" viewBox="0 0 24 24">
-                                <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/>
-                            </svg>
+                            <Image
+                                src={`/assets/images/experts/technology.svg`}
+                                alt=""
+                                width={40}
+                                height={40}
+                                style={{ width: "100%", height: "auto", display: "block", padding: "12px" }}
+                            />
                         </Box>
                         <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
                             Intel Core & Catering PCs
@@ -370,9 +391,13 @@ const About = () => {
                                 mb: 2,
                             }}
                         >
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="white" viewBox="0 0 24 24">
-                                <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/>
-                            </svg>
+                            <Image
+                                src={`/assets/images/experts/gaming.svg`}
+                                alt=""
+                                width={40}
+                                height={40}
+                                style={{ width: "100%", height: "auto", display: "block", padding: "12px" }}
+                            />
                         </Box>
                         <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
                             Gaming Workstations (Intel)
@@ -418,9 +443,13 @@ const About = () => {
                                 mb: 2,
                             }}
                         >
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="white" viewBox="0 0 24 24">
-                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
-                            </svg>
+                            <Image
+                                src={`/assets/images/experts/motherboard.svg`}
+                                alt=""
+                                width={40}
+                                height={40}
+                                style={{ width: "100%", height: "auto", display: "block", padding: "12px" }}
+                            />
                         </Box>
                         <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
                             Gaming Motherboards
@@ -465,9 +494,13 @@ const About = () => {
                                 mb: 2,
                             }}
                         >
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="white" viewBox="0 0 24 24">
-                                <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7v2c0 .55-.45 1-1 1H5c-.55 0-1-.45-1-1v-2h7V12h2v-.01z"/>
-                            </svg>
+                            <Image
+                                src={`/assets/images/experts/game-controller.svg`}
+                                alt=""
+                                width={40}
+                                height={40}
+                                style={{ width: "100%", height: "auto", display: "block", padding: "12px" }}
+                            />
                         </Box>
                         <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
                             Central Gaming Hardware
@@ -512,9 +545,13 @@ const About = () => {
                                 mb: 2,
                             }}
                         >
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="white" viewBox="0 0 24 24">
-                                <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/>
-                            </svg>
+                            <Image
+                                src={`/assets/images/experts/computer-case.svg`}
+                                alt=""
+                                width={40}
+                                height={40}
+                                style={{ width: "100%", height: "auto", display: "block", padding: "12px" }}
+                            />
                         </Box>
                         <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
                             Gaming PC Cases & Cooling
@@ -559,9 +596,13 @@ const About = () => {
                                 mb: 2,
                             }}
                         >
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="white" viewBox="0 0 24 24">
-                                <path d="M13 7h-2v4H7v2h4v4h2v-4h4v-2h-4V7zm-1-5C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-2.67 0-5.2-1.12-7.07-3.01L12 21.12l7.07-3.01C17.2 20 14.67 21 12 21z"/>
-                            </svg>
+                            <Image
+                                src={`/assets/images/experts/support.svg`}
+                                alt=""
+                                width={40}
+                                height={40}
+                                style={{ width: "100%", height: "auto", display: "block", padding: "12px" }}
+                            />
                         </Box>
                         <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
                             Expert Technical Support

@@ -366,7 +366,7 @@ const ExpertDetailPage = ({ expert }: { expert: Expert }) => {
                                     <Box className="icon">{service.icon}</Box>
                                     <Box>
                                         <Typography variant="h5" dangerouslySetInnerHTML={{ __html: service.title }} />
-                                        <p>&nbsp;</p>
+
                                     </Box>
                                 </ServiceCard>
                             </Grid>
@@ -512,36 +512,7 @@ const ExpertDetailPage = ({ expert }: { expert: Expert }) => {
                             </Box>
                         </ContactInfoBox>
                     </Grid>
-                    <Grid item xs={12} sm={6} md={4}>
-                        <Box sx={{ display: "flex", flexDirection: "column", gap: 2, alignItems: "center" }}>
-                            <MuiLink
-                                href={expert.whatsappLink}
-                                target="_blank"
-                                rel="noopener"
-                                sx={{
-                                    bgcolor: "linear-gradient(135deg, #60A5FA 0%, #8B5CF6 100%)",
-                                    color: "#fff",
-                                    px: 4,
-                                    py: 1.5,
-                                    borderRadius: "8px",
-                                    textDecoration: "none",
-                                    fontWeight: "bold",
-                                    display: "flex",
-                                    alignItems: "center",
-                                    gap: 1,
-                                    "&:hover": {
-                                        bgcolor: "linear-gradient(135deg, #3B82F6 0%, #7C3AED 100%)",
-                                    },
-                                }}
-                            >
-                                <WhatsAppIcon size={16} />
-                                Speak with {expert.name.split(" ")[1]}
-                            </MuiLink>
-                            <Typography variant="caption" sx={{ color: "#ddd", mt: 1 }}>
-                                Usually responds within 30 minutes during business hours
-                            </Typography>
-                        </Box>
-                    </Grid>
+
                 </Grid>
             </GradientCTA>
         </>
