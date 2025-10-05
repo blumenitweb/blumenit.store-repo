@@ -28,12 +28,12 @@ const FooterV2: React.FC = () => {
 
     const parseRelatedLinks = (htmlString: string) => {
         if (!htmlString) return [];
-        const decoded = decodeHtml(htmlString); // decode &lt; &gt; → < >
-        const regex = /<a\s+href="([^"]+)"[^>]*>(.*?)<\/a>/g;
+        const decoded = decodeHtml(htmlString);
+        const regex = /<a\s+href=['"]([^'"]+)['"][^>]*>(.*?)<\/a>/g; // handle both quote types
         let match;
         const links: { href: string; text: string }[] = [];
         while ((match = regex.exec(decoded)) !== null) {
-            links.push({ href: match[1], text: match[2] });
+            links.push({ href: match[1].trim(), text: match[2].trim() });
         }
         return links;
     };
