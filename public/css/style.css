@@ -369,7 +369,7 @@ a:hover.footer-text {
   flex-direction: column;
   gap: 12px;
   flex-direction: column;
-  min-height: 220px;
+  min-height: 221px;
 }
 .service-card .icon {
   width: 50px;
@@ -394,6 +394,7 @@ a:hover.footer-text {
   margin-top: 0;
   letter-spacing: 0em;
   padding-top: 10px;
+  line-height: 24px;
 }
 .service-card p {
   font-size: 14px;
@@ -415,6 +416,13 @@ h2.our-experts-title {
   font-size: 21px;
   font-weight: 700;
 }
+.service-card.card-2 {
+  min-height: 180px;
+}
+.custom-testimonial {
+    justify-content: center;
+}
+
 
 
 .css-6mo23z-MuiCardMedia-root {
@@ -424,7 +432,6 @@ h2.our-experts-title {
   background-repeat: no-repeat;
   -webkit-background-position: center;
   background-position: center;
-  width: 200px;
   margin: 0 auto;
   /* object-fit: cover; */
   /* object-fit: cover; */

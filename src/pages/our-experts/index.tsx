@@ -21,13 +21,13 @@ import Image from "@component/Image";
 
 // Placeholder image URLs (replace with real ones later)
 const expertImages = {
-    arman: "/assets/images/experts/1.jpg",
-    mahtab: "/assets/images/experts/1.jpg",
-    tariq: "/assets/images/experts/1.jpg",
+    arman: "/assets/images/experts/arman.jpg",
+    mahtab: "/assets/images/experts/mahtab.jpg",
+    tariq: "/assets/images/experts/tariq.jpg",
     osman: "/assets/images/experts/1.jpg",
-    tamarah: "/assets/images/experts/2.jpg",
-    ahmed: "/assets/images/experts/1.jpg",
-    aqib: "/assets/images/experts/1.jpg",
+    tamarah: "/assets/images/experts/tamarah.jpg",
+    ahmed: "/assets/images/experts/ahmed.jpg",
+    aqib: "/assets/images/experts/aqib.jpg",
 };
 
 // Expert Data

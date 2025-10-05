@@ -185,11 +185,9 @@ const ExpertDetailPage = ({ expert }: { expert: Expert }) => {
 
     // === SERVICES FROM expert.content.specialties ===
     const services = expert.content.specialties.map((item, idx) => {
-        let icon = <ComputerIcon size={20} />;
-        if (item.includes("Cooling")) icon = <WaterDropIcon size={20} />;
-        else if (item.includes("Network") || item.includes("Secure")) icon = <PublicIcon size={20} />;
-        else if (item.includes("Server") || item.includes("Storage")) icon = <ComputerIcon size={20} />;
-        return { title: item, icon };
+        const iconIndex = (idx % 4) + 1; // 1, 2, 3, 4
+        const iconPath = `/assets/images/experts/ep-${iconIndex}.svg`;
+        return { title: item, icon: iconPath };
     });
 
     const testimonials = expert.content.testimonials
@@ -363,7 +361,15 @@ const ExpertDetailPage = ({ expert }: { expert: Expert }) => {
                         {services.slice(0, 4).map((service, index) => (
                             <Grid item xs={12} sm={6} md={3} key={index}>
                                 <ServiceCard className="service-card">
-                                    <Box className="icon">{service.icon}</Box>
+                                    <Box className="icon">
+                                        <img
+                                            src={service.icon}
+                                            alt=""
+                                            width={24}
+                                            height={24}
+                                            style={{ display: 'block' }}
+                                        />
+                                    </Box>
                                     <Box>
                                         <Typography variant="h5" dangerouslySetInnerHTML={{ __html: service.title }} />
 
@@ -387,7 +393,7 @@ const ExpertDetailPage = ({ expert }: { expert: Expert }) => {
                                     : "Notable Projects & Client Testimonials"}
                         </h2>
 
-                        <Grid container spacing={3} sx={{ mt: 3 }}>
+                        <Grid container spacing={3} sx={{ mt: 3 }} className="custom-testimonial">
                             {testimonials.map((t, index) => (
                                 <Grid item xs={12} md={6} key={index}>
                                     <TestimonialCard>
@@ -462,7 +468,7 @@ const ExpertDetailPage = ({ expert }: { expert: Expert }) => {
                             <Grid container spacing={3} sx={{ mt: 2 }}>
                                 {exportSupport.map((item, index) => (
                                     <Grid item xs={12} sm={6} md={4} key={index}>
-                                        <ServiceCard className="service-card">
+                                        <ServiceCard className="service-card card-2">
                                             <Box className="icon">
                                                 <PublicIcon size={20} />
                                             </Box>
