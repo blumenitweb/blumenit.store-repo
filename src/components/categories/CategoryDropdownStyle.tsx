@@ -17,7 +17,7 @@ export const StyledCategoryDropdown = styled.div<CategoryDropdownProps>`
   box-shadow: ${getTheme("shadows.regular")};
   transition: all 250ms ease-in-out;
   z-index: 1;
-  height:1350px;
+  height:100%;
   
   `
   
