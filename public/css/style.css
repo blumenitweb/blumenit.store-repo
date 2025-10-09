@@ -440,6 +440,25 @@ h2.our-experts-title {
   font-weight: 600;
 }
 
+
+.expert-box-area {
+  justify-content: center;
+  margin-bottom: 20px;
+}
+.expert-box-area .service-card.card-2 {
+  min-height: 150px;
+}
+
+.cta-section .title {
+  font-size: 24px;
+  margin-bottom: 0;
+}
+.cta-section .subtitle {
+  color: #000;
+  text-align: left;
+}
+
+
 @media screen and (max-width: 767px) {
     .feature-box {
         width: 50%;

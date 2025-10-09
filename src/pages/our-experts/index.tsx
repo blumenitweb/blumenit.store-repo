@@ -21,13 +21,13 @@ import Image from "@component/Image";
 
 // Placeholder image URLs (replace with real ones later)
 const expertImages = {
-    arman: "/assets/images/experts/arman.jpg",
-    mahtab: "/assets/images/experts/mahtab.jpg",
-    tariq: "/assets/images/experts/tariq.jpg",
-    osman: "/assets/images/experts/1.jpg",
-    tamarah: "/assets/images/experts/tamarah.jpg",
-    ahmed: "/assets/images/experts/ahmed.jpg",
-    aqib: "/assets/images/experts/aqib.jpg",
+    arman: "/assets/images/experts/arman_gaming_pc_expert_uae.jpg",
+    mahtab: "/assets/images/experts/mahtab_motherboard_expert_uae.jpg",
+    tariq: "/assets/images/experts/tariq_networking_specialist_dubai.jpg",
+    osman: "/assets/images/experts/osman_server_specialist_dubai.jpg",
+    tamarah: "/assets/images/experts/tamarah_logistic_expert.jpg",
+    ahmed: "/assets/images/experts/ahmed_laptop_specialist_dubai.jpg",
+    aqib: "/assets/images/experts/aqib_gaming_cooling_expert.jpg",
 };
 
 // Expert Data
@@ -39,6 +39,7 @@ const experts = [
         desc: "Expert in gaming PC builds, motherboards, GPUs, UPS systems, PC cases & cooling. Also handles export logistics across UAE and GCC.",
         whatsapp: "+971 54 743 9351",
         href: "/our-experts/arman-gaming-pc-specialist",
+        alt: "Mr. Arman - gaming pc expert uae",
     },
     {
         id: "mahtab",
@@ -47,6 +48,7 @@ const experts = [
         desc: "Specializes in AMD/Intel CPUs, motherboards, RAM, GPU setups, and business/gaming laptops for office & workstation needs.",
         whatsapp: "+971 54 463 5216",
         href: "/our-experts/mahtab-gaming-cpu-motherboard-laptop-specialist",
+        alt: "Mr Mahtab - motherboard expert uae",
     },
     {
         id: "tariq",
@@ -55,15 +57,17 @@ const experts = [
         desc: "Handles network infrastructure (routers, switches) and high-performance gaming PC builds with focus on performance and reliability.",
         whatsapp: "+971 56 664 4965",
         href: "/our-experts/tariq-networking-gaming-specialist",
+        alt: "Mr Tariq - Ahmed networking specialist dubai",
     },
-    /*{
+    {
         id: "osman",
         name: "Mr. Osman",
         title: "Server, Storage & Cooling Expert",
         desc: "Dell PowerEdge, ASUS servers, data storage solutions, cooling systems, and also supports networking and export logistics.",
         whatsapp: "+971 50 846 3523",
         href: "/our-experts/osman-server-cooling-networking-specialist",
-    },*/
+        alt: "Mr. Osman server specialist dubai",
+    },
     {
         id: "tamarah",
         name: "Ms. Tamarah",
@@ -71,6 +75,7 @@ const experts = [
         desc: "Your go-to for sales, export logistics, client support, plus expert advice on CPUs, motherboards, and gaming monitors.",
         whatsapp: "+880 1722-053170",
         href: "/our-experts/tamarah-customer-service-export-support",
+        alt: "Ms. Tamarah logistic expert",
     },
     {
         id: "ahmed",
@@ -78,7 +83,8 @@ const experts = [
         title: "Laptop & Workstation Expert",
         desc: "Specializes in business laptops, gaming laptops, office workstations, servers, and data storage solutions across Dubai, Abu Dhabi, and Sharjah.",
         whatsapp: "+971 54 724 4972",
-        href: "/our-experts/ahmed-laptop-workstation-expert", // ✅ Correct href
+        href: "/our-experts/ahmed-laptop-workstation-expert",
+        alt: "Mr. Ahmed laptop specialist dubai",
     },
     {
         id: "aqib",
@@ -87,6 +93,7 @@ const experts = [
         desc: "PC case expert (micro ATX, ASUS), cooling systems, plus networking, server setup, and export logistics support.",
         whatsapp: "+971 56 461 9807",
         href: "/our-experts/aqib-gaming-pc-cooling-specialist",
+        alt: "Mr. Aqib gaming cooling expert",
     },
 ];
 
@@ -145,9 +152,9 @@ const About = () => {
                         >
                             <CardMedia
                                 component="img"
-                                height="200"
+                                height="250"
                                 image={expertImages[expert.id]}
-                                alt={expert.name}
+                                alt={expert.alt}
                                 sx={{ objectFit: "cover" }}
                             />
                             <CardContent sx={{ flexGrow: 1, p: 2 }}>

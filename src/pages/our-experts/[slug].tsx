@@ -206,6 +206,16 @@ const ExpertDetailPage = ({ expert }: { expert: Expert }) => {
             "Mr. Arman recommends AMD CPUs with ASUS TUF cases for dust resistance, plus lower-style airflow for most UAE homes.",
     };
 
+    const expertImages = {
+        arman: "/assets/images/experts/arman_gaming_pc_expert_uae.jpg",
+        mahtab: "/assets/images/experts/mahtab_motherboard_expert_uae.jpg",
+        tariq: "/assets/images/experts/tariq_networking_specialist_dubai.jpg",
+        osman: "/assets/images/experts/osman_server_specialist_dubai.jpg",
+        tamarah: "/assets/images/experts/tamarah_logistic_expert.jpg",
+        ahmed: "/assets/images/experts/ahmed_laptop_specialist_dubai.jpg",
+        aqib: "/assets/images/experts/aqib_gaming_cooling_expert.jpg",
+    };
+
 
 
     // === FAQ & EXPORT SUPPORT ===
@@ -318,8 +328,8 @@ const ExpertDetailPage = ({ expert }: { expert: Expert }) => {
                                 }}
                             >
                                 <Image
-                                    src={`/assets/images/experts/${imageName}.jpg`}
-                                    alt={expert.name}
+                                    src={expertImages[imageName] || `/assets/images/experts/${imageName}.jpg`}
+                                    alt={expert.alt}
                                     width={400}
                                     height={200}
                                     style={{ width: "100%", height: "auto", display: "block" }}
@@ -365,8 +375,8 @@ const ExpertDetailPage = ({ expert }: { expert: Expert }) => {
                                         <img
                                             src={service.icon}
                                             alt=""
-                                            width={24}
-                                            height={24}
+                                            width={30}
+                                            height={30}
                                             style={{ display: 'block' }}
                                         />
                                     </Box>
@@ -465,7 +475,7 @@ const ExpertDetailPage = ({ expert }: { expert: Expert }) => {
                                 Mr. {expert.name.split(" ")[1]} assists with:
                             </Typography>
 
-                            <Grid container spacing={3} sx={{ mt: 2 }}>
+                            <Grid container spacing={3} sx={{ mt: 2 }} className="expert-box-area">
                                 {exportSupport.map((item, index) => (
                                     <Grid item xs={12} sm={6} md={4} key={index}>
                                         <ServiceCard className="service-card card-2">
@@ -486,17 +496,17 @@ const ExpertDetailPage = ({ expert }: { expert: Expert }) => {
 
             {/* CTA Section with Gradient */}
             <GradientCTA className="cta-section">
-                <Typography variant="body1">
+                <Typography variant="body1" className="title">
                     Speak with Mr. {expert.name.split(" ")[1]} about your gaming PC needs
                 </Typography>
 
-                <Grid container spacing={3} sx={{ mt: 3, justifyContent: "center" }}>
+                <Grid container spacing={3} sx={{ mt: 1, justifyContent: "center" }}>
                     <Grid item xs={12} sm={6} md={4}>
                         <ContactInfoBox>
                             <Box className="info-item">
                                 <PhoneIcon size={20} />
                                 <Box>
-                                    <Typography variant="caption" component="div">Call / WhatsApp</Typography>
+                                    <Typography variant="caption" component="div" className="subtitle">Call / WhatsApp</Typography>
                                     <MuiLink href={expert.whatsappLink} target="_blank" rel="noopener">
                                         {expert.whatsapp}
                                     </MuiLink>
@@ -505,14 +515,14 @@ const ExpertDetailPage = ({ expert }: { expert: Expert }) => {
                             <Box className="info-item">
                                 <EmailIcon size={20} />
                                 <Box>
-                                    <Typography variant="caption" component="div">Email</Typography>
+                                    <Typography variant="caption" component="div" className="subtitle">Email</Typography>
                                     <MuiLink href="mailto:arman@blumenit.com">arman@blumenit.com</MuiLink>
                                 </Box>
                             </Box>
                             <Box className="info-item">
                                 <LocationOnIcon size={20} />
                                 <Box>
-                                    <Typography variant="caption" component="div">Location</Typography>
+                                    <Typography variant="caption" component="div" className="subtitle">Location</Typography>
                                     <Typography variant="caption">Dubai, UAE - Serving all Emirates</Typography>
                                 </Box>
                             </Box>

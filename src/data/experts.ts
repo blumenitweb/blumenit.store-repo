@@ -8,6 +8,7 @@ export type Expert = {
     whatsappLink: string;
     meetText: string;
     titleSecond: string;
+    alt: string;
     content: {
         intro: string;
         specialties: string[];
@@ -29,6 +30,7 @@ export const experts: Expert[] = [
         whatsappLink: "https://wa.me/971547439351",
         meetText: "Your Gaming PC Specialist in Dubai UAE",
         titleSecond: "Gaming PCs, Custom Builds, and Expert Advice - Dubai UAE",
+        alt: "Mr. Arman - gaming pc expert uae",
         content: {
             intro: `With 9+ years of building award-winning gaming rigs across Dubai, Abu Dhabi, and Sharjah, Mr. Arman leads BlumenIT's high-performance PC division. As both a <strong>Gaming PC Specialist</strong> and <strong>Export Logistics Support</strong> expert, he's designed 3,200+ custom builds including <a href="/gaming-desktop-computers-dubai">Dubai's most powerful gaming desktops</a> and compact <a href="/micro-atx-pc-case-dubai">Micro-ATX systems</a> for UAE esports athletes. His dual expertise helps clients from <a href="/szr-it-supplier">Sheikh Zayed Road</a> offices to <a href="/deira-computer-market">Deira gaming cafes</a> optimize both performance and international shipping compliance.`,
             specialties: [
@@ -52,8 +54,9 @@ export const experts: Expert[] = [
             "Meet Mr. Mahtab, BlumenIT's Gaming PC, CPU/motherboard specialist in Dubai UAE. Expert in Intel i7/AMD Ryzen gaming PCs, business laptops, and workstation setups for offices across UAE.",
         whatsapp: "+971 54 463 5216",
         whatsappLink: "https://wa.me/971544635216",
-        meetText: "",
-        titleSecond: "",
+        meetText: "Your Gaming PC, CPU, Motherboard & Business Laptop Expert in Dubai UAE",
+        titleSecond: "Precision Builds for Gaming & Business - Dubai UAE",
+        alt: "Mr Mahtab - motherboard expert uae",
         content: {
             intro: `With 8+ years of experience optimizing performance for gaming and corporate clients, Mr. Mahtab is BlumenIT's go-to expert for <strong>high-performance CPU/motherboard configurations</strong> and <strong>business-grade laptops</strong> in Dubai, Abu Dhabi, and Sharjah. He's configured 2,500+ systems ranging from <a href="/intel-core-i7-gaming-pc">Intel Core i7 gaming rigs</a> for <a href="/computer-parts-al-quoz">Al Quoz</a> esports cafes to <a href="/hp-elitebook-dubai">HP EliteBook</a> fleets for <a href="/business-bay-computer-parts">Business Bay</a> offices. His dual expertise ensures seamless compatibility between components, whether for gaming or enterprise productivity.`,
             specialties: [
@@ -77,8 +80,9 @@ export const experts: Expert[] = [
             "Meet Ms. Tamarah from BlumenIT, your trusted Customer Service & Export Support Specialist in Dubai, UAE. Expert in sales, export logistics, gaming PCs, monitors, CPUs, and motherboards.",
         whatsapp: "+880 1722-053170",
         whatsappLink: "https://wa.me/8801722053170",
-        meetText: "",
-        titleSecond: "",
+        meetText: "Customer Service & Export Support Specialist in Dubai, Sharjah, Abu Dhabi UAE",
+        titleSecond: "Gaming PCs, Custom Builds, and Expert Advice - Dubai UAE",
+        alt: "Ms. Tamarah logistic expert",
         content: {
             intro: `Ms. Tamarah is the backbone of <strong>customer service and export support</strong> at BlumenIT, ensuring every client receives top-notch care from inquiry to delivery. With expertise spanning <strong>sales, export logistics, and client assistance</strong>, she also possesses advanced technical knowledge in <strong>Gaming PCs, monitors, CPU & motherboard setups</strong>. Her dedication helps customers build powerful systems with components like <a href="/gaming-ram">gaming RAM</a>, <a href="/curved-gaming-monitors-dubai">curved gaming monitors</a>, and <a href="/latest-amd-cpu">AMD Ryzen CPUs</a>. Tamarah serves clients across <a href="/szr-it-supplier">Dubai Sheikh Zayed Road</a>, <a href="/business-bay-computer-parts">Business Bay</a>, <a href="/computer-parts-bur-dubai">Bur Dubai</a>, <a href="/deira-computer-market">Deira</a>, <a href="/computer-parts-al-quoz">Al Quoz</a>, and <a href="/jlt-computer-store">JLT</a>.`,
             specialties: [
@@ -101,8 +105,9 @@ export const experts: Expert[] = [
             "Meet Mr Aqib, BlumenIT’s Gaming PC & Cooling Specialist in Dubai, UAE. Expert in PC builds, cooling setups, network solutions, servers, and export logistics for Qatar, Egypt, and more.",
         whatsapp: "+971 56 461 9807",
         whatsappLink: "https://wa.me/971564619807",
-        meetText: "",
-        titleSecond: "",
+        meetText: "Gaming PC Specialist, Cooling Specialist & PC Case Expert Specialist in UAE",
+        titleSecond: "Gaming PCs, Custom Builds, and Expert Advice - Dubai UAE",
+        alt: "Mr. Aqib gaming cooling expert",
         content: {
             intro: `Mr Aqib is one of BlumenIT’s most versatile computer experts, known for his deep knowledge in <strong>Gaming PC builds, cooling setups, and advanced PC case solutions</strong>. He also brings valuable experience in <strong>Networking & Office Setup</strong> (routers, switches, structured cabling) and <strong>Server & Data Storage solutions</strong> including <a href="/ups-salicru">UPS systems</a>, <a href="/gaming-pc-case-dubai">gaming PC cases</a>, and enterprise-level storage planning. Aqib serves clients across <a href="/szr-it-supplier">Dubai Sheikh Zayed Road</a>, <a href="/business-bay-computer-parts">Business Bay</a>, <a href="/computer-parts-bur-dubai">Bur Dubai</a>, <a href="/deira-computer-market">Deira</a>, <a href="/computer-parts-al-quoz">Al Quoz</a> and <a href="/jlt-computer-store">JLT</a>, delivering tailored IT solutions with a customer-first approach.`,
             specialties: [
@@ -126,8 +131,9 @@ export const experts: Expert[] = [
             "Meet Mr Ahmed, BlumenIT’s Laptop & Workstation Expert in Dubai, UAE. Specializing in business laptops, gaming PCs, servers, and data storage solutions. Serving Dubai, Abu Dhabi, Sharjah and offering export support to Turkey, Qatar, Egypt, and more.",
         whatsapp: "+971 54 724 4972",
         whatsappLink: "https://wa.me/971547244972",
-        meetText: "",
-        titleSecond: "",
+        meetText: "Laptop & Workstation Expert Specialist in Dubai, Abu Dhabi, Sharjah, UAE",
+        titleSecond: "Gaming PCs, Custom Builds, and Expert Advice - Dubai UAE",
+        alt: "Mr. Ahmed laptop specialist dubai",
         content: {
             intro: `Mr Ahmed is one of BlumenIT’s most trusted specialists, renowned for his expertise in <strong>business laptops, gaming laptops, and office workstation solutions</strong> across the UAE. With over a decade of experience, he delivers tailor-made computing solutions for individuals and companies, from power-packed <a href="/budget-gaming-laptops-dubai">budget gaming laptops</a> to high-end workstations for creative professionals. Ahmed also provides expert advice on server infrastructure, data storage setups, and power backup systems like <a href="/ups-salicru">Salicru UPS units</a> to ensure seamless business operations.`,
             specialties: [
@@ -151,8 +157,9 @@ export const experts: Expert[] = [
             "Mr. Osman designs enterprise server rooms, cooling solutions, and office networks in Dubai UAE. Dell/ASUS server expert with export logistics support to Qatar/Turkey/Sudan.",
         whatsapp: "+971 50 846 3523",
         whatsappLink: "https://wa.me/971508463523",
-        meetText: "",
-        titleSecond: "",
+        meetText: "Your Server & Data Storage, Cooling & Networking Expert in Dubai UAE",
+        titleSecond: "Enterprise Solutions for UAE's Harsh Climate",
+        alt: "Mr. Osman server specialist dubai",
         content: {
             intro: `With 10+ years of engineering mission-critical infrastructure, Mr. Osman leads BlumenIT's <strong>enterprise server & Data Storage</strong> and <strong>climate-control solutions</strong> for Dubai, Abu Dhabi, and Sharjah businesses. He's configured 400+ systems including <a href="/rack-vs-tower-servers-dubai">rack-mounted Dell PowerEdge servers</a> for <a href="/difc-computer-supplier">DIFC banks</a>, <a href="/ups-salicru">Salicru UPS</a> protected data centers, and <a href="/gaming-pc-case-dubai">liquid-cooled gaming PCs</a> for <a href="/computer-parts-al-quoz">Al Quoz</a> esports arenas. His export logistics expertise ensures seamless hardware shipments to Turkey, Qatar, and Sudan.`,
             specialties: [
@@ -176,8 +183,9 @@ export const experts: Expert[] = [
             "Mr. Tariq Ahmed designs secure office networks and high-performance gaming PCs in Dubai UAE. Expert in Cisco switches, WiFi 6 setups, and RTX gaming rigs for homes/businesses.",
         whatsapp: "+971 56 664 4965",
         whatsappLink: "https://wa.me/971566644965",
-        meetText: "",
-        titleSecond: "",
+        meetText: "Your Networking & Gaming PC Expert in Dubai UAE",
+        titleSecond: "Secure Networks & Gaming Rigs - Dubai UAE Solutions",
+        alt: "Mr Tariq - Ahmed networking specialist dubai",
         content: {
             intro: `With 7+ years of designing enterprise networks and gaming systems across Dubai, Abu Dhabi, and Sharjah, Mr. Tariq Ahmed uniquely bridges <strong>corporate IT infrastructure</strong> and <strong>high-performance gaming builds</strong>. He's deployed 80+ secure networks for <a href="/business-bay-computer-parts">Business Bay</a> and <a href="/jlt-computer-store">Jumeirah Lake Towers (JLT)</a> offices using <a href="/cisco-poe-switch">Cisco PoE switches</a>, while also building <a href="/gpu/asus-tuf-rtx4080-16g-gaming-dubai">RTX 4080 gaming PCs</a> for <a href="/computer-parts-al-quoz">Al Quoz</a> esports centers. His dual expertise ensures optimal performance whether for mission-critical servers or latency-sensitive gaming.`,
             specialties: [
