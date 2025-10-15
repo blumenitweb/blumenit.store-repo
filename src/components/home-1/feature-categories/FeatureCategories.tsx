@@ -44,7 +44,7 @@ const FeatureCategories: React.FC<any> = (data) => {
       <Grid container width="100%" spacing={6}>
         {data.data.map((item) => (
           <Grid item lg={1.5} md={2.39} sm={4} xs={4} key={id.toString()}>
-            <Link href={`/category/${slug}?&page=1`}>
+              <Link href={`/${item.slug}`}>
               <a>
                 <Card
                   display="block"
