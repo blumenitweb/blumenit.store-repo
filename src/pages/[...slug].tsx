@@ -103,7 +103,7 @@ const DynamicMultiSlugPage = ({ type, data, count, page }: PageProps) => {
     return (
         <div>
             <Head>
-                <title>{data?.meta_title || data?.details?.title}</title>
+                <title>{data?.meta_title || data?.details?.meta_title}</title>
                 <meta
                     name="title"
                     content={data?.meta_title || data?.details?.meta_title || data?.title || data?.details?.title || ""}
