@@ -506,34 +506,241 @@ const ExpertDetailPage = ({ expert }: { expert: Expert }) => {
                                 {expert.name} assists with:
                             </Typography>
 
-                            <Grid container spacing={3} sx={{ mt: 2 }} className="expert-box-area">
-                                {exportSupport.map((item, index) => {
-                                    let staticTitle = "Export Support";
-                                    if (expert.name.includes("Tariq")) {
-                                        staticTitle = "Pro Tip";
-                                    } else if (expert.name.includes("Mahtab")) {
-                                        staticTitle = "Laptop Tip";
-                                    } else if (expert.name.includes("Osman")) {
-                                        staticTitle = "Export Tip";
-                                    }
-
+                            {/* === STATIC EXPORT SUPPORT / TIP SECTION === */}
+                            {(() => {
+                                if (expert.name.includes("Arman")) {
                                     return (
-                                        <Grid item xs={12} sm={6} md={4} key={index}>
-                                            <ServiceCard className="service-card card-2">
-                                                <Box className="icon">
-                                                    <PublicIcon size={20} />
-                                                </Box>
-                                                <Box>
-                                                    <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
-                                                        {staticTitle}
-                                                    </Typography>
-                                                    <Typography variant="body2" dangerouslySetInnerHTML={{ __html: item.desc }} />
-                                                </Box>
-                                            </ServiceCard>
+                                        <Grid container spacing={3} sx={{ mt: 2 }} className="expert-box-area">
+                                            <Grid item xs={12} sm={6} md={4}>
+                                                <ServiceCard className="service-card card-2">
+                                                    <Box className="icon">
+                                                        <PublicIcon size={20} />
+                                                    </Box>
+                                                    <Box>
+                                                        <Typography variant="body2" component="div">
+                                                            - Gaming PC shipments to{" "}
+                                                            <MuiLink href="/qatar-gaming-components" color="inherit" underline="hover">
+                                                                Qatar
+                                                            </MuiLink>{" "}
+                                                            and{" "}
+                                                            <MuiLink href="/egypt-computer-wholesale" color="inherit" underline="hover">
+                                                                Egypt
+                                                            </MuiLink>
+                                                            <br />
+                                                            -{" "}
+                                                            <MuiLink href="/vga-card-nvidia-vs-amd" color="inherit" underline="hover">
+                                                                NVIDIA vs AMD GPU
+                                                            </MuiLink>{" "}
+                                                            selection for different voltage standards
+                                                            <br />
+                                                            - Documentation for{" "}
+                                                            <MuiLink href="/bahrain-it-distributor" color="inherit" underline="hover">
+                                                                Bahrain
+                                                            </MuiLink>{" "}
+                                                            and{" "}
+                                                            <MuiLink href="/nigeria-computer-exporter-uae" color="inherit" underline="hover">
+                                                                Nigeria
+                                                            </MuiLink>{" "}
+                                                            imports
+                                                        </Typography>
+                                                    </Box>
+                                                </ServiceCard>
+                                            </Grid>
                                         </Grid>
                                     );
-                                })}
-                            </Grid>
+                                }
+
+                                if (expert.name.includes("Mahtab")) {
+                                    return (
+                                        <Grid container spacing={3} sx={{ mt: 2 }} className="expert-box-area">
+                                            <Grid item xs={12} sm={6} md={4}>
+                                                <ServiceCard className="service-card card-2">
+                                                    <Box className="icon">
+                                                        <PublicIcon size={20} />
+                                                    </Box>
+                                                    <Box>
+                                                        <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
+                                                            Laptop Tip
+                                                        </Typography>
+                                                        <Typography variant="body2" component="div">
+                                                            For{" "}
+                                                            <MuiLink href="/computer-parts-bur-dubai" color="inherit" underline="hover">
+                                                                Bur Dubai
+                                                            </MuiLink>{" "}
+                                                            commuters, he recommends{" "}
+                                                            <MuiLink href="/lenovo-loq-dubai" color="inherit" underline="hover">
+                                                                Lenovo LOQ
+                                                            </MuiLink>{" "}
+                                                            with{" "}
+                                                            <MuiLink href="/samsung-990-pro-ssd" color="inherit" underline="hover">
+                                                                Gen4 SSDs
+                                                            </MuiLink>{" "}
+                                                            for durability against heat/sand.
+                                                        </Typography>
+                                                    </Box>
+                                                </ServiceCard>
+                                            </Grid>
+                                        </Grid>
+                                    );
+                                }
+
+                                if (expert.name.includes("Tariq")) {
+                                    return (
+                                        <Grid container spacing={3} sx={{ mt: 2 }} className="expert-box-area">
+                                            <Grid item xs={12} sm={6} md={4}>
+                                                <ServiceCard className="service-card card-2">
+                                                    <Box className="icon">
+                                                        <PublicIcon size={20} />
+                                                    </Box>
+                                                    <Box>
+                                                        <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
+                                                            Pro Tip
+                                                        </Typography>
+                                                        <Typography variant="body2" component="div">
+                                                            For{" "}
+                                                            <MuiLink href="/computer-parts-bur-dubai" color="inherit" underline="hover">
+                                                                Bur Dubai
+                                                            </MuiLink>{" "}
+                                                            offices, pair{" "}
+                                                            <MuiLink href="/hp-elitebook-dubai" color="inherit" underline="hover">
+                                                                HP EliteBooks
+                                                            </MuiLink>{" "}
+                                                            with{" "}
+                                                            <MuiLink href="/samsung-gen5-ssd" color="inherit" underline="hover">
+                                                                Gen5 SSDs
+                                                            </MuiLink>{" "}
+                                                            and VLAN-segmented{" "}
+                                                            <MuiLink href="/cisco-poe-switch" color="inherit" underline="hover">
+                                                                Cisco switches
+                                                            </MuiLink>
+                                                            .
+                                                        </Typography>
+                                                    </Box>
+                                                </ServiceCard>
+                                            </Grid>
+                                        </Grid>
+                                    );
+                                }
+
+                                if (expert.name.includes("Tamarah")) {
+                                    return (
+                                        <Grid container spacing={3} sx={{ mt: 2 }} className="expert-box-area">
+                                            <Grid item xs={12} sm={6} md={4}>
+                                                <ServiceCard className="service-card card-2">
+                                                    <Box className="icon">
+                                                        <PublicIcon size={20} />
+                                                    </Box>
+                                                    <Box>
+                                                        <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
+                                                            Global Export Logistics
+                                                        </Typography>
+                                                        <Typography variant="body2" component="div">
+                                                            Ms. Tamarah also manages logistics for exports to{" "}
+                                                            <MuiLink href="/ukraine-computer-supplier" color="inherit" underline="hover">
+                                                                Ukraine
+                                                            </MuiLink>
+                                                            ,{" "}
+                                                            <MuiLink href="/sudan-tech-distributor" color="inherit" underline="hover">
+                                                                Sudan
+                                                            </MuiLink>
+                                                            ,{" "}
+                                                            <MuiLink href="/belarus-tech-distributor" color="inherit" underline="hover">
+                                                                Belarus
+                                                            </MuiLink>
+                                                            , and{" "}
+                                                            <MuiLink href="/turkey-computer-wholesale" color="inherit" underline="hover">
+                                                                Turkey
+                                                            </MuiLink>
+                                                            , making BlumenIT a trusted name in both local and global IT hardware supply.
+                                                        </Typography>
+                                                    </Box>
+                                                </ServiceCard>
+                                            </Grid>
+                                        </Grid>
+                                    );
+                                }
+
+                                if (expert.name.includes("Ahmed")) {
+                                    return (
+                                        <Grid container spacing={3} sx={{ mt: 2 }} className="expert-box-area">
+                                            <Grid item xs={12} sm={6} md={4}>
+                                                <ServiceCard className="service-card card-2">
+                                                    <Box className="icon">
+                                                        <PublicIcon size={20} />
+                                                    </Box>
+                                                    <Box>
+                                                        <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
+                                                            Expert Workstation & Server Builds
+                                                        </Typography>
+                                                        <Typography component="ul" sx={{ pl: 2, m: 0, color: "#333", fontSize: "0.875rem" }}>
+                                                            <li>Custom Gaming PC builds for designers and gamers</li>
+                                                            <li>Server & NAS deployment with Dell PowerEdge and ASUS servers</li>
+                                                            <li>Workstation setups for CAD, 3D modeling, and video editing</li>
+                                                            <li>
+                                                                Expert in{" "}
+                                                                <MuiLink href="/ram-ddr4-vs-ddr5" color="inherit" underline="hover">
+                                                                    DDR4 vs DDR5 RAM
+                                                                </MuiLink>{" "}
+                                                                upgrades and compatibility
+                                                            </li>
+                                                            <li>
+                                                                Consulting on{" "}
+                                                                <MuiLink href="/rack-vs-tower-servers-dubai" color="inherit" underline="hover">
+                                                                    rack vs tower servers
+                                                                </MuiLink>{" "}
+                                                                for offices
+                                                            </li>
+                                                        </Typography>
+                                                    </Box>
+                                                </ServiceCard>
+                                            </Grid>
+                                        </Grid>
+                                    );
+                                }
+
+                                if (expert.name.includes("Aqib")) {
+                                    return (
+                                        <Grid container spacing={3} sx={{ mt: 2 }} className="expert-box-area">
+                                            <Grid item xs={12} sm={6} md={4}>
+                                                <ServiceCard className="service-card card-2">
+                                                    <Box className="icon">
+                                                        <PublicIcon size={20} />
+                                                    </Box>
+                                                    <Box>
+                                                        <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
+                                                            Global Export Support
+                                                        </Typography>
+                                                        <Typography variant="body2" component="div">
+                                                            Mr Aqib also supports global exports to{" "}
+                                                            <MuiLink href="/qatar-gaming-components" color="inherit" underline="hover">
+                                                                Qatar
+                                                            </MuiLink>
+                                                            ,{" "}
+                                                            <MuiLink href="/egypt-computer-wholesale" color="inherit" underline="hover">
+                                                                Egypt
+                                                            </MuiLink>
+                                                            ,{" "}
+                                                            <MuiLink href="/nigeria-computer-exporter-uae" color="inherit" underline="hover">
+                                                                Nigeria
+                                                            </MuiLink>
+                                                            ,{" "}
+                                                            <MuiLink href="/bahrain-it-distributor" color="inherit" underline="hover">
+                                                                Bahrain
+                                                            </MuiLink>
+                                                            , and{" "}
+                                                            <MuiLink href="/ukraine-computer-supplier" color="inherit" underline="hover">
+                                                                Ukraine
+                                                            </MuiLink>
+                                                            , ensuring businesses get access to premium PC parts from Dubai with reliable logistics.
+                                                        </Typography>
+                                                    </Box>
+                                                </ServiceCard>
+                                            </Grid>
+                                        </Grid>
+                                    );
+                                }
+                                return null;
+                            })()}
                         </>
                     )}
                 </Container>
