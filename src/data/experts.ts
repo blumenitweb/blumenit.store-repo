@@ -196,7 +196,7 @@ export const experts: Expert[] = [
             ],
             testimonials: `"Mr. Tariq's <a href="/poe-network-switch">PoE network</a> handles our 4K security cameras AND <a href="/gaming-desktop-computers-dubai">gaming lounge PCs</a> flawlessly!" - Khalid, <a href="/deira-computer-market">Deira</a> hotel client<br><br>Recently configured a <a href="/wifi-range-extender-vs-mesh">WiFi 6 mesh system</a> for a <a href="/jlt-computer-store">JLT</a> smart home with integrated <a href="/alienware-gaming-laptops-dubai">Alienware gaming</a> stations.`,
             faq: `<strong>Q: "Business router or gaming router for Dubai apartments?"</strong><br>A: Mr. Tariq recommends: <a href="/asus-vs-msi-motherboard">ASUS gaming routers</a> with QoS for <a href="/szr-it-supplier">Sheikh Zayed Road</a> homes or offices needing both work-from-home stability and <a href="/gaming-ram">low-latency gaming</a>.<br><br><strong>Pro Tip:</strong> For <a href="/computer-parts-bur-dubai">Bur Dubai</a> offices, pair <a href="/hp-elitebook-dubai">HP EliteBooks</a> with <a href="/samsung-gen5-ssd">Gen5 SSDs</a> and VLAN-segmented <a href="/cisco-poe-switch">Cisco switches</a>.`,
-            cta: "Consult Mr. Tariq for networks or gaming PC builds.",
+            cta: "Consult Mr. Tariq Ahmed for networks or gaming PC builds.",
         },
     },
 ];

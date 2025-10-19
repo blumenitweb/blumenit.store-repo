@@ -458,6 +458,12 @@ h2.our-experts-title {
   text-align: left;
 }
 
+.common-para.expert-details a {
+  color: #f73f00;
+}
+.common-para.expert-details a:hover {
+  text-decoration: underline;
+}
 
 @media screen and (max-width: 767px) {
     .feature-box {
