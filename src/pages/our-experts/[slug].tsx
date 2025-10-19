@@ -183,6 +183,8 @@ const ExpertDetailPage = ({ expert }: { expert: Expert }) => {
 
     const theme = useTheme();
 
+    const breadcrumbText = `Home >> Our Experts >> ${expert.name.split(" ")[1]}`;
+
     // === SERVICES FROM expert.content.specialties ===
     const services = expert.content.specialties.map((item, idx) => {
         const iconIndex = (idx % 4) + 1; // 1, 2, 3, 4
@@ -236,6 +238,7 @@ const ExpertDetailPage = ({ expert }: { expert: Expert }) => {
     const imageName = expert.slug.split("-")[0];
     const email = `${imageName}@blumenit.com`;
 
+
     return (
         <>
             <Head>
@@ -243,6 +246,34 @@ const ExpertDetailPage = ({ expert }: { expert: Expert }) => {
                 <meta name="description" content={expert.metaDescription} />
                 <link rel="canonical" href={`https://www.blumenit.com/our-experts/${expert.slug}`} />
             </Head>
+
+            <Box
+                sx={{
+                    mb: 2,
+                    p: 1,
+                    "&::before": {
+                        content: '""',
+                        display: "block",
+                        width: "100%",
+                    },
+                    position: "relative",
+                    "& p": {
+                        margin: 0,
+                        fontSize: "14px",
+                        color: "#333",
+                        fontWeight: "bold",
+                    },
+                }}
+            >
+                <Typography variant="body2" component="p" sx={{ margin: 0, fontSize: "14px", fontWeight: "bold" }}>
+                    <MuiLink href="/" color="inherit" underline="hover">Home</MuiLink>
+                    {" >> "}
+                    <MuiLink href="/our-experts" color="inherit" underline="hover">Our Experts</MuiLink>
+                    {" >> "}
+                    {expert.name.startsWith("Ms.") ? "Ms. " : "Mr. "}
+                    {expert.name.split(" ")[1]}
+                </Typography>
+            </Box>
 
             {/* Hero Section */}
             <Box>
@@ -260,13 +291,13 @@ const ExpertDetailPage = ({ expert }: { expert: Expert }) => {
                                 }}
                             />
                             <h1 className="expert-main-title">
-                                Meet <span>{expert.name.split(" ")[1]}</span>
+                                Meet <span>{expert.name}</span>
                             </h1>
                             <h2 className="expert-sub-title">
                                 {expert.meetText.split(" | ")[0]}
                             </h2>
                             <p
-                                className="common-para"
+                                className="common-para expert-details"
                                 dangerouslySetInnerHTML={{ __html: expert.content.intro }}
                             ></p>
                             <Stack direction="row" spacing={2} sx={{ mt: 2 }}>
@@ -472,22 +503,36 @@ const ExpertDetailPage = ({ expert }: { expert: Expert }) => {
                         <>
                             <h2>Export Support</h2>
                             <Typography variant="body2" align="center" paragraph sx={{ color: "#666" }}>
-                                Mr. {expert.name.split(" ")[1]} assists with:
+                                {expert.name} assists with:
                             </Typography>
 
                             <Grid container spacing={3} sx={{ mt: 2 }} className="expert-box-area">
-                                {exportSupport.map((item, index) => (
-                                    <Grid item xs={12} sm={6} md={4} key={index}>
-                                        <ServiceCard className="service-card card-2">
-                                            <Box className="icon">
-                                                <PublicIcon size={20} />
-                                            </Box>
-                                            <Box>
-                                                <Typography variant="h5" dangerouslySetInnerHTML={{ __html: item.title }} />
-                                            </Box>
-                                        </ServiceCard>
-                                    </Grid>
-                                ))}
+                                {exportSupport.map((item, index) => {
+                                    let staticTitle = "Export Support";
+                                    if (expert.name.includes("Tariq")) {
+                                        staticTitle = "Pro Tip";
+                                    } else if (expert.name.includes("Mahtab")) {
+                                        staticTitle = "Laptop Tip";
+                                    } else if (expert.name.includes("Osman")) {
+                                        staticTitle = "Export Tip";
+                                    }
+
+                                    return (
+                                        <Grid item xs={12} sm={6} md={4} key={index}>
+                                            <ServiceCard className="service-card card-2">
+                                                <Box className="icon">
+                                                    <PublicIcon size={20} />
+                                                </Box>
+                                                <Box>
+                                                    <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
+                                                        {staticTitle}
+                                                    </Typography>
+                                                    <Typography variant="body2" dangerouslySetInnerHTML={{ __html: item.desc }} />
+                                                </Box>
+                                            </ServiceCard>
+                                        </Grid>
+                                    );
+                                })}
                             </Grid>
                         </>
                     )}
@@ -497,7 +542,7 @@ const ExpertDetailPage = ({ expert }: { expert: Expert }) => {
             {/* CTA Section with Gradient */}
             <GradientCTA className="cta-section">
                 <Typography variant="body1" className="title">
-                    Speak with Mr. {expert.name.split(" ")[1]} about your gaming PC needs
+                    {expert.content.cta}
                 </Typography>
 
                 <Grid container spacing={3} sx={{ mt: 1, justifyContent: "center" }}>
@@ -510,13 +555,6 @@ const ExpertDetailPage = ({ expert }: { expert: Expert }) => {
                                     <MuiLink href={expert.whatsappLink} target="_blank" rel="noopener">
                                         {expert.whatsapp}
                                     </MuiLink>
-                                </Box>
-                            </Box>
-                            <Box className="info-item">
-                                <EmailIcon size={20} />
-                                <Box>
-                                    <Typography variant="caption" component="div" className="subtitle">Email</Typography>
-                                    <MuiLink href="mailto:arman@blumenit.com">arman@blumenit.com</MuiLink>
                                 </Box>
                             </Box>
                             <Box className="info-item">

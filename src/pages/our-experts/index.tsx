@@ -150,13 +150,23 @@ const About = () => {
                                 },
                             }}
                         >
-                            <CardMedia
-                                component="img"
-                                height="250"
-                                image={expertImages[expert.id]}
-                                alt={expert.alt}
-                                sx={{ objectFit: "cover" }}
-                            />
+                            <Link href={expert.href} underline="none" color="inherit">
+                                <CardMedia
+                                    component="img"
+                                    height="250"
+                                    image={expertImages[expert.id]}
+                                    alt={expert.alt}
+                                    sx={{
+                                        objectFit: "cover",
+                                        cursor: "pointer",
+                                        transition: "opacity 0.2s ease-in-out",
+                                        "&:hover": {
+                                            opacity: 0.9,
+                                        },
+                                    }}
+                                />
+                            </Link>
+
                             <CardContent sx={{ flexGrow: 1, p: 2 }}>
                                 <Chip
                                     label={expert.title}
