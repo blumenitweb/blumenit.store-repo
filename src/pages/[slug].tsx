@@ -74,6 +74,12 @@ type CategoryType = {
             subtitle: string;
             icon: string;
             banner: string;
+            meta_title?: string;
+            meta_description?: string;
+            meta_keyword?: string | null;
+            used_keywords?: string | null;
+            details_1?: string;
+            details_2?: string;
         };
         product_list: any[];
         category_banner_data: any[];
@@ -139,7 +145,11 @@ const DynamicPage = ({ type, data, count }: PageProps) => {
     return (
         <div>
             <Head>
-                <title>{data.title}</title>
+                <title>{data.details?.meta_title}</title>
+                <meta
+                    name="title"
+                    content={data?.details?.meta_title || data?.title || ""}
+                />
                 <meta
                     name="description"
                     content={
