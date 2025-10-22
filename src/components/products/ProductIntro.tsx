@@ -94,7 +94,7 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
       );
       toast(`Added to cart`, {
         position: "top-right",
-        autoClose: 5000,
+        autoClose: 2000,
         hideProgressBar: true,
         closeOnClick: true,
         pauseOnHover: true,
@@ -130,7 +130,7 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
     );
     toast(`Added to wishlist`, {
       position: "top-right",
-      autoClose: 5000,
+      autoClose: 2000,
       hideProgressBar: true,
       closeOnClick: true,
       pauseOnHover: true,
@@ -143,7 +143,7 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
     dispatch(addToCompare(product?.id));
     toast(`Added to compare`, {
       position: "top-right",
-      autoClose: 5000,
+      autoClose: 2000,
       hideProgressBar: true,
       closeOnClick: true,
       pauseOnHover: true,
@@ -170,7 +170,26 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
     // { iconName: "instagram", url: "/" },
   ];
 
-  useEffect(() => {
+    const stockStatus = product?.availibility_upcoming_status
+        ? "UPCOMING"
+        : product?.availibility_pre_order_status
+            ? "Pre Order"
+            : product?.quantity > 0
+                ? "IN STOCK"
+                : "OUT OF STOCK";
+
+    const stockClass =
+        stockStatus === "IN STOCK" ? "in-stock" :
+            stockStatus === "OUT OF STOCK" ? "out-of-stock" :
+                "";
+
+
+    const isOutOfStock =
+        product?.availibility_upcoming_status ||
+        product?.quantity === null ||
+        product?.quantity === 0;
+
+    useEffect(() => {
     setAmount(1);
   }, [routerId]);
 
@@ -242,19 +261,10 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
                   <Customspan>SKU:</Customspan> {product?.sku}
                 </Typography>
                 <FlexBox justifyContent="flex-end">
-                  <CustomButton>
-                    <Small>
-                      {product?.availibility_upcoming_status
-                        ? "UPCOMING"
-                        : product?.availibility_pre_order_status
-                        ? "Pre Order"
-                        : product?.quantity > 0
-                        ? "IN STOCK"
-                        : "OUT OF STOCK"}
-                      {/* {product?.quantity > 0 ? "IN STOCK" : "OUT OF STOCK"} */}
-                    </Small>
-                  </CustomButton>
-                  {product?.offer_discount_price > 0 && (
+                    <CustomButton className={stockClass}>
+                        <Small>{stockStatus}</Small>
+                    </CustomButton>
+                    {product?.offer_discount_price > 0 && (
                     <OfferButton>
                       <Small>OFFER</Small>
                     </OfferButton>
@@ -315,8 +325,8 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
                           Number(real_price) +
                           (Number(real_price) / 100) * warranty_value
                         ).toFixed(2)
-                      : warranty_value !== 0 && warranty_type === "FLAT"
-                      ? (warranty_value * Number(real_price)).toFixed(2)
+                      : warranty_value !== 0 && warranty_type === "FIX"
+                      ? (warranty_value + Number(real_price)).toFixed(2)
                       : Number(real_price).toFixed(2)}
                   </H2>
 
@@ -499,9 +509,9 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
                 >
                   {product?.product_warranties?.length > 0 && (
                     <>
-                      <Typography fontSize="14px" fontWeight="600" mb="0.5rem">
-                        Select Your Product Warranty
-                      </Typography>
+                        <Typography fontSize="14px" fontWeight="600" mb="0.5rem">
+                           { product?.product_warranties?.length == 1 ? "Product Warranty" : "Select Your Product Warranty" }
+                        </Typography>
                       {/* <Radio
                 name="warranty"
                 mb="1.5rem"
@@ -512,8 +522,9 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
                   </Typography>
                 }
               /> */}
-                      {product?.product_warranties &&
-                        product?.product_warranties?.map((warranty) => (
+                       {product?.product_warranties ?.length > 1 &&
+                         product?.product_warranties?.map((warranty) => (
+                          console.log("warranty", warranty),
                           <Radio
                             value={warranty?.id}
                             onChange={(e) => (
@@ -541,14 +552,29 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
                                 {warranty?.warranty_value_type ===
                                   "PERCENTAGE" && warranty?.warranty_value !== 0
                                   ? "%"
-                                  : warranty?.warranty_value_type === "FLAT" &&
+                                  : warranty?.warranty_value_type === "" &&
                                     warranty?.warranty_value !== 0
-                                  ? "Flat"
+                                  ? "FIX"
                                   : ""}
                               </Typography>
                             }
                           />
-                        ))}
+                       ))}
+                        {product?.product_warranties?.length === 1 && (
+                            <Typography ml="6px" fontWeight="300" fontSize="12px">
+                                {product?.product_warranties[0]?.warranty_title} :{" "}
+                                {product?.product_warranties[0]?.warranty_value === 0
+                                    ? "Free"
+                                    : product?.product_warranties[0]?.warranty_value}{" "}
+                                {product?.product_warranties[0]?.warranty_value_type === "PERCENTAGE" &&
+                                product?.product_warranties[0]?.warranty_value !== 0
+                                    ? "%"
+                                    : product?.product_warranties[0]?.warranty_value_type === "FIX" &&
+                                    product?.product_warranties[0]?.warranty_value !== 0
+                                        ? "FIX"
+                                        : ""}
+                            </Typography>
+                        )}
                       {/* <Typography fontSize="14px" fontWeight="600" mb="1rem">
                 Additional Warranty - Free
               </Typography>
@@ -592,33 +618,29 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
                 />
 
                 <FlexBox>
-                  <Button
-                    variant="contained"
-                    size="small"
-                    style={{ color: "white" }}
-                    bg="customColors.green"
-                    color="primary"
-                    max-value={product?.quantity}
-                    min-value={1}
-                    // mb="36px"
-                    onClick={() => handleCartAmountChange(amount)}
-                    disabled={
-                      product?.quantity === null ||
-                      product?.quantity === 0 ||
-                      amount < 1 ||
-                      amount > product?.quantity ||
-                      product?.availibility_upcoming_status
-                    }
-                  >
-                    <Icon
-                      className="favorite-icon outlined-icon"
-                      variant="small"
-                      mr=".5rem"
+                    <Button
+                        variant="contained"
+                        size="small"
+                        color="primary"
+                        style={{
+                            color: "white",
+                            cursor: isOutOfStock ? "not-allowed" : "pointer",
+                            backgroundColor: isOutOfStock ? "#ccc" : "#4CAF50",
+                        }}
+                        disabled={
+                            isOutOfStock || amount < 1 || amount > product?.quantity
+                        }
+                        onClick={() => handleCartAmountChange(amount)}
                     >
-                      cartLogo
-                    </Icon>
-                    Add to Cart
-                  </Button>
+                        <Icon
+                            className="favorite-icon outlined-icon"
+                            variant="small"
+                            mr=".5rem"
+                        >
+                            cartLogo
+                        </Icon>
+                        Add to Cart
+                    </Button>
 
                   {product.product_condition === "null" && (
                     <FlexBox alignItems="center" ml="20px" mt="-0.5rem">
@@ -756,10 +778,23 @@ const CustomButton = Styled.button`
   background-color: ${({ theme }: any) => theme.colors.customColors.green};
   color: ${({ theme }: any) => theme.colors.secondary.text};
   margin: 0.5rem;  
-  cursor: pointer;
+  cursor: text;
   border: none;
   padding-left: 15px;
   padding-right: 15px;
+  user-select: text;
+  
+  &.in-stock {
+    background-color: #e0ffe0;
+    border: 1px solid green;
+    color: green;
+  }
+
+  &.out-of-stock {
+    background-color: #ffe0e0;
+    border: 1px solid red;
+    color: red;
+  }
 `;
 const OfferButton = Styled.button`
   border-radius: 05px;

@@ -54,7 +54,7 @@ const WishlistCard = (item) => {
     );
     toast(`Product removed from wishlist`, {
       position: "top-right",
-      autoClose: 5000,
+      autoClose: 2000,
       hideProgressBar: true,
       closeOnClick: true,
       pauseOnHover: true,
@@ -92,7 +92,7 @@ const WishlistCard = (item) => {
       );
       toast(`Added to cart`, {
         position: "top-right",
-        autoClose: 5000,
+        autoClose: 2000,
         hideProgressBar: true,
         closeOnClick: true,
         pauseOnHover: true,
@@ -157,11 +157,9 @@ const WishlistCard = (item) => {
             </Chip>
           )}
         </Pheader>
-        <div className="image-holder">
-          <FlexBox mr={2} mt={4} className="extra-icons">
+        <div className="image-holder card-area">
+          <FlexBox className="extra-icons">
             <Icon
-              mt={2}
-              ml={2}
               style={{ cursor: "pointer" }}
               className="favorite-icon"
               size="15px"
@@ -187,7 +185,7 @@ const WishlistCard = (item) => {
             borderRadius: "6px",
             backgroundSize: "cover",
             backgroundPosition: "center",
-            margin: "10px",
+            margin: "20px",
             maxHeight: "225px",
           }}
         >
@@ -200,7 +198,7 @@ const WishlistCard = (item) => {
             <Pwrapper>
               <Link href={`/product/${item.id}?slug=${item.slug}`}>
                 <a>
-                  <Ptitle>{item.name}</Ptitle>
+                  <Ptitle className="ellipsis-3-lines">{item.name}</Ptitle>
                 </a>
               </Link>
             </Pwrapper>
@@ -238,13 +236,27 @@ const WishlistCard = (item) => {
                 ) : item?.total_quantity <= 0 ? (
                   <div
                     style={{
-                      color: "red",
+                      color: "#fff",
+                      backgroundColor: "rgb(204, 204, 204)",
+                      cursor: "not-allowed",
+                      borderRadius: "5px",
+                      padding: "11px 1.2rem"
                     }}
                   >
                     Out of Stock
                   </div>
                 ) : (
-                  "Add to Cart"
+                    <div
+                        style={{
+                            color: "#fff",
+                            backgroundColor: "rgb(76, 175, 80)",
+                            cursor: "pointer",
+                            borderRadius: "5px",
+                            padding: "11px 1.2rem"
+                        }}
+                    >
+                        Add to Cart
+                    </div>
                 )}
               </AddButton>
               {/* <AddButton
@@ -260,9 +272,6 @@ const WishlistCard = (item) => {
         <Card p="1rem" position="relative">
           {/* <ProductIntro imgUrl={[item.imgUrl]} title={item.name} price={item.price} id={item.id} /> */}
           <Box
-            position="absolute"
-            top="0.75rem"
-            right="0.75rem"
             cursor="pointer"
           >
             <Icon
@@ -312,12 +321,9 @@ export const AddtoCart = styled.div`
 `;
 
 export const AddButton = styled.button`
-  width: 100%;
-  padding: 8px;
+  width: 100%;  
   margin-bottom: 10px;
   border: none;
-  color: #3648b8;
-  background: #e2e5ec;
   hover-effect: true;
   cursor: pointer;
 `;
@@ -328,9 +334,10 @@ export const Pwrapper = styled.div`
 `;
 
 export const Ptitle = styled.h3`
-  margin: 8px 12px 8px 12px;
+  margin: 8px 22px 8px 22px;
   font-size: 12px;
-  height: 60px;
+  line-height: 18px;
+  height: 57px;
   font-family: "Montserrat";
 `;
 

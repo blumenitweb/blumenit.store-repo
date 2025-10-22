@@ -16,4 +16,4 @@ export default function handler(
 }
 
 export const API_BASE_URL = "https://apis.blumenit.com/api";
-export const APP_URL = "https://blumanit.vercel.app";
+export const APP_URL = "https://blumenit.com";

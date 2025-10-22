@@ -178,13 +178,16 @@ const Footer: React.FC = () => {
                   </Typography>
 
                   <div>
+                    <a href={`/our-experts`} className="footer-text">
+                      Meet Our Experts
+                    </a>
                     {customerService.map((item, index) => (
                         <a key={index} href={`/customer-services/${item?.id}`} className="footer-text">
                           {item?.title}
                         </a>
                     ))}
 
-                    <Link href="/vendor-list">
+                    {/*<Link href="/vendor-list">
                       <div
                           style={{
                             color: "white",
@@ -196,7 +199,7 @@ const Footer: React.FC = () => {
                       >
                         Vendors
                       </div>
-                    </Link>
+                    </Link>*/}
                   </div>
                 </Grid>
 
@@ -211,10 +214,10 @@ const Footer: React.FC = () => {
                   </Typography>
                   <Typography py="0.3rem" color="gray.500">
                     <Grid container spacing={12}>
-                      <Grid item lg={2} md={2} sm={2} xs={2} alignItems="center">
-                        <img src="/assets/images/location.png" alt="location" />
+                      <Grid item lg={2} md={2} sm={2} xs={2} alignItems="center" className="footer-icon">
+                        <img src="/assets/images/localtion.svg" alt="Location" />
                       </Grid>
-                      <Grid item lg={10} md={10} sm={10} xs={10}>
+                      <Grid item lg={10} md={10} sm={10} xs={10} className="footer-text">
                         <div
                             style={{
                               color: "white",
@@ -230,18 +233,18 @@ const Footer: React.FC = () => {
 
                   <Typography py="0.3rem" mb="1rem" color="gray.500">
                     <Grid container spacing={12}>
-                      <Grid item lg={2} md={2} sm={2} xs={2} alignItems="center">
-                        <img src="/assets/images/phone.png" alt="phone" />
+                      <Grid item lg={2} md={2} sm={2} xs={2} alignItems="center" className="footer-icon">
+                        <img src="/assets/images/phone.svg" alt="Phone" />
                       </Grid>
-                      <Grid item lg={10} md={10} sm={10} xs={10}>
+                      <Grid item lg={10} md={10} sm={10} xs={10} className="footer-text">
                         <a
                             href={`tel:${homeInfo[0]?.phone && homeInfo[0]?.phone}`}
                         >
                           <div
                               style={{
-                                color: "#FF5300",
-                                fontWeight: "Medium",
-                                fontSize: "20px",
+                                color: "white",
+                                fontWeight: "Regular",
+                                fontSize: "14px",
                               }}
                           >
                             {homeInfo[0]?.phone}
@@ -253,10 +256,10 @@ const Footer: React.FC = () => {
 
                   <Typography py="0.3rem" color="gray.500">
                     <Grid container spacing={12}>
-                      <Grid item lg={2} md={2} sm={2} xs={2} alignItems="center">
-                        <img src="/assets/images/email.png" alt="email" />
+                      <Grid item lg={2} md={2} sm={2} xs={2} alignItems="center" className="footer-icon">
+                        <img src="/assets/images/email.svg" alt="Email" />
                       </Grid>
-                      <Grid item lg={10} md={10} sm={10} xs={10}>
+                      <Grid item lg={10} md={10} sm={10} xs={10} className="footer-text">
                         <a
                             href={emaiLlink}
                             target="_blank"
@@ -264,9 +267,9 @@ const Footer: React.FC = () => {
                         >
                           <div
                               style={{
-                                color: "#FF5300",
-                                fontWeight: "Medium",
-                                fontSize: "20px",
+                                color: "white",
+                                fontWeight: "Regular",
+                                fontSize: "14px",
                               }}
                           >
                             {homeInfo[0]?.email}{" "}

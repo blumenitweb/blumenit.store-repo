@@ -22,60 +22,7 @@ const GamingHeader: React.FC<GamingProps> = ({ className, data, data2 }) => {
   return (
     <StyledGaming className={className}>
       <Container>
-          <Carousel
-              spacing="0px"
-              totalSlides={5}
-              infinite={true}
-              showDots={true}
-              autoPlay={true}
-              visibleSlides={1}
-              showArrow={false}
-              interval={4000}
-          >
-            <CarouselCard2
-                mode="dark"
-                title="Gaming Banner 1"
-                bgImage={"/gaming-banner/g-banner-01.png"}
-                subTitle="Gaming Banner 1"
-            />
-            <CarouselCard2
-                mode="dark"
-                title="Gaming Banner 2"
-                bgImage={"/gaming-banner/g-banner-2.jpg"}
-                subTitle="Gaming Banner 2"
-            />
-            <CarouselCard2
-                mode="dark"
-                title="Gaming Banner 3"
-                bgImage={"/gaming-banner/g-banner-3.jpg"}
-                subTitle="Gaming Banner 3"
-            />
-            <CarouselCard2
-                mode="dark"
-                title="Gaming Banner 4"
-                bgImage={"/gaming-banner/banner-1.png"}
-                subTitle="Gaming Banner 4"
-            />
-            <CarouselCard2
-                mode="dark"
-                title="Gaming Banner 5"
-                bgImage={"/gaming-banner/banner-2.png"}
-                subTitle="Gaming Banner 5"
-            />
-            {/*{carouselData.map((item, index) => (
-          <CarouselCard2
-            key={index}
-            mode="dark"
-            title={item.bold_text}
-            bgImage={item.image}
-            // bgImage={"/blumen-banner.jpg"}
 
-            // category={item.category}
-            // discount={item.discount}
-            subTitle={item.small_text}
-          />
-        ))}*/}
-        </Carousel>
         <Hidden mt={4} down="sm">
           <Grid container spacing={4} className="imgalign">
             {data2?.map((item: any, ind: any) => (

@@ -27,6 +27,7 @@ import MoreProducts from "@sections/home-page/moreProducts";
 import OfferProducts from "@sections/home-page/offerProducts";
 import SelectedProducts from "@sections/home-page/selectedProducts";
 import AllProducts from "@sections/home-page/allProducts";
+import AllSingleProducts from "@sections/home-page/allSingleProducts";
 import FeatureBrands from "@sections/home-page/FeatureBrands";
 import PopularProducts from "@sections/home-page/popularProducts";
 import NavbarLayout from "@component/layout/NavbarLayout";
@@ -151,7 +152,7 @@ InferGetServerSidePropsType<typeof getServerSideProps>) => {
         <div style={{ height: "2rem" }} />
 
         {featuredSummerOfferSection && (
-            <AllProducts
+            <AllSingleProducts
                 title={featuredSummerOfferSection.title}
                 subtitle=""
                 products={featuredSummerOfferSection.product_data}
@@ -190,7 +191,7 @@ InferGetServerSidePropsType<typeof getServerSideProps>) => {
 
         {/* New year */}
         {featuredNewYearOfferSection && (
-            <AllProducts
+            <AllSingleProducts
                 title={featuredNewYearOfferSection.title}
                 subtitle=""
                 products={featuredNewYearOfferSection.product_data}
@@ -200,81 +201,97 @@ InferGetServerSidePropsType<typeof getServerSideProps>) => {
 
         {/* Featured Monitor */}
         {featuredDealsSection && (
-            <AllProducts
-                title={featuredDealsSection.title}
-                subtitle=""
-                products={featuredDealsSection.product_data}
-            />
+            <section id="deals-today">
+              <AllSingleProducts
+                  title={featuredDealsSection.title}
+                  subtitle=""
+                  products={featuredDealsSection.product_data}
+              />
+            </section>
         )}
         <div style={{ height: "2rem" }} />
 
         {featuredCPUSection && (
-            <AllProducts
-                title={featuredCPUSection.title}
-                subtitle=""
-                products={featuredCPUSection.product_data}
-            />
+            <section id="featured-cpu">
+              <AllSingleProducts
+                  title={featuredCPUSection.title}
+                  subtitle=""
+                  products={featuredCPUSection.product_data}
+              />
+            </section>
         )}
         <div style={{ height: "2rem" }} />
 
         {/* Featured Graphics Card */}
 
         {featuredGraphicsSection && (
-            <AllProducts
-                title={featuredGraphicsSection.title}
-                subtitle=""
-                products={featuredGraphicsSection.product_data}
-            />
+            <section id="featured-graphics-card">
+              <AllSingleProducts
+                  title={featuredGraphicsSection.title}
+                  subtitle=""
+                  products={featuredGraphicsSection.product_data}
+              />
+            </section>
         )}
         <div style={{ height: "2rem" }} />
 
         {/* Featured Gaming PC */}
         {featuredGamingPCSection && (
-            <AllProducts
-                title={featuredGamingPCSection.title}
-                subtitle=""
-                products={featuredGamingPCSection.product_data}
-            />
+            <section id="featured-gaming-pc">
+              <AllSingleProducts
+                  title={featuredGamingPCSection.title}
+                  subtitle=""
+                  products={featuredGamingPCSection.product_data}
+              />
+            </section>
         )}
         <div style={{ height: "2rem" }} />
 
         {/* Cutting Edge Items */}
         {featuredCuttingEdgeSection && (
-            <AllProducts
-                title={featuredCuttingEdgeSection.title}
-                subtitle=""
-                products={featuredCuttingEdgeSection.product_data}
-            />
+            <section id="exclusive-items">
+              <AllSingleProducts
+                  title={featuredCuttingEdgeSection.title}
+                  subtitle=""
+                  products={featuredCuttingEdgeSection.product_data}
+              />
+            </section>
         )}
         <div style={{ height: "2rem" }} />
 
         {/* Featured Monitor */}
         {featuredMonitorSection && (
-            <AllProducts
-                title={featuredMonitorSection.title}
-                subtitle=""
-                products={featuredMonitorSection.product_data}
-            />
+            <section id="featured-monitor">
+              <AllSingleProducts
+                  title={featuredMonitorSection.title}
+                  subtitle=""
+                  products={featuredMonitorSection.product_data}
+              />
+            </section>
         )}
         <div style={{ height: "2rem" }} />
 
         {/* Featured RAM */}
         {featuredRamSection && (
-            <AllProducts
-                title={featuredRamSection.title}
-                subtitle=""
-                products={featuredRamSection.product_data}
-            />
+            <section id="featured-ram">
+              <AllSingleProducts
+                  title={featuredRamSection.title}
+                  subtitle=""
+                  products={featuredRamSection.product_data}
+              />
+            </section>
         )}
         <div style={{ height: "2rem" }} />
 
         {/* Best Selling */}
         {featuredBestSellingSection && (
-            <AllProducts
-                title={featuredBestSellingSection.title}
-                subtitle=""
-                products={featuredBestSellingSection.product_data}
-            />
+            <section id="best-selling-products">
+              <AllSingleProducts
+                  title={featuredBestSellingSection.title}
+                  subtitle=""
+                  products={featuredBestSellingSection.product_data}
+              />
+            </section>
         )}
         <div style={{ height: "2rem" }} />
 
@@ -286,11 +303,13 @@ InferGetServerSidePropsType<typeof getServerSideProps>) => {
 
         {/* Best Selling */}
         {featuredFeaturedAccessoriesSection && (
-            <AllProducts
-                title={featuredFeaturedAccessoriesSection.title}
-                subtitle=""
-                products={featuredFeaturedAccessoriesSection.product_data}
-            />
+            <section id="featured-accessories">
+              <AllSingleProducts
+                  title={featuredFeaturedAccessoriesSection.title}
+                  subtitle=""
+                  products={featuredFeaturedAccessoriesSection.product_data}
+              />
+            </section>
         )}
         <div style={{ height: "2rem" }} />
 
