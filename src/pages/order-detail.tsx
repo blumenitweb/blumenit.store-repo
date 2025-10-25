@@ -114,8 +114,8 @@ OrderDetail.layout = CheckoutNavLayout;
 export default OrderDetail;
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
-  const order_id = context.query.orderId;
-  const transaction_token = context.query.TransactionToken;
+  const order_id = context.query.orderId || null;
+  const transaction_token = context.query.TransactionToken || null;
   return {
     props: { order_id,transaction_token }, // will be passed to the page component as props
   };
