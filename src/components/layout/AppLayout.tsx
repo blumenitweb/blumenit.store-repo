@@ -1,4 +1,5 @@
 import Footer from "@component/footer/Footer";
+import FloatingWhatsApp from "@component/floatingWhatsApp/FloatingWhatsApp";
 import FooterV2 from "@component/footerV2/FooterV2";
 import Header from "@component/header/Header";
 import Section12 from "@component/home-1/Section12";
@@ -58,12 +59,14 @@ const AppLayout: React.FC<Props> = ({
 
             <Section12 />
 
-            {/* ✅ Conditionally render Footer or message */}
+            {/* Conditionally render Footer or message */}
             {isSlugPage ? (
                 <FooterV2 />
             ) : (
                 <Footer />
             )}
+
+            <FloatingWhatsApp />
 
             <MobileNavigationBar />
         </StyledAppLayout>

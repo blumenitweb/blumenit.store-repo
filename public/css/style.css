@@ -494,6 +494,50 @@ h2.our-experts-title {
 }
 
 
+  /* Floating WhatsApp Button */
+  .floating-whatsapp {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      width: 50px;
+      height: 50px;
+      background-color: #25d366;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      z-index: 1000;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .floating-whatsapp:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+  }
+
+  .floating-whatsapp-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+  }
+
+  @media (max-width: 768px) {
+      .floating-whatsapp {
+          width: 50px;
+          height: 50px;
+          bottom: 15px;
+          right: 15px;
+      }
+
+      .floating-whatsapp-icon {
+          width: 30px;
+          height: 30px;
+      }
+  }
+
+
+
 
 @media screen and (max-width: 767px) {
     .feature-box {
