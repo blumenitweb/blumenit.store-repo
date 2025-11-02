@@ -64,18 +64,12 @@ const AllSingleProducts: FC<Section10Props> = ({ title, subtitle, products }) =>
             >
                 <Box display="flex" alignItems="center" gap="1rem" >
                     <h2
-                        style={{
-                            lineHeight: "1px",
-                            fontSize: "25px",
-                            fontFamily: "montserrat",
-                            fontWeight: "bold",
-                        }}
-                        className="featureHEader"
+                        className="featureHEader new-feature-title"
                     >
                         {title}
                     </h2>
 
-                    {/* ✅ See More link */}
+                    {/* See More link */}
                     {products.length > 6 && (
                         <Link href={`/more-details/${slugify(title)}`} passHref>
                             <a className="see-more-btn">
