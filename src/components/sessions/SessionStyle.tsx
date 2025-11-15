@@ -64,18 +64,27 @@ export const StyledSessionCard = styled(Card)`
       padding: 1rem 1.75rem 50px;
       margin-left: -10px;
     }
+  .content-login{
+   padding-left:0rem;
+   padding-right:0rem;
+     flex: 1;
+    min-width: 0;
+    width: 90%;
 
+  }
     .signupInput{
       border-radius: 55px;
       
       border: 1px solid #e5e5e5;
       padding: 8px 12px;
       margin-bottom: 20px;
-      width: 80%;
+      width: 90%;
       height: 45px;
       outline: none;
     }
-   
+   .loginComponent{
+   margin-left:1.75rem;
+   }
     .loginButton{
       border-radius: 50px;
       border: 1px solid #e5e5e5;
@@ -83,7 +92,7 @@ export const StyledSessionCard = styled(Card)`
       color: #fff;
       padding: 8px 12px;
       margin-bottom: 20px;
-      width: 80%;
+      width: 90%;
       height: 45px;
       cursor: pointer;
     }

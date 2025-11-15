@@ -29,7 +29,7 @@ import { useEffect } from "react";
 import { storeGamingPopularProducts } from "@redux/reducers/homeReducer";
 
 const IndexPage = ({
-  data,
+  essential_data,
 }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
   const dispatch = useDispatch();
   const selectedId1 = useSelector((state: any) => state.homeData.selectedGaming);
@@ -46,13 +46,13 @@ const IndexPage = ({
           const data= await res.json();
           dispatch(storeGamingPopularProducts(data?.results));
         } catch (error) {
-          dispatch(storeGamingPopularProducts(data?.popular_product));
+          dispatch(storeGamingPopularProducts(essential_data?.popular_product));
         }
         
       }
       fetchPopularProducts();
     }else{
-      dispatch(storeGamingPopularProducts(data?.popular_product));
+      dispatch(storeGamingPopularProducts(essential_data?.popular_product));
     }
   }, [selectedId1]);
 
@@ -60,29 +60,29 @@ const IndexPage = ({
     <>
       <Box>
         <GamingHeader
-          data={data?.slider_images}
-          data2={data?.categories_with_logo_serializer}
+          data={essential_data?.slider_images}
+          data2={essential_data?.categories_with_logo_serializer}
         />
 
         <GamingPopularProducts
           data={popular_productData && popular_productData}
           data2={
-            data?.popular_categories_serializer &&
-            data?.popular_categories_serializer
+            essential_data?.popular_categories_serializer &&
+            essential_data?.popular_categories_serializer
           }
         />
         <ProductBanner
-          data={data?.poster_under_popular_products_data_serializer}
+          data={essential_data?.poster_under_popular_products_data_serializer}
         />
         <FeaturedProducts
-          data={data?.featured_products && data?.featured_products}
+          data={essential_data?.featured_products && essential_data?.featured_products}
         />
         {/* <AllFeaturedProducts data={data?.featured_products} /> */}
         <ProductBanner2
-          data={data?.poster_under_featured_products_data_serializer}
+          data={essential_data?.poster_under_featured_products_data_serializer}
         />
-        <ProductBanner3 data={data?.single_row_data_serializer} />
-        <AllBrands data={data?.brand_list && data?.brand_list}/>
+        <ProductBanner3 data={essential_data?.single_row_data_serializer} />
+        <AllBrands data={essential_data?.brand_list && essential_data?.brand_list}/>
       </Box>
     </>
   );
@@ -96,5 +96,14 @@ export const getServerSideProps: GetServerSideProps = async () => {
   const res = await fetch(`${API_BASE_URL}/gaming-data/`);
   const data: HomeApiProps = await res.json();
 
-  return { props: { data } };
+  const essential_data :HomeApiProps = {
+    ...data,
+    popular_product: data?.popular_product.map(({id,offer_discount_price,offer_discount_price_type,price,title, thumbnail,vat,total_quantity,offer_discount_id,availibility_upcoming_status,is_new,slug })=>({
+      id,offer_discount_price,offer_discount_price_type,price,title, thumbnail,vat,total_quantity,offer_discount_id,availibility_upcoming_status,is_new,slug
+    })),
+     featured_products: data.featured_products.map(({id,offer_discount_price,offer_discount_price_type,price,title, thumbnail,vat,total_quantity,offer_discount_id,availibility_upcoming_status,is_new,slug })=>({
+      id,offer_discount_price,offer_discount_price_type,price,title, thumbnail,vat,total_quantity,offer_discount_id,availibility_upcoming_status,is_new,slug
+    }))
+  };
+  return { props: { essential_data } };
 };

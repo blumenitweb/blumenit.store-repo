@@ -187,8 +187,8 @@ const DynamicPage = ({ type, data, count }: PageProps) => {
                 <>
                     <ProductIntro {...data} />
 
-                    <FlexBox borderBottom="1px solid" borderColor="gray.400" mt="80px" mb="26px">
-                        <H5 className="cursor-pointer" mr="25px" p="4px 10px"
+                    <FlexBox borderBottom="1px solid" borderColor="gray.400" mt="80px" mb="26px" minWidth={0}>
+                        <H5 className="cursor-pointer" mr="5px" p="4px 10px"
                             color={selectedOption === "specifications" ? "customColors.base" : "text.muted"}
                             borderBottom={selectedOption === "specifications" && "2px solid"}
                             borderColor="customColors.base"
@@ -196,7 +196,7 @@ const DynamicPage = ({ type, data, count }: PageProps) => {
                             Specifications
                         </H5>
 
-                        <H5 className="cursor-pointer" mr="25px" p="4px 10px"
+                        <H5 className="cursor-pointer" mr="5px" p="4px 10px"
                             color={selectedOption === "description" ? "primary.main" : "text.muted"}
                             borderBottom={selectedOption === "description" && "2px solid"}
                             borderColor="primary.main"
