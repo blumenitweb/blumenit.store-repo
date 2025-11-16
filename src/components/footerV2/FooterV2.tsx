@@ -27,21 +27,77 @@ const FooterV2: React.FC = () => {
     const slug = router.asPath.split("?")[0].replace(/^\/|\/$/g, ""); // remove leading/trailing slash
 
     const parseRelatedLinks = (htmlString: string) => {
-        if (!htmlString) return [];
+        if (!htmlString?.trim()) return [];
+
         const decoded = decodeHtml(htmlString);
-        const regex = /<a\s+href=['"]([^'"]+)['"][^>]*>(.*?)<\/a>/g; // handle both quote types
-        let match;
+
+        // ✅ First: try to find <a> links (for category pages)
+        const linkRegex = /<a\s+[^>]*href\s*=\s*(['"])([^'"]+)\1[^>]*>(.*?)<\/a>/gi;
         const links: { href: string; text: string }[] = [];
-        while ((match = regex.exec(decoded)) !== null) {
-            links.push({ href: match[1].trim(), text: match[2].trim() });
+        let match;
+        while ((match = linkRegex.exec(decoded)) !== null) {
+            const href = match[2]?.trim() || "#";
+            const text = match[3]?.trim() || "";
+            if (text) links.push({ href, text });
         }
+
+        // ✅ Fallback: if no <a> tags found (e.g., product pages), split plain text
+        if (links.length === 0) {
+            // Strip all HTML tags
+            const textOnly = decoded.replace(/<[^>]+>/g, "").trim();
+            if (textOnly) {
+                // Split into chunks of ~2-3 words
+                const words = textOnly.split(/\s+/).filter(w => w.length > 2); // ignore tiny words
+                const chunkSize = 3;
+                for (let i = 0; i < words.length; i += chunkSize) {
+                    const text = words.slice(i, i + chunkSize).join(" ");
+                    links.push({ href: "#", text }); // or `/search?q=${encodeURIComponent(text)}`
+                }
+            }
+        }
+
         return links;
     };
 
-    const cleanHtml = (html: string) => {
+    const cleanHtml = (html: string): string => {
         if (!html) return "";
-        const decoded = decodeHtml(html);       // decode &lt; → <
-        return decoded.replace(/<br\s*\/?>/gi, " "); // remove <br> or <br/>
+
+        // Step 1: Decode HTML entities
+        let decoded = decodeHtml(html);
+
+        // Step 2: Remove <code> and <span> wrappers but preserve inner content & links
+        decoded = decoded
+            .replace(/<(code|span)\b[^>]*>/gi, "")   // strip opening <code>/<span>
+            .replace(/<\/(code|span)>/gi, "");       // strip closing </code>/</span>
+
+        // Step 3: Sanitize style attributes (prevent broken quotes & monospace font)
+        decoded = decoded.replace(/ style="[^"]*"/gi, "");
+
+        // Step 4: Replace plain-text phrases with rich links (like in category)
+        const linkMap: { [key: string]: string } = {
+            "27-inch 4K monitor": "/27-inch-4k-gaming-monitors-dubai/",
+            "48-port PoE switch": "/48-port-poe-switch",
+            "DDR4-3200 and 3600 RAM": "/ddr4-3200-vs-3600",
+            "Chromebook keyboard": "/chromebook-keyboards-dubai",
+            "Mr. Mahtab": "/our-experts/mahtab-gaming-cpu-motherboard-laptop-specialist",
+        };
+
+        Object.entries(linkMap).forEach(([phrase, url]) => {
+            const escapedPhrase = phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            const regex = new RegExp(`(${escapedPhrase})`, "gi");
+            decoded = decoded.replace(
+                regex,
+                `<a href="${url}">$1</a>`
+            );
+        });
+
+        // Step 5: Normalize <br> → space
+        decoded = decoded.replace(/<br\s*\/?>/gi, " ");
+
+        // Step 6: Ensure <h2> is not wrapped in <p>
+        decoded = decoded.replace(/<p><h2([^>]*)>(.*?)<\/h2><\/p>/gi, "<h2$1>$2</h2>");
+
+        return decoded;
     };
 
 
@@ -61,12 +117,25 @@ const FooterV2: React.FC = () => {
             setCustomerService(footerData?.customer_service || []);
             setInformation(footerData?.info_pages || []);
 
-            if (pageRes) {
+            if (pageRes && pageRes.ok) {
                 const pageData = await pageRes.json();
-                setDetails2(pageData?.results?.data?.details?.details_2 || "");
 
-                const linksHtml = pageData?.results?.data?.details?.related_links || "";
-                setRelatedLinks(parseRelatedLinks(linksHtml));
+                let details2Value = "";
+                let relatedLinksHtml = "";
+
+                // ✅ Detect: Product (flat structure)
+                if (pageData.type === "product") {
+                    details2Value = pageData.data?.details_2 || "";
+                    relatedLinksHtml = pageData.data?.related_links || "";
+                }
+                // ✅ Detect: Category (paginated structure)
+                else if (pageData.results && pageData.results.type === "category") {
+                    details2Value = pageData.results.data?.details?.details_2 || "";
+                    relatedLinksHtml = pageData.results.data?.details?.related_links || "";
+                }
+
+                setDetails2(details2Value);
+                setRelatedLinks(parseRelatedLinks(relatedLinksHtml));
             } else {
                 setDetails2("");
                 setRelatedLinks([]);
@@ -74,6 +143,7 @@ const FooterV2: React.FC = () => {
         } catch (error) {
             console.error("API fetch error:", error);
             setDetails2("");
+            setRelatedLinks([]);
         }
     };
 
@@ -109,11 +179,19 @@ const FooterV2: React.FC = () => {
 
     const currentYear = new Date().getFullYear();
 
-    const decodeHtml = (html) => {
-        if (typeof window === "undefined") return html;
-        const txt = document.createElement("textarea");
-        txt.innerHTML = html;
-        return txt.value;
+    const decodeHtml = (html: string): string => {
+        if (typeof window !== "undefined") {
+            const txt = document.createElement("textarea");
+            txt.innerHTML = html;
+            return txt.value;
+        }
+        // SSR fallback
+        return html
+            .replace(/</g, "<")
+            .replace(/>/g, ">")
+            .replace(/&amp;/g, "&")
+            .replace(/&quot;/g, '"')
+            .replace(/&#39;/g, "'");
     };
 
     return (
