@@ -59,6 +59,8 @@ type ProductType = {
         full_description: string;
         short_description: string;
         active_short_description: boolean;
+        details_1: string;
+        details_2: string;
         product_reviews?: any[];
         related_products?: any[];
     };
@@ -135,47 +137,71 @@ const DynamicPage = ({ type, data, count }: PageProps) => {
 
     const pagecount = count && count / 20;
 
-    const decodeHtml = (html) => {
-        if (typeof window === "undefined") return html;
-        const txt = document.createElement("textarea");
-        txt.innerHTML = html;
-        return txt.value;
+    const decodeHtml = (html: string): string => {
+        if (!html || typeof html !== "string") return "";
+
+        // Step 1: Basic entity decode (SSR-safe)
+        let clean = html
+            .replace(/</g, "<")
+            .replace(/>/g, ">")
+            .replace(/&amp;/g, "&")
+            .replace(/&quot;/g, '"')
+            .replace(/&#39;/g, "'")
+            .replace(/&nbsp;/g, " ");
+
+        // Step 2: Strip <span> wrappers but keep inner HTML
+        clean = clean
+            .replace(/<(span)\b[^>]*>/gi, "")   // remove opening <span ...>
+            .replace(/<\/span>/gi, "");         // remove closing </span>
+
+        // Step 3: Strip style attributes (prevents broken font-family)
+        clean = clean.replace(/ style="[^"]*"/gi, "");
+
+        // Step 4: Optional — normalize extra whitespace
+        clean = clean.replace(/\s+/g, " ").trim();
+
+        return clean;
     };
 
     return (
         <div>
             <Head>
-                <title>{data.details?.meta_title}</title>
+                <title>
+                    {type === "product"
+                        ? data.meta_title
+                        : data.details?.meta_title}
+                </title>
                 <meta
                     name="title"
-                    content={data?.details?.meta_title || data?.title || ""}
+                    content={type === "product" ? data.meta_title : data.details?.meta_title}
                 />
                 <meta
                     name="description"
                     content={
-                        "short_description" in data
-                            ? data.short_description
-                            : data.meta_description
-                            ? data.meta_description
-                            : data.details?.meta_description || data.subtitle || ""
+                        type === "product"
+                            ? data.meta_description || data.short_description
+                            : data.details?.meta_description || data.subtitle
                     }
                 />
                 <meta
                     name="keywords"
                     content={
-                        data.details?.used_keywords
-                            ? data.details.used_keywords
-                            : data.meta_keyword || data.details?.meta_keyword || ""
+                        type === "product"
+                            ? data.meta_keyword
+                            : data.details?.used_keywords || data.details?.meta_keyword
                     }
                 />
                 <meta property="og:url" content={shareUrl} />
-                <meta property="og:title" content={"meta_title" in data ? data.meta_title : data.title} />
+                <meta
+                    property="og:title"
+                    content={type === "product" ? data.meta_title : data.details?.meta_title}
+                />
                 <meta
                     property="og:description"
                     content={
-                        "meta_description" in data
+                        type === "product"
                             ? data.meta_description
-                            : data.details?.meta_description || ""
+                            : data.details?.meta_description
                     }
                 />
                 <meta property="og:image" content="/og-image.jpg" />
@@ -186,6 +212,12 @@ const DynamicPage = ({ type, data, count }: PageProps) => {
             {type === "product" ? (
                 <>
                     <ProductIntro {...data} />
+
+                    <Box flex="1 1 100%" minWidth="300px" pt="50px">
+                        <H1 fontSize={16} fontWeight={500}>
+                            {data.meta_description}
+                        </H1>
+                    </Box>
 
                     <FlexBox borderBottom="1px solid" borderColor="gray.400" mt="80px" mb="26px">
                         <H5 className="cursor-pointer" mr="25px" p="4px 10px"
@@ -220,6 +252,13 @@ const DynamicPage = ({ type, data, count }: PageProps) => {
                     </Box>
 
                     <RelatedProducts data={data?.related_products || []} />
+
+                    <div
+                        className="category-info"
+                        dangerouslySetInnerHTML={{
+                            __html: decodeHtml(data.details_1),
+                        }}
+                    ></div>
                 </>
             ) : (
                 <Box mt="40px">
