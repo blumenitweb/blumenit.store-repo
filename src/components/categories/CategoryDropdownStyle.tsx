@@ -5,11 +5,11 @@ import { CategoryDropdownProps } from "./CategoryDropdown";
 export const StyledCategoryDropdown = styled.div<CategoryDropdownProps>`
   position: ${({ position }) => position};
   padding: 0.5rem 0px;
-  
+
   left: 0;
   right: auto;
   top: ${({ position }) =>
-    position === "absolute" ? "calc(100% + 0rem)" : "0.5rem"};
+      position === "absolute" ? "calc(100% + 0rem)" : "0.5rem"};
   border-radius: 4px;
   transform: ${({ open }) => (open ? "scaleY(1)" : "scaleY(0)")};
   transform-origin: top;
@@ -17,7 +17,7 @@ export const StyledCategoryDropdown = styled.div<CategoryDropdownProps>`
   box-shadow: ${getTheme("shadows.regular")};
   transition: all 250ms ease-in-out;
   z-index: 1;
- max-height:700px;
+  max-height:700px;
   
   `
   

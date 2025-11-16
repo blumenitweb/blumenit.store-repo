@@ -56,7 +56,7 @@ const MegaMenu3: React.FC<MegaMenuProps> = ({
              
             <Typography style={{overflow:"auto", height:"455px"}}>
                  {sub?.map((item, ind) => (
-                 <a className="title-link" href={`/category?id=${item.id}&type=sub&page=1`}>
+                 <a className="title-link" href={`/${item.slug}`}>
                   <Typography style={{display:"flex" }} item   key={ind}>
                   
                   <img style={{marginRight:"10px"}} width="7%" height="10%" src={item?.icon} alt="" />

@@ -188,7 +188,7 @@ const ProductCard19: FC<SingleProductProps> = (props) => {
 
   const router = useRouter();
   return (
-      <Link href={`/product/${slug}`}>
+      <Link href={`/${slug}`}>
         <a style={{ cursor: "pointer" }}
             className="card-hover">
           <Fragment>

@@ -94,6 +94,7 @@ export interface SpecificationValue {
 export interface FeaturedCategory {
   id: number;
   title: string;
+  slug?: string;
   logo?: any;
   cover?: any;
   icon?: any;
@@ -112,6 +113,7 @@ export interface Seller {
 export interface Category {
   id: number;
   title: string;
+  slug?: string;
   subtitle: string;
   cover?: any;
   logo?: any;
@@ -120,11 +122,13 @@ export interface Category {
 export interface SubCategory {
   id: number;
   title: string;
+  slug?: string;
 }
 
 export interface SubSubCategory {
   id: number;
   title: string;
+  slug?: string;
 }
 
 export interface Brand {
@@ -162,6 +166,7 @@ export interface Seller2 {
 export interface Category2 {
   id: number;
   title: string;
+  slug?: string;
   subtitle: string;
   cover?: any;
   logo?: any;
@@ -170,11 +175,13 @@ export interface Category2 {
 export interface SubCategory2 {
   id: number;
   title: string;
+  slug?: string;
 }
 
 export interface SubSubCategory2 {
   id: number;
   title: string;
+  slug?: string;
 }
 
 export interface Brand2 {
@@ -247,6 +254,7 @@ export interface Seller3 {
 export interface Category3 {
   id: number;
   title: string;
+  slug?: string;
   icon?: any;
   banner?: any;
 }
@@ -254,11 +262,13 @@ export interface Category3 {
 export interface SubCategory3 {
   id: number;
   title: string;
+  slug?: string;
 }
 
 export interface SubSubCategory3 {
   id: number;
   title: string;
+  slug?: string;
 }
 
 export interface Brand3 {
@@ -409,6 +419,7 @@ export interface CategoriesProps {
   icon: any;
   id: number;
   title: string;
+  slug?: string;
   sub_category: SubCategoryProps[];
   logo?: string;
   cover?: string;
@@ -417,6 +428,7 @@ export interface CategoriesProps {
 export interface SubCategoryProps {
   id: number;
   title: string;
+  slug?: string;
   icon?: string;
   sub_sub_category: SubSubCategoryProps[];
 }
@@ -424,6 +436,7 @@ export interface SubCategoryProps {
 export interface SubSubCategoryProps {
   id: number;
   title: string;
+  slug?: string;
 }
 
 // {

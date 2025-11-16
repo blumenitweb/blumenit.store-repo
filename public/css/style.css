@@ -298,6 +298,251 @@ a:hover.footer-text {
     height: 33px;
 }
 
+.expert-main-title {
+    font-weight: 300;
+    font-size: 45px;
+    line-height: 1.167;
+    margin: 0 0 0.35em;
+    color: #2B3445;
+    font-weight: 700;
+}
+.expert-main-title span {
+    color: #f73f00;
+}
+.expert-sub-title {
+  margin: 0;
+  font-family: "Roboto", "Helvetica", "Arial", sans-serif;
+  font-weight: 600;
+  font-size: 1.5rem;
+  line-height: 1.334;
+  letter-spacing: 0em;
+  margin-bottom: 0.35em;
+  color: #000;
+}
+.common-para {
+  margin: 0;
+  font-family: "Roboto", "Helvetica", "Arial", sans-serif;
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 30px;
+  margin-bottom: 16px;
+}
+.section-area {
+  padding: 80px 0 10px;
+}
+.section-area h2 {
+  margin: 0;
+  font-family: "Roboto", "Helvetica", "Arial", sans-serif;
+  font-weight: 300;
+  font-size: 32px;
+  line-height: 1.2;
+  letter-spacing: -0.00833em;
+  text-align: center;
+  margin-bottom: 0.35em;
+  color: #2B3445;
+  font-weight: 700;
+}
+.cta-section h2 {
+  margin: 0;
+  font-family: "Roboto", "Helvetica", "Arial", sans-serif;
+  font-weight: 300;
+  font-size: 32px;line-height: 1.2;
+}
+.service-card {
+  color: rgba(0, 0, 0, 0.87);
+  -webkit-transition: box-shadow 300ms
+  cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+  transition: box-shadow 300ms
+  cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+  box-shadow: none;
+  overflow: hidden;
+  background-color: #f9fafb;
+  color: #333;
+  border-radius: 12px;
+  border: 1px solid #e0e0e0;
+  padding: 26px;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 12px;
+  flex-direction: column;
+  min-height: 221px;
+}
+.service-card .icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 8px;
+  background-color: #1976d2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1976d2;
+}
+.service-card .icon svg {
+  width: 25px;
+  height: 25px;
+  color: #fff;
+}
+.service-card h5 {
+  font-family: "Roboto", "Helvetica", "Arial", sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  color: #000;
+  margin-top: 0;
+  letter-spacing: 0em;
+  padding-top: 10px;
+  line-height: 24px;
+}
+.service-card p {
+  font-size: 14px;
+  line-height: 25px;
+  color: #666;
+  margin-top: 8px;
+}
+.service-card a {
+    color: #f73f00;
+}
+.insight-card-top {
+  margin-bottom: 80px;
+}
+.our-experts-title {
+    font-size: 26px;
+    font-weight: 700;
+}
+h2.our-experts-title {
+  font-size: 21px;
+  font-weight: 700;
+}
+.service-card.card-2 {
+  min-height: 180px;
+}
+.custom-testimonial {
+    justify-content: center;
+}
+
+
+
+.css-6mo23z-MuiCardMedia-root {
+  display: block;
+  -webkit-background-size: auto;
+  background-size: auto;
+  background-repeat: no-repeat;
+  -webkit-background-position: center;
+  background-position: center;
+  margin: 0 auto;
+  /* object-fit: cover; */
+  /* object-fit: cover; */
+}
+.css-bvyohc-MuiTypography-root-MuiLink-root {
+  font-weight: 600;
+}
+
+
+.expert-box-area {
+  justify-content: center;
+  margin-bottom: 20px;
+}
+.expert-box-area .service-card.card-2 {
+  min-height: 150px;
+}
+
+.cta-section .title {
+  font-size: 24px;
+  margin-bottom: 0;
+}
+.cta-section .subtitle {
+  color: #000;
+  text-align: left;
+}
+
+.common-para.expert-details a {
+  color: #f73f00;
+}
+.common-para.expert-details a:hover {
+  text-decoration: underline;
+}
+.category-info {
+  margin-top: 35px;
+  line-height: 26px;
+}
+.category-info h1 {
+  font-size: 16px;
+  margin: 0;
+}
+.category-info a {
+  color: #000;
+  font-weight: 700;
+}
+.category-info a:hover {
+  color: #F73F00;
+}
+
+.footer-category-info {
+  margin-bottom: 24px;
+  margin-top: 4px;
+  line-height: 27px;
+}
+.footer-category-info a {
+    color: #fff;
+    text-decoration: underline;
+    text-decoration-color: #ccc;
+    text-underline-offset: 6px;
+    text-decoration-thickness: 1px;
+}
+
+
+  /* Floating WhatsApp Button */
+  .floating-whatsapp {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      width: 50px;
+      height: 50px;
+      background-color: #25d366;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      z-index: 1000;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .floating-whatsapp:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+  }
+
+  .floating-whatsapp-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+  }
+
+  @media (max-width: 768px) {
+      .floating-whatsapp {
+          width: 50px;
+          height: 50px;
+          bottom: 15px;
+          right: 15px;
+      }
+
+      .floating-whatsapp-icon {
+          width: 30px;
+          height: 30px;
+      }
+  }
+
+.new-feature-title {
+    line-height: 1px;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+
 @media screen and (max-width: 767px) {
     .feature-box {
         width: 50%;
@@ -344,4 +589,8 @@ a:hover.footer-text {
         height: 270px;
         width: 100%;
     }
+    .new-feature-title {
+        font-size: 16px;
+    }
+
 }

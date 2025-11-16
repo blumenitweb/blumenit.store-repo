@@ -178,6 +178,9 @@ const Footer: React.FC = () => {
                   </Typography>
 
                   <div>
+                    <a href={`/our-experts`} className="footer-text">
+                      Meet Our Experts
+                    </a>
                     {customerService.map((item, index) => (
                         <a key={index} href={`/customer-services/${item?.id}`} className="footer-text">
                           {item?.title}

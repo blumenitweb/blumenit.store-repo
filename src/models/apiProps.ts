@@ -94,6 +94,7 @@ export interface SpecificationValue {
 export interface FeaturedCategory {
   id: number;
   title: string;
+  slug: string;
   logo?: any;
   cover?: any;
   icon?:any;

@@ -208,7 +208,7 @@ const HomeProductCard = ({ item, ...props }: { item: HomeProduct }) => {
         <div>
           <div>
             <Pwrapper>
-              <Link href={`/product/${item.id}?slug=${item.slug}`}>
+              <Link href={`/${item.slug}`}>
                 <a>
                   <Ptitle>{item.title}</Ptitle>
                 </a>

@@ -63,7 +63,7 @@ const Orders = () => {
 
     } catch (error) {
       console.log(error);
-      toast.error("Your session has expired. Please login again");
+      toast.error(error?.response?.data?.msg);
       setTimeout(() => {
         dispatch(logoutAction());
         router.push("/login");

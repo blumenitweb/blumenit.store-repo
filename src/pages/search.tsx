@@ -52,6 +52,8 @@ const SearchResult = ({
               textAlign: "center",
               display: "block",
               width: "100%",
+              paddingTop: "120px",
+              paddingBottom: "120px",
               marginTop: "20px",
               marginBottom: "20px",
          
