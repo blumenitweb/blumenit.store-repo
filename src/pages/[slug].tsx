@@ -137,11 +137,30 @@ const DynamicPage = ({ type, data, count }: PageProps) => {
 
     const pagecount = count && count / 20;
 
-    const decodeHtml = (html) => {
-        if (typeof window === "undefined") return html;
-        const txt = document.createElement("textarea");
-        txt.innerHTML = html;
-        return txt.value;
+    const decodeHtml = (html: string): string => {
+        if (!html || typeof html !== "string") return "";
+
+        // Step 1: Basic entity decode (SSR-safe)
+        let clean = html
+            .replace(/</g, "<")
+            .replace(/>/g, ">")
+            .replace(/&amp;/g, "&")
+            .replace(/&quot;/g, '"')
+            .replace(/&#39;/g, "'")
+            .replace(/&nbsp;/g, " ");
+
+        // Step 2: Strip <span> wrappers but keep inner HTML
+        clean = clean
+            .replace(/<(span)\b[^>]*>/gi, "")   // remove opening <span ...>
+            .replace(/<\/span>/gi, "");         // remove closing </span>
+
+        // Step 3: Strip style attributes (prevents broken font-family)
+        clean = clean.replace(/ style="[^"]*"/gi, "");
+
+        // Step 4: Optional — normalize extra whitespace
+        clean = clean.replace(/\s+/g, " ").trim();
+
+        return clean;
     };
 
     return (
@@ -194,7 +213,7 @@ const DynamicPage = ({ type, data, count }: PageProps) => {
                 <>
                     <ProductIntro {...data} />
 
-                    <Box flex="1 1 60%" minWidth="300px" pt="50px">
+                    <Box flex="1 1 100%" minWidth="300px" pt="50px">
                         <H1 fontSize={16} fontWeight={500}>
                             {data.meta_description}
                         </H1>
