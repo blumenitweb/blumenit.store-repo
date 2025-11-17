@@ -92,6 +92,11 @@ type PageProps = (ProductType | CategoryType) & { count: number; page: number };
 // ------------------------- COMPONENT ---------------------------
 
 const DynamicPage = ({ type, data, count }: PageProps) => {
+    const availability =
+  data.quantity > 0
+    ? "https://schema.org/InStock"
+    : "https://schema.org/OutOfStock";
+
     const jsonLd = {
     "@context": "https://schema.org/",
     "@type": "Product",
@@ -108,7 +113,7 @@ const DynamicPage = ({ type, data, count }: PageProps) => {
       url: `https://blumenit.com/${data.slug}`,
       priceCurrency: "AED",
       price: data.price,
-      availability: "https://schema.org/InStock",
+      availability: availability,
       itemCondition: "https://schema.org/NewCondition",
     },
   };
