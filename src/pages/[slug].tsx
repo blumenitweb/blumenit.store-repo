@@ -92,6 +92,26 @@ type PageProps = (ProductType | CategoryType) & { count: number; page: number };
 // ------------------------- COMPONENT ---------------------------
 
 const DynamicPage = ({ type, data, count }: PageProps) => {
+    const jsonLd = {
+    "@context": "https://schema.org/",
+    "@type": "Product",
+    name: data.title,
+    description: data.full_description || data.short_description,
+    image: [data.thumbnail], 
+    sku: data.sku,
+    brand: {
+      "@type": "Brand",
+      name: data.brand.title,
+    },
+    offers: {
+      "@type": "Offer",
+      url: `https://blumenit.com/${data.slug}`,
+      priceCurrency: "AED",
+      price: data.price,
+      availability: "https://schema.org/InStock",
+      itemCondition: "https://schema.org/NewCondition",
+    },
+  };
     const [selectedOption, setSelectedOption] = useState("specifications");
     const router = useRouter();
     const shareUrl = `${APP_URL}/${router.query.slug}`;
@@ -145,7 +165,7 @@ const DynamicPage = ({ type, data, count }: PageProps) => {
     return (
         <div>
             <Head>
-                <title>{data.details?.meta_title}</title>
+                <title>{data.details?.meta_title || data.title}</title>
                 <meta
                     name="title"
                     content={data?.details?.meta_title || data?.title || ""}
@@ -181,6 +201,9 @@ const DynamicPage = ({ type, data, count }: PageProps) => {
                 <meta property="og:image" content="/og-image.jpg" />
                 <meta property="og:image:width" content="1200" />
                 <meta property="og:image:height" content="630" />
+                <script      type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
             </Head>
 
             {type === "product" ? (
