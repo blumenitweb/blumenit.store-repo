@@ -309,6 +309,20 @@ export interface HomeApiProps {
   single_row_data_serializer?: SingleRowDataSerializer[];
   offer_slider_images: any[];
 }
+export interface GamingApiProps {
+  slider_images: any[];
+  featured_categories: FeaturedCategory[];
+  gaming_product: SingleProductProps[];
+  brand_list: BrandList[];
+  single_row_data_serializer?: SingleRowDataSerializer[];
+  offer_slider_images: any[];
+}
+export interface GamingPagination {
+count?:Number;
+previous?:string;
+next?:string;
+result?:SingleProductProps[];
+}
 
 // {
 //   "id": 1,
