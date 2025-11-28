@@ -95,7 +95,7 @@ type PageProps = (ProductType | CategoryType) & { count: number; page: number };
 
 const DynamicPage = ({ type, data, count }: PageProps) => {
     const availability =
-  data.quantity > 0
+  data?.quantity > 0
     ? "https://schema.org/InStock"
     : "https://schema.org/OutOfStock";
 
@@ -103,18 +103,18 @@ const DynamicPage = ({ type, data, count }: PageProps) => {
     "@context": "https://schema.org/",
     "@type": "Product",
     name: data.title,
-    description: data.full_description || data.short_description,
-    image: [data.thumbnail], 
-    sku: data.sku,
+    description: data?.full_description || data?.short_description,
+    image: [data?.thumbnail], 
+    sku: data?.sku,
     brand: {
       "@type": "Brand",
-      name: data.brand.title,
+      name: data?.brand?.title,
     },
     offers: {
       "@type": "Offer",
-      url: `https://blumenit.com/${data.slug}`,
+      url: `https://blumenit.com/${data?.slug}`,
       priceCurrency: "AED",
-      price: data.price,
+      price: data?.price,
       availability: availability,
       itemCondition: "https://schema.org/NewCondition",
     },
