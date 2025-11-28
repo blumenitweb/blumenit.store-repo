@@ -14,7 +14,6 @@ Disallow: /login/
 Disallow: /register/
 Disallow: /password-reset/
 
-SiteMap: https://blumenit.com/sitemap.xml
 
 User-agent: *
 Allow: /

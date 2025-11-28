@@ -252,7 +252,7 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
             <Grid item md={6} xs={12} alignItems="center">
               <Divider bg="gray.300" mb="0.5rem" />
               <H1 width="85%" mb="0.5rem" fontSize="20px">
-                {product?.short_description}
+                {product?.title}
               </H1>
               <FlexBox justifyContent="space-between">
                 <Typography fontSize="16px" mt="0.5rem">
