@@ -8,6 +8,7 @@ import Container from "../Container";
 import FlexBox from "../FlexBox";
 import Grid from "../grid/Grid";
 
+import ProductCard19 from "@component/product-cards/ProductCard19";
 const FeaturedProducts = ({ data }: { data: HomeProduct[] }) => {
   // const [selected, setSelected] = useState("");
 
@@ -44,7 +45,7 @@ const FeaturedProducts = ({ data }: { data: HomeProduct[] }) => {
                 xs={12}
                 key={item.id.toString()}
               >
-                <HomeProductCard item={item} />
+                <ProductCard19 key={item.id} {...item} />
               </Grid>
             ))}
           </Grid>

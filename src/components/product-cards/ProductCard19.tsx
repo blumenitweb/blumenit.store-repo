@@ -189,7 +189,7 @@ const ProductCard19: FC<SingleProductProps> = (props) => {
   const router = useRouter();
   return (
       <Link href={`/${slug}`}>
-        <a style={{ cursor: "pointer" }}
+        <a style={{ cursor: "pointer", minWidth:0}}
             className="card-hover">
           <Fragment>
             <CardMainContainer
@@ -274,7 +274,7 @@ const ProductCard19: FC<SingleProductProps> = (props) => {
                                 width={300}
                                 height={300}
                                 alt={title}
-                                objectFit="cover"
+                                style={{objectFit:"cover"}}
                                 layout="responsive"
                                 className="product-img"
                                 onLoadingComplete={() => setIsLoading(false)}
@@ -327,7 +327,8 @@ const ProductCard19: FC<SingleProductProps> = (props) => {
                       mb="1rem"
                       mt="15px"
                   >
-                    <div>
+<div style={{whiteSpace: item.is_new ? "normal" : "nowrap",
+ }}>
                       <H4 fontWeight={500}>
                         AED <span style={{ fontWeight: "bold" }}>{real_price}</span>
                       </H4>
