@@ -8,6 +8,7 @@ import useWindowSize from "../../hooks/useWindowSize";
 import Icon from "../icon/Icon";
 import NavLink from "../nav-link/NavLink";
 import StyledMobileNavigationBar from "./MobileNavigationBar.style";
+import Badge from "@mui/material/Badge";
 
 const MobileNavigationBar: React.FC = () => {
   const width = useWindowSize();
@@ -18,25 +19,21 @@ const MobileNavigationBar: React.FC = () => {
       <StyledMobileNavigationBar>
         {list.map((item) => (
           <NavLink className="link" href={item.href} key={item.title}>
-            {item.title === "Cart" && !!cartList.length && (
-              <FlexBox
-                borderRadius="300px"
-                bg="error.main"
-                // px="5px"
-                py="2px"
-                alignItems="center"
-                justifyContent="center"
-                ml="1rem"
-                mt="-9px"
-              >
-                <Tiny color="white" fontWeight="600">
-                  {cartList.length}
-                </Tiny>
-              </FlexBox>
-            )}
-            <Icon className="icon" variant="small">
-              {item.icon}
-            </Icon>
+<Badge
+  badgeContent={item.title === "Cart" ? cartList.length : 0}
+  invisible={item.title !== "Cart" || cartList.length === 0}
+  sx={{
+    "& .MuiBadge-badge": {
+      backgroundColor: "#F73F00",
+      color: "white",
+      fontWeight: 600,
+    },
+  }}
+>
+  <Icon className="icon" variant="small">
+    {item.icon}
+  </Icon>
+</Badge>
             {item.title}
           </NavLink>
         ))}

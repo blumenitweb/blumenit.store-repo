@@ -24,6 +24,7 @@ import { loginInfo } from "@redux/types/propsTypes";
 import { API_BASE_URL } from "pages/api/hello";
 import { toast } from "react-toastify";
 import axios from "axios";
+import { justifyContent } from "styled-system";
 
 // import { useAppContext } from "@context/app/AppContext";
 
@@ -149,10 +150,10 @@ const Login = () => {
   };
 
   return (
-    <StyledSessionCard style={{ marginTop: "20px" }}>
+    <StyledSessionCard>
       <FlexBox>
-        <div className="content">
-          <form>
+          <div className="content content-login">
+            <form>
             <Paragraph
               fontWeight={500}
               fontSize={20}
@@ -161,6 +162,7 @@ const Login = () => {
             >
               ACCOUNT LOGIN
             </Paragraph>
+              <FlexBox justifyContent="center">
             <H5
               fontWeight="400"
               fontSize="12px"
@@ -172,7 +174,8 @@ const Login = () => {
               Log in to get in the moment Update on <br />
               the things that interest you.
             </H5>
-
+            </FlexBox>
+            <Box className="loginComponent">
             <div
               style={{
                 color: "#000",
@@ -267,7 +270,7 @@ const Login = () => {
             <button className="loginButton" onClick={handleSubmit(onSubmit)}>
               LOGIN
             </button>
-
+              </Box>
             <Box mb="1rem">
               <Divider width="200px" mx="auto" />
 
@@ -284,8 +287,8 @@ const Login = () => {
                 </a>
               </FlexBox>
             </Box>
-          </form>
-          {/* <form>
+            </form>
+                      {/* <form>
             <div
               style={{
                 color: "#000",

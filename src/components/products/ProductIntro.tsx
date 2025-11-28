@@ -208,6 +208,7 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
                         height={600}
                         src={product?.product_images[selectedImage]?.file}
                         style={{ objectFit: "contain", cursor: "pointer" }}
+                        alt={product.title}
                       />
                     </FlexBox>
                   }
@@ -251,7 +252,7 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
             <Grid item md={6} xs={12} alignItems="center">
               <Divider bg="gray.300" mb="0.5rem" />
               <H1 width="85%" mb="0.5rem" fontSize="20px">
-                {product?.short_description}
+                {product?.title}
               </H1>
               <FlexBox justifyContent="space-between">
                 <Typography fontSize="16px" mt="0.5rem">
@@ -422,7 +423,7 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
                       <img width="76px" src={product?.brand?.logo} alt="logo" />
 
                       <Typography mt={3}>
-                        <a
+                        <p
                           style={{
                             cursor: "pointer",
                           }}
@@ -438,7 +439,7 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
                           >
                             compare
                           </Icon>
-                        </a>
+                        </p>
 
                         <Typography fontSize="10px">Add to Compare</Typography>
                       </Typography>

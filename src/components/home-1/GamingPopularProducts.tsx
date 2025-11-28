@@ -11,6 +11,7 @@ import { CategoriesProps } from "@redux/types/apiProps";
 import { useSelector } from "react-redux";
 import { useDispatch } from "react-redux";
 import { changeGamingPopularProducts } from "@redux/reducers/homeReducer";
+import ProductCard19 from "@component/product-cards/ProductCard19";
 
 const GamingPopularProducts = ({ data, data2 }: { data: any; data2: any }) => {
   var subData = data2?.slice(0, 8);
@@ -80,7 +81,7 @@ const GamingPopularProducts = ({ data, data2 }: { data: any; data2: any }) => {
           >
             {data?.map((item) => (
               <Box py="0.25rem" key={item.id.toString()}>
-                <HomeProductCard item={item} />
+                <ProductCard19 {...item} />
               </Box>
             ))}
           </Carousel>
