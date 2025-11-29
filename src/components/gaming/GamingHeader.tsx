@@ -56,7 +56,7 @@ const GamingHeader: React.FC<GamingProps> = ({ className, data, data2 }) => {
               <Grid item lg={3} md={3} sm={3} xs={4}>
                 <Card
                   onClick={() =>
-                    router.push(`sub-category/${item.slug}?page=1`)
+                    router.push(`/${item.slug}`)
                   }
                   className="mobilegamingCard"
                   backgroundColor={backgroundColor[ind]}
