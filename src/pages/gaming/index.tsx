@@ -20,7 +20,7 @@ import Box from "@component/Box";
 import GamingHeader from "@component/gaming/GamingHeader";
 import { GetServerSideProps, InferGetServerSidePropsType } from "next";
 import { API_BASE_URL } from "pages/api/hello";
-import { HomeApiProps } from "@redux/types/apiProps";
+import { GamingApiProps, HomeApiProps, GamingPagination } from "@redux/types/apiProps";
 import GamingPopularProducts from "@component/home-1/GamingPopularProducts";
 import { useAppSelector } from "@redux/hooks";
 import { useSelector } from "react-redux";
@@ -29,7 +29,7 @@ import { useEffect } from "react";
 import { storeGamingPopularProducts } from "@redux/reducers/homeReducer";
 
 const IndexPage = ({
-  data,
+  gaming_data,popular_data,featured_data
 }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
   const dispatch = useDispatch();
   const selectedId1 = useSelector((state: any) => state.homeData.selectedGaming);
@@ -46,13 +46,13 @@ const IndexPage = ({
           const data= await res.json();
           dispatch(storeGamingPopularProducts(data?.results));
         } catch (error) {
-          dispatch(storeGamingPopularProducts(data?.popular_product));
+          dispatch(storeGamingPopularProducts(popular_data?.result));
         }
         
       }
       fetchPopularProducts();
     }else{
-      dispatch(storeGamingPopularProducts(data?.popular_product));
+      dispatch(storeGamingPopularProducts(popular_data?.result));
     }
   }, [selectedId1]);
 
@@ -60,29 +60,29 @@ const IndexPage = ({
     <>
       <Box>
         <GamingHeader
-          data={data?.slider_images}
-          data2={data?.categories_with_logo_serializer}
+          data={gaming_data?.slider_images}
+          data2={gaming_data?.categories_with_logo_serializer}
         />
 
         <GamingPopularProducts
           data={popular_productData && popular_productData}
           data2={
-            data?.popular_categories_serializer &&
-            data?.popular_categories_serializer
+            gaming_data?.popular_categories_serializer &&
+            gaming_data?.popular_categories_serializer
           }
         />
         <ProductBanner
-          data={data?.poster_under_popular_products_data_serializer}
+          data={gaming_data?.poster_under_popular_products_data_serializer}
         />
         <FeaturedProducts
-          data={data?.featured_products && data?.featured_products}
+          data={featured_data?.result && featured_data?.result}
         />
         {/* <AllFeaturedProducts data={data?.featured_products} /> */}
         <ProductBanner2
-          data={data?.poster_under_featured_products_data_serializer}
+          data={gaming_data?.poster_under_featured_products_data_serializer}
         />
-        <ProductBanner3 data={data?.single_row_data_serializer} />
-        <AllBrands data={data?.brand_list && data?.brand_list}/>
+        <ProductBanner3 data={gaming_data?.single_row_data_serializer} />
+        <AllBrands data={gaming_data?.brand_list && gaming_data?.brand_list}/>
       </Box>
     </>
   );
@@ -93,8 +93,20 @@ IndexPage.layout = NavbarLayout;
 export default IndexPage;
 
 export const getServerSideProps: GetServerSideProps = async () => {
-  const res = await fetch(`${API_BASE_URL}/gaming-data/`);
-  const data: HomeApiProps = await res.json();
+  
+  const [page,popular,featured] = await Promise.all([
 
-  return { props: { data } };
+fetch(`${API_BASE_URL}/gaming-data/`),
+fetch(`${API_BASE_URL}/gaming-popular?limit=12&offset=0`),
+fetch(`${API_BASE_URL}/gaming-featured?limit=20&offset=0`)
+  ])
+
+  const [gaming_data, popular_data, featured_data] = await Promise.all([
+    page.json(),
+    popular.json(),
+    featured.json()
+  ]);
+
+
+  return { props: { gaming_data, popular_data, featured_data } };
 };

@@ -141,7 +141,7 @@ const ProductSearchResult = ({
                 as={Card}
             >
                 <H1 fontSize={25} fontWeight={500}>
-                    {titleData.title}
+                    {titleData?.title}
                 </H1>
                 <FlexBox alignItems="center" flexWrap="wrap">
 

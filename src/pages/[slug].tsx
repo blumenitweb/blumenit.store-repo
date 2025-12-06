@@ -19,7 +19,7 @@ import RelatedProducts from "@component/products/RelatedProducts";
 import Sidenav from "@component/sidenav/Sidenav";
 import Spinner from "@component/Spinner";
 import Pagination from "@component/pagination/Pagination";
-import { H5, H1, Paragraph, SemiSpan } from "@component/Typography";
+import { H5, H1, H2, Paragraph, SemiSpan } from "@component/Typography";
 import ProductCard1List from "@component/products/ProductCard1List";
 import ProductCard9List from "@component/products/ProductCard9List";
 import ProductFilterCardCat from "@component/products/ProductFilterCardCat";
@@ -94,6 +94,31 @@ type PageProps = (ProductType | CategoryType) & { count: number; page: number };
 // ------------------------- COMPONENT ---------------------------
 
 const DynamicPage = ({ type, data, count }: PageProps) => {
+    const availability =
+  data?.quantity > 0
+    ? "https://schema.org/InStock"
+    : "https://schema.org/OutOfStock";
+
+    const jsonLd = {
+    "@context": "https://schema.org/",
+    "@type": "Product",
+    name: data.title,
+    description: data?.full_description || data?.short_description,
+    image: [data?.thumbnail], 
+    sku: data?.sku,
+    brand: {
+      "@type": "Brand",
+      name: data?.brand?.title,
+    },
+    offers: {
+      "@type": "Offer",
+      url: `https://blumenit.com/${data?.slug}`,
+      priceCurrency: "AED",
+      price: data?.price,
+      availability: availability,
+      itemCondition: "https://schema.org/NewCondition",
+    },
+  };
     const [selectedOption, setSelectedOption] = useState("specifications");
     const router = useRouter();
     const shareUrl = `${APP_URL}/${router.query.slug}`;
@@ -168,8 +193,8 @@ const DynamicPage = ({ type, data, count }: PageProps) => {
             <Head>
                 <title>
                     {type === "product"
-                        ? data.meta_title
-                        : data.details?.meta_title}
+                        ? data.meta_title || data.title
+                        : data.details?.meta_title || data.details?.title}
                 </title>
                 <meta
                     name="title"
@@ -207,20 +232,33 @@ const DynamicPage = ({ type, data, count }: PageProps) => {
                 <meta property="og:image" content="/og-image.jpg" />
                 <meta property="og:image:width" content="1200" />
                 <meta property="og:image:height" content="630" />
+                <script      type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
             </Head>
 
             {type === "product" ? (
                 <>
+                    {data.meta_description && (
+                        <Box flex="1 1 100%" minWidth="300px" pb="50px">
+                            <H2 fontSize={16} fontWeight={500} className="product-meta-description">
+                                {data.meta_description}
+                            </H2>
+                        </Box>
+                    )}
+
                     <ProductIntro {...data} />
 
-                    <Box flex="1 1 100%" minWidth="300px" pt="50px">
-                        <H1 fontSize={16} fontWeight={500}>
-                            {data.meta_description}
-                        </H1>
-                    </Box>
+                    <div
+                        className="category-info"
+                        dangerouslySetInnerHTML={{
+                            __html: decodeHtml(data.details_1),
+                        }}
+                    ></div>
 
-                    <FlexBox borderBottom="1px solid" borderColor="gray.400" mt="80px" mb="26px">
-                        <H5 className="cursor-pointer" mr="25px" p="4px 10px"
+
+                    <FlexBox borderBottom="1px solid" borderColor="gray.400" mt="80px" mb="26px" minWidth={0}>
+                        <H5 className="cursor-pointer" mr="5px" p="4px 10px"
                             color={selectedOption === "specifications" ? "customColors.base" : "text.muted"}
                             borderBottom={selectedOption === "specifications" && "2px solid"}
                             borderColor="customColors.base"
@@ -228,7 +266,7 @@ const DynamicPage = ({ type, data, count }: PageProps) => {
                             Specifications
                         </H5>
 
-                        <H5 className="cursor-pointer" mr="25px" p="4px 10px"
+                        <H5 className="cursor-pointer" mr="5px" p="4px 10px"
                             color={selectedOption === "description" ? "primary.main" : "text.muted"}
                             borderBottom={selectedOption === "description" && "2px solid"}
                             borderColor="primary.main"
@@ -252,13 +290,6 @@ const DynamicPage = ({ type, data, count }: PageProps) => {
                     </Box>
 
                     <RelatedProducts data={data?.related_products || []} />
-
-                    <div
-                        className="category-info"
-                        dangerouslySetInnerHTML={{
-                            __html: decodeHtml(data.details_1),
-                        }}
-                    ></div>
                 </>
             ) : (
                 <Box mt="40px">
