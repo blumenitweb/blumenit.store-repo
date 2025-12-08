@@ -44,9 +44,43 @@ Blog.layout = CheckoutNavLayout;
 export default Blog;
 
 export const getServerSideProps: GetServerSideProps = async () => {
-  const [res] = await Promise.all([fetch(`${API_BASE_URL}/blog-list/`)]);
+    const fetchData = async (url: string, allResults: any[] = []): Promise<any[]> => {
+        const res = await fetch(url);
+        const data = await res.json();
 
-  const data: BlogListProps = await res.json();
+        const newResults = [...allResults, ...data.results];
 
-  return { props: { data } };
+        // If there's a next page, recursively fetch it
+        if (data.next) {
+            return fetchData(data.next, newResults);
+        }
+
+        return newResults;
+    };
+
+    try {
+        const allResults = await fetchData(`${API_BASE_URL}/blog-list/`);
+        return {
+            props: {
+                data: {
+                    count: allResults.length,
+                    results: allResults,
+                    next: null,
+                    previous: null,
+                },
+            },
+        };
+    } catch (error) {
+        console.error("Failed to fetch blog data:", error);
+        return {
+            props: {
+                data: {
+                    count: 0,
+                    results: [],
+                    next: null,
+                    previous: null,
+                },
+            },
+        };
+    }
 };
