@@ -180,7 +180,32 @@ const PaymentForm = ({ data }: { data: PaymentMethodprops[] }) => {
             // dispatch(clearCart());
             // dispatch(clearCoupon());
             router.push(`${payment_data.link}`);
-          } else {
+          }else if(payment_type == 6){
+              const payment_response = await fetch(`${API_BASE_URL}/payment/${orderId}`,{
+                method:"GET",
+                headers:{
+                "Content-type": "application/json",
+                "Authorization": `Bearer ${token}`,
+              },
+              });
+          const payment_data = await payment_response.json();
+            // dispatch(clearCart());
+            // dispatch(clearCoupon());
+              if(payment_data.link){
+                            router.push(`${payment_data.link}`);          } 
+
+              
+              else{
+              toast("Sorry this method is temporary unavailable", {
+              position: "top-right",
+              autoClose: 5000,
+              hideProgressBar: false,
+              closeOnClick: true,
+              pauseOnHover: true,
+              draggable: true,
+            });
+              }}
+          else {
             dispatch(clearCart());
             dispatch(clearCoupon());
             toast("Checkout Successful", {
