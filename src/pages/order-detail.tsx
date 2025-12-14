@@ -18,9 +18,9 @@ import { addOrderDetails } from "@redux/reducers/orderReducer";
 
 const OrderDetail = ({
   order_id,
-  transaction_token
+  transaction_token,
+  status
 }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
-
   const router = useRouter();
   const dispatch = useDispatch();
   const [checkoutDetails1, setCheckoutDetails1] = useState<any>();
@@ -29,6 +29,32 @@ const OrderDetail = ({
   // if (!userInfo?.access_token) {
   //   token = userInfo?.data?.access_token;
   // }
+
+  React.useEffect(() => {
+    if (status) {
+      if (status === "success") {
+        toast.success("Order Successful", {
+          position: "top-right",
+          autoClose: 5000,
+          hideProgressBar: false,
+          closeOnClick: true,
+          pauseOnHover: true,
+          draggable: true,
+          progress: undefined,
+        });
+      } else if (status === "failed") {
+        toast.error("Order Failed", {
+          position: "top-right",
+          autoClose: 5000,
+          hideProgressBar: false,
+          closeOnClick: true,
+          pauseOnHover: true,
+          draggable: true,
+          progress: undefined,
+        });
+      }
+    }
+  }, [status]);
 
   const getCheckoutDetails = async (order_id: number, transaction_token: number) => {
     // const config = {
@@ -115,8 +141,9 @@ export default OrderDetail;
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const order_id = context.query.orderId || null;
+  const status = context.query.status || null;
   const transaction_token = context.query.TransactionToken || null;
   return {
-    props: { order_id,transaction_token }, // will be passed to the page component as props
+    props: { order_id,transaction_token, status }, // will be passed to the page component as props
   };
 };

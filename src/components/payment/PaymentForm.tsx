@@ -204,8 +204,10 @@ const PaymentForm = ({ data }: { data: PaymentMethodprops[] }) => {
               pauseOnHover: true,
               draggable: true,
             });
-              }}
-          else {
+              }
+          } else if (payment_type == 7) {
+            router.push(`${data1.paypal_approval_url}`);
+          } else {
             dispatch(clearCart());
             dispatch(clearCoupon());
             toast("Checkout Successful", {
@@ -412,15 +414,37 @@ const PaymentForm = ({ data }: { data: PaymentMethodprops[] }) => {
           />
         </PaymentOption> */}
       </Card2>
+
       <div style={{ float: "right", marginTop: "20px" }}>
-        <Link href="/order-detail">
-          <Button disabled={block} style={{ backgroundColor: "#127DC6", color: "white", }} variant="contained" type="submit" fullwidth
-             onClick={handleSubmit(onSubmit)}
-          >
-            PLACE ORDER
-          </Button>
-        </Link>
+        {payment_type === 7 ? (
+            // PayPal → NO Link wrapper
+            <Button
+                disabled={block}
+                style={{ backgroundColor: "#127DC6", color: "white" }}
+                variant="contained"
+                type="submit"
+                fullwidth
+                onClick={handleSubmit(onSubmit)}
+            >
+              PLACE ORDER
+            </Button>
+        ) : (
+            // Other payment methods → WITH Link
+            <Link href="/order-detail">
+              <Button
+                  disabled={block}
+                  style={{ backgroundColor: "#127DC6", color: "white" }}
+                  variant="contained"
+                  type="submit"
+                  fullwidth
+                  onClick={handleSubmit(onSubmit)}
+              >
+                PLACE ORDER
+              </Button>
+            </Link>
+        )}
       </div>
+
 
     </Fragment>
   );
