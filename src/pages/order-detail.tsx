@@ -76,6 +76,7 @@ const OrderDetail = ({
         },
       });  
       const data1 = await data.json();
+    
       if (data1.payment_type == 5) {
         const payment_data = await fetch(`${API_BASE_URL}/online-payment-verification/${order_id}/${transaction_token}`, {
           method: "GET",
@@ -99,7 +100,22 @@ const OrderDetail = ({
           });
         }
       }
-      
+      if(data1.payment_type == 6 ){
+        if(sessionStorage.getItem("paymentSuccess") == data1.id  && data1.order_status=="CONFIRMED"){
+             toast.success("Order Successful", {
+          position: "top-right",
+          autoClose: 5000,
+          hideProgressBar: false,
+          closeOnClick: true,
+          pauseOnHover: true,
+          draggable: true,
+          progress: undefined,
+        });
+        sessionStorage.removeItem("paymentSuccess");
+        dispatch(clearCart());
+        dispatch(clearCoupon());
+      }}
+
       setCheckoutDetails1(data1);
       dispatch(addOrderDetails(data1))
      

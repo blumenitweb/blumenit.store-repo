@@ -192,9 +192,9 @@ const PaymentForm = ({ data }: { data: PaymentMethodprops[] }) => {
             // dispatch(clearCart());
             // dispatch(clearCoupon());
               if(payment_data.link){
-                            router.push(`${payment_data.link}`);          } 
-
-              
+              router.push(`${payment_data.link}`);
+                        sessionStorage.setItem("paymentSuccess", orderId);
+            } 
               else{
               toast("Sorry this method is temporary unavailable", {
               position: "top-right",
