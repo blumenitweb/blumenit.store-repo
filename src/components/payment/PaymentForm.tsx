@@ -180,6 +180,33 @@ const PaymentForm = ({ data }: { data: PaymentMethodprops[] }) => {
             // dispatch(clearCart());
             // dispatch(clearCoupon());
             router.push(`${payment_data.link}`);
+          }else if(payment_type == 6){
+              const payment_response = await fetch(`${API_BASE_URL}/payment/${orderId}`,{
+                method:"GET",
+                headers:{
+                "Content-type": "application/json",
+                "Authorization": `Bearer ${token}`,
+              },
+              });
+          const payment_data = await payment_response.json();
+            // dispatch(clearCart());
+            // dispatch(clearCoupon());
+              if(payment_data.link){
+              router.push(`${payment_data.link}`);
+                        sessionStorage.setItem("paymentSuccess", orderId);
+            } 
+              else{
+              toast("Sorry this method is temporary unavailable", {
+              position: "top-right",
+              autoClose: 5000,
+              hideProgressBar: false,
+              closeOnClick: true,
+              pauseOnHover: true,
+              draggable: true,
+            });
+              }
+          } else if (payment_type == 7) {
+            router.push(`${data1.paypal_approval_url}`);
           } else {
             dispatch(clearCart());
             dispatch(clearCoupon());
@@ -387,15 +414,37 @@ const PaymentForm = ({ data }: { data: PaymentMethodprops[] }) => {
           />
         </PaymentOption> */}
       </Card2>
+
       <div style={{ float: "right", marginTop: "20px" }}>
-        <Link href="/order-detail">
-          <Button disabled={block} style={{ backgroundColor: "#127DC6", color: "white", }} variant="contained" type="submit" fullwidth
-             onClick={handleSubmit(onSubmit)}
-          >
-            PLACE ORDER
-          </Button>
-        </Link>
+        {payment_type === 7 ? (
+            // PayPal → NO Link wrapper
+            <Button
+                disabled={block}
+                style={{ backgroundColor: "#127DC6", color: "white" }}
+                variant="contained"
+                type="submit"
+                fullwidth
+                onClick={handleSubmit(onSubmit)}
+            >
+              PLACE ORDER
+            </Button>
+        ) : (
+            // Other payment methods → WITH Link
+            <Link href="/order-detail">
+              <Button
+                  disabled={block}
+                  style={{ backgroundColor: "#127DC6", color: "white" }}
+                  variant="contained"
+                  type="submit"
+                  fullwidth
+                  onClick={handleSubmit(onSubmit)}
+              >
+                PLACE ORDER
+              </Button>
+            </Link>
+        )}
       </div>
+
 
     </Fragment>
   );
