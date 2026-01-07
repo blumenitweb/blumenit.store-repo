@@ -500,7 +500,24 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
             return { notFound: true };
         }
     }
-
+    try {
+        const filePath = path.join(process.cwd(), "public", "oldurl_mapping.json");
+        const fileContents = fs.readFileSync(filePath, "utf-8");
+        const mapping = JSON.parse(fileContents);
+        const newurl = mapping[`https://www.blumenit.com/${slug}`];
+        if (newurl) {
+            console.log(`Redirecting old → /${slug} → ${newurl}`);
+            return {
+                redirect: {
+                    destination: newurl,
+                    permanent: true,
+                },
+            };
+        }
+    } catch (err) {
+        console.error("Mapping file read failed:", err);
+        return { notFound: true };
+    }
     // 🔹 Redirect to clean URL if page=1
     if (rawPage === "1") {
         return {
