@@ -14,13 +14,12 @@ const ProductBanner: React.FC <any>= (data) => {
       <Grid container spacing={3}>
         {data?.data?.map((item: any, ind: any) => (
           <Grid item xs={12} lg={4} md={6} key={ind}>
-            <Link 
+            {/* <Link 
             // href={`${item?.banner_link}`}
             href={`${item?.image_url}`}
-            >
+            > */}
           <FlexBox
             style={{
-              cursor:"pointer",
               backgroundImage: `url(${item?.image})`,
               width: "100%",
               backgroundRepeat: "no-repeat",
@@ -37,7 +36,6 @@ const ProductBanner: React.FC <any>= (data) => {
               {/* <h2>Offer</h2> */}
             </HeadLine>
           </FlexBox>
-          </Link>
         </Grid>
         ))}
       </Grid>
