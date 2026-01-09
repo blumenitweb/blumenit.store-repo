@@ -6,7 +6,7 @@ import FlexBox from "@component/FlexBox";
 
   return (
     <Container mb="40px" >
-      <a style={{cursor:"pointer"}}  target="_blank" href= {`${data?.data[0]?.bottom_banner_url}`}>
+      {/* <a style={{cursor:"pointer"}}  target="_blank" href= {`${data?.data[0]?.bottom_banner_url}`}> */}
          <FlexBox className="banner3"
           style={{
             backgroundImage: `url(${data?.data && data?.data[0]?.bottom_banner})`,
@@ -23,7 +23,7 @@ import FlexBox from "@component/FlexBox";
  
         
         </FlexBox>     
-         </a>
+         {/* </a> */}
 
     </Container>
 
