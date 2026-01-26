@@ -233,11 +233,17 @@ const OrderDetails = () => {
             </H5>
             {orderDetails1?.delivery_address ? (
               <>
-                {orderDetails1?.delivery_address?.map((item) => (
-                  <Paragraph fontSize="14px" my="0px">
-                    {item?.name ? item?.name : ""} &nbsp; {item?.phone ? item?.phone : ""} &nbsp; {item?.address ? item?.address : ""} &nbsp; {item?.city ? item?.city : ""} &nbsp; {item?.state ? item?.state : ""} &nbsp; {item?.country ? item?.country : ""} &nbsp; {item?.pincode ? item?.pincode : ""}
-                  </Paragraph>
-                ))}
+       {orderDetails1?.delivery_address?.map(item => (
+  <Paragraph key={item.id} fontSize="14px" my="0px">
+    {item?.name ?? ""}&nbsp;
+    {item?.phone ?? ""}&nbsp;
+    {item?.address ?? ""}&nbsp;
+    {item?.city ?? ""}&nbsp;
+    {item?.state ?? ""}&nbsp;
+    {item?.country?.title ?? ""}&nbsp;
+    {item?.pincode ?? ""}
+  </Paragraph>
+))}
               </>
             ) : (
               <Paragraph fontSize="14px" my="0px">
@@ -339,7 +345,20 @@ const OrderDetails = () => {
               }</H6>
             </FlexBox>
 
+         {orderDetails1?.platform_charge > 0.00 && (
          
+
+            <FlexBox
+              justifyContent="space-between"
+              alignItems="center"
+              mb="0.5rem"
+            >
+              <Typography fontSize="14px" color="text.hint">
+                {orderDetails1?.payment_title} charge:
+              </Typography>
+              <H6 my="0px">AED {Number(orderDetails1?.platform_charge).toFixed(2)}</H6>
+            </FlexBox>
+          )}
 
             <FlexBox
               justifyContent="space-between"
