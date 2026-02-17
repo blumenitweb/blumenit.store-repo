@@ -377,7 +377,7 @@ const About = () => {
                 <Grid item xs={12} sm={6} md={3}>
                     <Card
                         component={Link}
-                        href="/gaming-workstations-intel"
+                        // href="/gaming-workstations-intel"
                         sx={{
                             height: "100%",
                             display: "flex",
@@ -480,7 +480,7 @@ const About = () => {
                 <Grid item xs={12} sm={6} md={3}>
                     <Card
                         component={Link}
-                        href="/central-gaming-hardware"
+                        // href="/central-gaming-hardware"
                         sx={{
                             height: "100%",
                             display: "flex",
@@ -582,7 +582,7 @@ const About = () => {
                 <Grid item xs={12} sm={6} md={3}>
                     <Card
                         component={Link}
-                        href="/expert-technical-support"
+                        // href="/expert-technical-support"
                         sx={{
                             height: "100%",
                             display: "flex",
