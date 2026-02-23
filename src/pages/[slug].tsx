@@ -103,12 +103,21 @@ const DynamicPage = ({ type, data, count }: PageProps) => {
     "@context": "https://schema.org/",
     "@type": "Product",
     name: data.title,
-    description: data?.full_description || data?.short_description,
+    description:  data?.short_description,
+  gtin12: data?.gtin?.length === 12 ? [data.gtin] : [],
+  gtin13: data?.gtin?.length === 13 ? [data.gtin] : [],
+    mpn : data?.mpn || data?.bar_code,
+
     image: [data?.thumbnail], 
     sku: data?.sku,
     brand: {
       "@type": "Brand",
       name: data?.brand?.title,
+    },
+    url :`https://blumenit.com/${data?.slug}`,
+    category:{
+        "@type":"Thing",
+        name:data?.product_category?.title
     },
     offers: {
       "@type": "Offer",
@@ -117,6 +126,9 @@ const DynamicPage = ({ type, data, count }: PageProps) => {
       price: data?.price,
       availability: availability,
       itemCondition: "https://schema.org/NewCondition",
+      acceptedPaymentMethod:["http://purl.org/goodrelations/v1#VISA",
+                        "http://purl.org/goodrelations/v1#COD",
+                        "http://purl.org/goodrelations/v1#MasterCard"]
     },
   };
     const [selectedOption, setSelectedOption] = useState("specifications");
