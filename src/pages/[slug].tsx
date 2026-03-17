@@ -123,7 +123,7 @@ const DynamicPage = ({ type, data, count }: PageProps) => {
       "@type": "Offer",
       url: `https://blumenit.com/${data?.slug}`,
       priceCurrency: "AED",
-      price: `${data?.price}`,
+      price: `${Number(data?.price).toFixed(2)}`,
       availability: availability,
       itemCondition: "https://schema.org/NewCondition",
       acceptedPaymentMethod:["http://purl.org/goodrelations/v1#VISA",
