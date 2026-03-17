@@ -123,7 +123,7 @@ const DynamicPage = ({ type, data, count }: PageProps) => {
       "@type": "Offer",
       url: `https://blumenit.com/${data?.slug}`,
       priceCurrency: "AED",
-      price: data?.price,
+      price: `${data?.price}`,
       availability: availability,
       itemCondition: "https://schema.org/NewCondition",
       acceptedPaymentMethod:["http://purl.org/goodrelations/v1#VISA",
@@ -269,7 +269,7 @@ const DynamicPage = ({ type, data, count }: PageProps) => {
                     ></div>
 
 
-                    <FlexBox borderBottom="1px solid" borderColor="gray.400" mt="80px" mb="26px" minWidth={0}>
+                    {/* <FlexBox borderBottom="1px solid" borderColor="gray.400" mt="80px" mb="26px" minWidth={0}>
                         <H5 className="cursor-pointer" mr="5px" p="4px 10px"
                             color={selectedOption === "specifications" ? "customColors.base" : "text.muted"}
                             borderBottom={selectedOption === "specifications" && "2px solid"}
@@ -293,12 +293,13 @@ const DynamicPage = ({ type, data, count }: PageProps) => {
                             onClick={handleOptionClick("review")}>
                             Review {data?.product_reviews && `(${data?.product_reviews?.length})`}
                         </H5>
-                    </FlexBox>
+                    </FlexBox> */}
 
                     <Box mb="50px">
-                        {selectedOption === "description" && <ProductDescription {...data} />}
-                        {selectedOption === "review" && <ProductReview {...data} />}
-                        {selectedOption === "specifications" && <ProductSpecification {...data} />}
+                        <ProductSpecification {...data} />
+                         <ProductDescription {...data} />
+                         <ProductReview {...data} />
+
                     </Box>
 
                     <RelatedProducts data={data?.related_products || []} />
