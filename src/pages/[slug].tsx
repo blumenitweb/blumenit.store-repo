@@ -108,7 +108,7 @@ const DynamicPage = ({ type, data, count }: PageProps) => {
   gtin13: data?.gtin?.length === 13 ? [data.gtin] : [],
     mpn : data?.mpn || data?.bar_code,
 
-    image: data?.product_images[0].file, 
+    image: data?.product_images?.[0]?.file, 
     sku: data?.sku,
     brand: {
       "@type": "Brand",
