@@ -1,8 +1,12 @@
+// "use client";
+
 import Image from "@component/Image";
+
+// import Script from "next/script";
 import { changeCartAmount } from "@redux/reducers/cartReducer";
 import Link from "next/link";
 import { useRouter } from "next/router";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState,useRef } from "react";
 import Avatar from "../avatar/Avatar";
 import Box from "../Box";
 import Button from "../buttons/Button";
@@ -27,7 +31,7 @@ import { toast } from "react-toastify";
 import { SingleProductProps } from "@redux/types/apiProps";
 import { addToCompare, addToWishlist } from "@redux/reducers/productReducer";
 import { APP_URL } from "pages/api/hello";
-import Spinner from "@component/Spinner";
+// import Spinner from "@component/Spinner";
 export interface ProductIntroProps {
   imgUrl?: string[];
   title: string;
@@ -40,6 +44,30 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
   const [product_warranty, setProductWarranty] = useState(null);
   const [warranty_value, setWarrantyValue] = useState(0);
   const [warranty_type, setWarrantyType] = useState("");
+  const [showAllAttributes, setShowAllAttributes] = useState(false);
+// const tabbyInitialized = useRef(false);
+// const initTabbyPromo = () => {
+//   if (
+//     typeof window === "undefined" ||
+//     !(window as any).TabbyPromo ||
+//     tabbyInitialized.current
+//   ) {
+//     return;
+//   }
+
+//   new (window as any).TabbyPromo({
+//     selector: "#TabbyPromo",
+//     currency: "AED",
+//     price: Number(real_price).toFixed(2),
+//     lang: "en",
+//     source: "product",
+//     shouldInheritBg: false,
+//     publicKey: "YOUR_PUBLIC_KEY",
+//     merchantCode: "YOUR_MERCHANT_CODE",
+//   });
+
+//   tabbyInitialized.current = true;
+// };
 
   const router = useRouter();
   const real_price =
@@ -195,11 +223,34 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
 
   return (
     <>
+    {/* <Script
+  src="https://checkout.tabby.ai/tabby-promo.js"
+  strategy="afterInteractive"
+  onLoad={initTabbyPromo}
+/> */}
+
       {product.id ? (
         <Box overflow="hidden">
           <Grid container justifyContent="center" spacing={12}>
             <Grid item md={6} xs={12} alignItems="center">
               <Box>
+                {product?.product_category_breadcrumb && product?.product_category_breadcrumb?.length > 0 && (
+                  <FlexBox mb="1rem" alignItems="center">
+                    <Link href="/">
+                      <a style={{ color: "#007bff", textDecoration: "none", cursor: "pointer" }}>
+                        Home
+                      </a>
+                    </Link>
+                    {product?.product_category_breadcrumb
+                      ?.sort((a, b) => a.level - b.level)
+                      ?.map((breadcrumb, index) => (
+                        <span key={breadcrumb.id}>
+                          <span style={{ margin: "0 8px", color: "#666" }}>&gt;</span>
+                          <span style={{ color: "#333" }}>{breadcrumb.title}</span>
+                        </span>
+                      ))}
+                  </FlexBox>
+                )}
                 <ProductModal
                   handle={
                     <FlexBox justifyContent="center" mb="50px">
@@ -273,19 +324,34 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
                 </FlexBox>
               </FlexBox>
               <Divider bg="gray.300" mb="0.5rem" />
-              <H6 mb="0.1rem" fontSize="20px">
+              {/* <H6 mb="0.1rem" fontSize="20px">
                 Key Features
-              </H6>
-              {product?.product_specification?.map(
-                (spec) =>
-                  spec?.title_name === "Key Features" &&
-                  spec?.specification_values.map((spe, ind) => (
-                    <Typography fontSize="16px" mt="0.5rem" key={ind}>
+              </H6> */}
+              {product?.attributes?.slice(0, showAllAttributes ? product?.attributes?.length : 5).map(
+                (at) =>
+               
+                    <Typography fontSize="16px" mt="0.5rem" key={at.id}>
                       <li>
-                        <Customspan>{spe.key}:</Customspan> {spe?.value}
+                        <Customspan>{at.attribute}:</Customspan> {at?.value}
                       </li>
                     </Typography>
-                  ))
+                  )
+              }
+              {product?.attributes?.length > 5 && (
+                <Button
+                  onClick={() => setShowAllAttributes(!showAllAttributes)}
+                  style={{
+                    background: "none",
+                    border: "none",
+                    color: "#007bff",
+                    cursor: "pointer",
+                    padding: "8px 0",
+                    fontSize: "14px",
+                    textDecoration: "underline",
+                  }}
+                >
+                  {showAllAttributes ? "See Less" : "See More"}
+                </Button>
               )}
               <Divider bg="gray.300" mb="0.5rem" />
               {/* {product?.warranty && (
@@ -642,6 +708,7 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
                         </Icon>
                         Add to Cart
                     </Button>
+  {/* <div id="TabbyPromo" /> */}
 
                   {product.product_condition === "null" && (
                     <FlexBox alignItems="center" ml="20px" mt="-0.5rem">
