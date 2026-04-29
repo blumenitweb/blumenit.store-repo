@@ -61,7 +61,6 @@ const DynamicMultiSlugPage = ({ type, data, count, page }: PageProps) => {
 
     const { sortBy } = useSelector(selectCategoryItems);
     const { filteredProducts, loading } = useSelector(selectFilteredProducts);
-
     const [view, setView] = useState("grid");
     const [filterStart, setFilterStart] = useState(false);
     const [filterOption, setFilterOption] = useState<any>([]);
@@ -130,7 +129,7 @@ const DynamicMultiSlugPage = ({ type, data, count, page }: PageProps) => {
                     property="og:description"
                     content={data?.meta_description || data?.details?.meta_description || ""}
                 />
-                <meta property="og:image" content="/og-image.jpg" />
+                <meta property="og:image" content={type === "product" && data.product_images?.[0]?.file ? data.product_images[0].file : "/Blumen-IT.png"} />
                 <meta property="og:image:width" content="1200" />
                 <meta property="og:image:height" content="630" />
             </Head>
