@@ -6,16 +6,16 @@ import Box from "@component/Box";
 import Icon from "@component/icon/Icon";
 import FlexBox from "@component/FlexBox";
 
-import { FC, useState, Fragment, useCallback } from "react";
+import { FC, useState, Fragment } from "react";
 import { IconButton } from "@component/new-home-page/buttons";
 import { H3, H4, Paragraph } from "@component/Typography";
 
 import { SingleProductProps } from "@models/apiProps";
-import { useRouter } from "next/router";
+// import { useRouter } from "next/router";
 import { useDispatch } from "react-redux";
 import { toast } from "react-toastify";
 import { addToCompare, addToWishlist } from "@redux/reducers/productReducer";
-import { changeCartAmount } from "@redux/reducers/cartReducer";
+// import { changeCartAmount } from "@redux/reducers/cartReducer";
 
 import { IoIosHeartEmpty, IoMdHeart, IoIosGitCompare  } from "react-icons/io";
 
@@ -70,15 +70,15 @@ const FavouriteButton = styled(IconButton)({
 });
 
 // ==============================================================
-type ProductCard19Props = {
-  img: string;
-  name: string;
-  slug: string;
-  price: number;
-  reviews: number;
-  images: string[];
-  id: string | number;
-};
+// type ProductCard19Props = {
+//   img: string;
+//   name: string;
+//   slug: string;
+//   price: number;
+//   reviews: number;
+//   images: string[];
+//   id: string | number;
+// };
 // ==============================================================
 
 const ProductCard19: FC<SingleProductProps> = (props) => {
@@ -95,10 +95,11 @@ const ProductCard19: FC<SingleProductProps> = (props) => {
 
   const item = props;
   const [isFavorite, setIsFavorite] = useState(false);
-  const [open, setOpen] = useState(false);
-  const toggleDialog = useCallback(() => {
-    setOpen((open) => !open);
-  }, []);
+  const isSpecialBrand = item?.brand?.id === 381;
+  // const [open, setOpen] = useState(false);
+  // const toggleDialog = useCallback(() => {
+  //   setOpen((open) => !open);
+  // }, []);
   const dispatch = useDispatch();
   const real_price =
     (offer_discount_price && offer_discount_price_type === "percentage") ||
@@ -108,32 +109,32 @@ const ProductCard19: FC<SingleProductProps> = (props) => {
       ? price - offer_discount_price
       : item.price?.toFixed(2);
   // handle favourite
-  const handleFavorite = () => setIsFavorite((fav) => !fav);
-  const handleCartAmountChange = (amount: number) => {
-    dispatch(
-      changeCartAmount({
-        name: item?.title && item?.title,
-        qty: amount && amount,
-        price: real_price && real_price,
-        real_price: item?.offer_discount_id ? item?.price : null,
-        imgUrl: item?.thumbnail && item?.thumbnail,
-        id: item?.id && item?.id,
-        vat: item?.vat && item?.vat,
-        total_quantity: item?.total_quantity && item?.total_quantity,
-        product_warranty: null,
-        offer_product: item?.offer_discount_id ? item?.offer_discount_id : null,
-      })
-    );
-    toast(`Added to cart`, {
-      position: "top-right",
-      autoClose: 2000,
-      hideProgressBar: true,
-      closeOnClick: true,
-      pauseOnHover: true,
-      draggable: true,
-      progress: undefined,
-    });
-  };
+  // const handleFavorite = () => setIsFavorite((fav) => !fav);
+  // const handleCartAmountChange = (amount: number) => {
+  //   dispatch(
+  //     changeCartAmount({
+  //       name: item?.title && item?.title,
+  //       qty: amount && amount,
+  //       price: real_price && real_price,
+  //       real_price: item?.offer_discount_id ? item?.price : null,
+  //       imgUrl: item?.thumbnail && item?.thumbnail,
+  //       id: item?.id && item?.id,
+  //       vat: item?.vat && item?.vat,
+  //       total_quantity: item?.total_quantity && item?.total_quantity,
+  //       product_warranty: null,
+  //       offer_product: item?.offer_discount_id ? item?.offer_discount_id : null,
+  //     })
+  //   );
+  //   toast(`Added to cart`, {
+  //     position: "top-right",
+  //     autoClose: 2000,
+  //     hideProgressBar: true,
+  //     closeOnClick: true,
+  //     pauseOnHover: true,
+  //     draggable: true,
+  //     progress: undefined,
+  //   });
+  // };
   // Calculate the discount amount
   const discountAmount = Number(real_price) - Number(discount_amount);
 
@@ -186,7 +187,7 @@ const ProductCard19: FC<SingleProductProps> = (props) => {
   const [isCompared, setIsCompared] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
 
-  const router = useRouter();
+  // const router = useRouter();
   return (
       <Link href={`/${slug}`}>
         <a style={{ cursor: "pointer", minWidth:0}}
@@ -266,19 +267,30 @@ const ProductCard19: FC<SingleProductProps> = (props) => {
               </FlexBox>
               <CardBox mt={"5px"} mb={"6px"}>
                 <CardMedia>
-                    <Link href={`/product/${slug}`} passHref>
+                    <Link href={`/${slug}`} passHref>
                         <div className="image-wrapper">
                             {isLoading && <div className="shimmer" />}
-                            <Image
-                                src={thumbnail}
-                                width={300}
-                                height={300}
-                                alt={title}
-                                style={{objectFit:"cover"}}
-                                layout="responsive"
-                                className="product-img"
-                                onLoadingComplete={() => setIsLoading(false)}
-                            />
+
+
+                            {thumbnail ? (
+                                <Image
+                                    src={thumbnail}
+                                    width={300}
+                                    height={300}
+                                    alt={title}
+                                    style={{objectFit:"cover"}}
+                                    layout="responsive"
+                                    className="product-img"
+                                    onLoadingComplete={() => setIsLoading(false)}
+                                />
+                            ) : (
+                                <img
+                                    src="/assets/images/placeholder.png"
+                                    alt={title}
+                                    style={{objectFit:"cover", width: "100%", height: "auto"}}
+                                    className="product-img"
+                                />
+                            )}
                         </div>
                     </Link>
 
@@ -329,22 +341,30 @@ const ProductCard19: FC<SingleProductProps> = (props) => {
                   >
 <div style={{whiteSpace: item.is_new ? "normal" : "nowrap",
  }}>
-                      <H4 fontWeight={500}>
-                        AED <span style={{ fontWeight: "bold" }}>{real_price}</span>
-                      </H4>
+                      {isSpecialBrand ? (
+                        <H4 fontWeight={500}>
+                          Call for Enquiry
+                        </H4>
+                      ) : (
+                        <>
+                          <H4 fontWeight={500}>
+                            AED <span style={{ fontWeight: "bold" }}>{real_price}</span>
+                          </H4>
 
-                      {real_price === item.price?.toFixed(2) ? null : (
-                          <H3
-                              style={{
-                                color: "#B7B7B7",
-                                fontSize: 11.35,
-                                fontWeight: "700",
-                                textDecoration: "line-through",
-                                wordWrap: "break-word",
-                              }}
-                          >
-                            AED {item.price?.toFixed(2)}
-                          </H3>
+                          {real_price === item.price?.toFixed(2) ? null : (
+                              <H3
+                                  style={{
+                                    color: "#B7B7B7",
+                                    fontSize: 11.35,
+                                    fontWeight: "700",
+                                    textDecoration: "line-through",
+                                    wordWrap: "break-word",
+                                  }}
+                              >
+                                AED {item.price?.toFixed(2)}
+                              </H3>
+                          )}
+                        </>
                       )}
                     </div>
                     {item.is_new ? (
