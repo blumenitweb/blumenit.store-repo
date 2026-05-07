@@ -24,6 +24,7 @@ import Radio from "../radio/Radio";
 // import TextField from "@component/text-field/TextField";
 import ProductModal from "./productModal/ProductModal";
 import ModalCarousel from "@component/products/productModal/ModalCarousel";
+// import ProductVariantsFilter from "./ProductVariantsFilter";
 import Styled from "styled-components";
 // import { useAppSelector } from "@redux/hooks";
 import { useDispatch } from "react-redux";
@@ -217,6 +218,8 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
         product?.quantity === null ||
         product?.quantity === 0;
 
+  const isSpecialBrand = product?.brand?.id === 381;
+
     useEffect(() => {
     setAmount(1);
   }, [routerId]);
@@ -354,6 +357,16 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
                 </Button>
               )}
               <Divider bg="gray.300" mb="0.5rem" />
+              
+              {/* Product Variants Filter */}
+              {/* {product?.product_variants && product?.product_variants?.length > 0 && (
+                <ProductVariantsFilter
+                  product_variants={product.product_variants}
+                  currentVariantId={product.id}
+                  productSlug={product.slug}
+                />
+              )} */}
+
               {/* {product?.warranty && (
             <Typography fontWeight="600" fontSize="14px" mb="0.5rem">
               Warranty: {product.warranty}
@@ -381,21 +394,31 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
 
               <Grid style={{ marginTop: "10px" }} container spacing={6}>
                 <Grid item md={7} xs={12} alignItems="center">
-                  <H2
-                    fontSize="20px"
-                    color="customColors.baseFont"
-                    lineHeight="1"
-                  >
-                    AED:{" "}
-                    {warranty_value !== 0 && warranty_type === "PERCENTAGE"
-                      ? (
-                          Number(real_price) +
-                          (Number(real_price) / 100) * warranty_value
-                        ).toFixed(2)
-                      : warranty_value !== 0 && warranty_type === "FIX"
-                      ? (warranty_value + Number(real_price)).toFixed(2)
-                      : Number(real_price).toFixed(2)}
-                  </H2>
+                  {isSpecialBrand ? (
+                    <H2
+                      fontSize="20px"
+                      color="customColors.baseFont"
+                      lineHeight="1"
+                    >
+                      Call for Enquiry
+                    </H2>
+                  ) : (
+                    <H2
+                      fontSize="20px"
+                      color="customColors.baseFont"
+                      lineHeight="1"
+                    >
+                      AED:{" "}
+                      {warranty_value !== 0 && warranty_type === "PERCENTAGE"
+                        ? (
+                            Number(real_price) +
+                            (Number(real_price) / 100) * warranty_value
+                          ).toFixed(2)
+                        : warranty_value !== 0 && warranty_type === "FIX"
+                        ? (warranty_value + Number(real_price)).toFixed(2)
+                        : Number(real_price).toFixed(2)}
+                    </H2>
+                  )}
 
                   <FlexBox
                     justifyContent="space-between"
@@ -691,11 +714,11 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
                         color="primary"
                         style={{
                             color: "white",
-                            cursor: isOutOfStock ? "not-allowed" : "pointer",
-                            backgroundColor: isOutOfStock ? "#ccc" : "#4CAF50",
+                            cursor: isSpecialBrand || isOutOfStock ? "not-allowed" : "pointer",
+                            backgroundColor: isSpecialBrand || isOutOfStock ? "#ccc" : "#4CAF50",
                         }}
                         disabled={
-                            isOutOfStock || amount < 1 || amount > product?.quantity
+                            isSpecialBrand || isOutOfStock || amount < 1 || amount > product?.quantity
                         }
                         onClick={() => handleCartAmountChange(amount)}
                     >
@@ -706,7 +729,7 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
                         >
                             cartLogo
                         </Icon>
-                        Add to Cart
+                        {isSpecialBrand ? "Call for Enquiry" : "Add to Cart"}
                     </Button>
   {/* <div id="TabbyPromo" /> */}
 
