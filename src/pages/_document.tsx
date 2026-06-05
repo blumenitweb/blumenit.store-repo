@@ -18,7 +18,6 @@ const STATIC_ROUTES = [
   "/cart",
   "/wish-list",
   "/profile",
-  "/pc-builder",
   "/our-experts",
   "/checkout",
   "/checkout-process",
