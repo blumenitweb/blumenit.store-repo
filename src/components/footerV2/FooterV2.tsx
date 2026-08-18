@@ -177,7 +177,7 @@ const FooterV2: React.FC = () => {
         }
     };
 
-    const currentYear = new Date().getFullYear();
+    //const currentYear = new Date().getFullYear();
 
     const decodeHtml = (html: string): string => {
         if (typeof window !== "undefined") {
@@ -254,7 +254,7 @@ const FooterV2: React.FC = () => {
                                                 {item?.title}
                                             </a>
                                         ))}
-                                        <Link href="/vendor-list">
+                                        {/* <Link href="/vendor-list">
                                             <a
                                                 style={{
                                                     color: "white",
@@ -267,7 +267,7 @@ const FooterV2: React.FC = () => {
                                             >
                                                 Vendors
                                             </a>
-                                        </Link>
+                                        </Link> */}
                                     </div>
                                 </Grid>
 

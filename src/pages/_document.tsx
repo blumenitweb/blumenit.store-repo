@@ -1,14 +1,51 @@
 import Document, { Head, Html, Main, NextScript } from "next/document";
 import { ServerStyleSheet } from "styled-components";
-import fs from "fs";
-import path from "path";
+// import fs from "fs";
+// import path from "path";
 import React from "react";
 import Image from "@component/Image";
+
+// Static routes that should NOT use slug page og:image
+const STATIC_ROUTES = [
+  "/",
+  "/gaming",
+  "/gaming2",
+  "/contact-us",
+  "/about",
+  "/brands",
+  "/blogs",
+  "/faq",
+  "/cart",
+  "/wish-list",
+  "/profile",
+  "/our-experts",
+  "/checkout",
+  "/checkout-process",
+  "/payment",
+  "/login",
+  "/signup",
+  "/search",
+  "/corporate",
+  "/b2b-sales",
+  "/shops",
+  "/orders",
+  "/order-detail",
+  "/shipping",
+  "/service-center",
+];
 
 export default class extends Document {
   static async getInitialProps(ctx) {
     const sheet = new ServerStyleSheet();
     const originalRenderPage = ctx.renderPage;
+    
+    // Get the pathname and check if it's a static route
+    const pathname = ctx.asPath?.split("?")[0] || "/";
+    const isStaticRoute = STATIC_ROUTES.some(route => {
+      if (route === "/") return pathname === "/";
+      return pathname.startsWith(route);
+    });
+    const isSlugPage = !isStaticRoute;
 
     try {
       ctx.renderPage = () =>
@@ -20,6 +57,7 @@ export default class extends Document {
       const initialProps = await Document.getInitialProps(ctx);
       return {
         ...initialProps,
+        isSlugPage,
         styles: (
           <>
             {initialProps.styles}
@@ -33,6 +71,7 @@ export default class extends Document {
   }
 
   render() {
+    const { isSlugPage = false } = this.props;
     /*const tawkScript = fs.readFileSync(
       path.join(process.cwd(), "src", "twak.html"),
       "utf-8"
@@ -75,10 +114,12 @@ export default class extends Document {
               content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
           />
           <meta property="og:type" content="website" />
-          <meta
+          {!isSlugPage && (
+            <meta
               property="og:image"
-              content="/og-image.jpg"
-          />
+              content="/Blumen-IT.png"
+            />
+          )}
 
           <link rel="apple-touch-icon" sizes="180x180" href="/Blumen-IT.png" />
           <link rel="icon" type="" sizes="32x32" href="/Blumen-IT.png" />

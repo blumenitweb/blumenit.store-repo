@@ -289,7 +289,7 @@ const Header: React.FC<HeaderProps> = ({ isFixed, className }) => {
 
                       {/* <Link href="#">Career</Link> */}
                       <Link href="/contact-us">Contact Us</Link>
-                      <Link href="/pc-builder">Gaming PC Builder</Link>
+                      {/* <Link href="/pc-builder">Gaming PC Builder</Link> */}
 
                       {!isLoggedIn ? (
                         <Link href="/login">Login</Link>

@@ -1,8 +1,12 @@
+// "use client";
+
 import Image from "@component/Image";
+
+// import Script from "next/script";
 import { changeCartAmount } from "@redux/reducers/cartReducer";
 import Link from "next/link";
 import { useRouter } from "next/router";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState,useRef } from "react";
 import Avatar from "../avatar/Avatar";
 import Box from "../Box";
 import Button from "../buttons/Button";
@@ -20,6 +24,7 @@ import Radio from "../radio/Radio";
 // import TextField from "@component/text-field/TextField";
 import ProductModal from "./productModal/ProductModal";
 import ModalCarousel from "@component/products/productModal/ModalCarousel";
+// import ProductVariantsFilter from "./ProductVariantsFilter";
 import Styled from "styled-components";
 // import { useAppSelector } from "@redux/hooks";
 import { useDispatch } from "react-redux";
@@ -27,7 +32,7 @@ import { toast } from "react-toastify";
 import { SingleProductProps } from "@redux/types/apiProps";
 import { addToCompare, addToWishlist } from "@redux/reducers/productReducer";
 import { APP_URL } from "pages/api/hello";
-import Spinner from "@component/Spinner";
+// import Spinner from "@component/Spinner";
 export interface ProductIntroProps {
   imgUrl?: string[];
   title: string;
@@ -40,6 +45,30 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
   const [product_warranty, setProductWarranty] = useState(null);
   const [warranty_value, setWarrantyValue] = useState(0);
   const [warranty_type, setWarrantyType] = useState("");
+  const [showAllAttributes, setShowAllAttributes] = useState(false);
+// const tabbyInitialized = useRef(false);
+// const initTabbyPromo = () => {
+//   if (
+//     typeof window === "undefined" ||
+//     !(window as any).TabbyPromo ||
+//     tabbyInitialized.current
+//   ) {
+//     return;
+//   }
+
+//   new (window as any).TabbyPromo({
+//     selector: "#TabbyPromo",
+//     currency: "AED",
+//     price: Number(real_price).toFixed(2),
+//     lang: "en",
+//     source: "product",
+//     shouldInheritBg: false,
+//     publicKey: "YOUR_PUBLIC_KEY",
+//     merchantCode: "YOUR_MERCHANT_CODE",
+//   });
+
+//   tabbyInitialized.current = true;
+// };
 
   const router = useRouter();
   const real_price =
@@ -189,17 +218,42 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
         product?.quantity === null ||
         product?.quantity === 0;
 
+  const isSpecialBrand = product?.brand?.id === 381;
+
     useEffect(() => {
     setAmount(1);
   }, [routerId]);
 
   return (
     <>
+    {/* <Script
+  src="https://checkout.tabby.ai/tabby-promo.js"
+  strategy="afterInteractive"
+  onLoad={initTabbyPromo}
+/> */}
+
       {product.id ? (
         <Box overflow="hidden">
           <Grid container justifyContent="center" spacing={12}>
             <Grid item md={6} xs={12} alignItems="center">
               <Box>
+                {product?.product_category_breadcrumb && product?.product_category_breadcrumb?.length > 0 && (
+                  <FlexBox mb="1rem" alignItems="center">
+                    <Link href="/">
+                      <a style={{ color: "#007bff", textDecoration: "none", cursor: "pointer" }}>
+                        Home
+                      </a>
+                    </Link>
+                    {product?.product_category_breadcrumb
+                      ?.sort((a, b) => a.level - b.level)
+                      ?.map((breadcrumb, index) => (
+                        <span key={breadcrumb.id}>
+                          <span style={{ margin: "0 8px", color: "#666" }}>&gt;</span>
+                          <span style={{ color: "#333" }}>{breadcrumb.title}</span>
+                        </span>
+                      ))}
+                  </FlexBox>
+                )}
                 <ProductModal
                   handle={
                     <FlexBox justifyContent="center" mb="50px">
@@ -273,21 +327,46 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
                 </FlexBox>
               </FlexBox>
               <Divider bg="gray.300" mb="0.5rem" />
-              <H6 mb="0.1rem" fontSize="20px">
+              {/* <H6 mb="0.1rem" fontSize="20px">
                 Key Features
-              </H6>
-              {product?.product_specification?.map(
-                (spec) =>
-                  spec?.title_name === "Key Features" &&
-                  spec?.specification_values.map((spe, ind) => (
-                    <Typography fontSize="16px" mt="0.5rem" key={ind}>
+              </H6> */}
+              {product?.attributes?.slice(0, showAllAttributes ? product?.attributes?.length : 5).map(
+                (at) =>
+               
+                    <Typography fontSize="16px" mt="0.5rem" key={at.id}>
                       <li>
-                        <Customspan>{spe.key}:</Customspan> {spe?.value}
+                        <Customspan>{at.attribute}:</Customspan> {at?.value}
                       </li>
                     </Typography>
-                  ))
+                  )
+              }
+              {product?.attributes?.length > 5 && (
+                <Button
+                  onClick={() => setShowAllAttributes(!showAllAttributes)}
+                  style={{
+                    background: "none",
+                    border: "none",
+                    color: "#007bff",
+                    cursor: "pointer",
+                    padding: "8px 0",
+                    fontSize: "14px",
+                    textDecoration: "underline",
+                  }}
+                >
+                  {showAllAttributes ? "See Less" : "See More"}
+                </Button>
               )}
               <Divider bg="gray.300" mb="0.5rem" />
+              
+              {/* Product Variants Filter */}
+              {/* {product?.product_variants && product?.product_variants?.length > 0 && (
+                <ProductVariantsFilter
+                  product_variants={product.product_variants}
+                  currentVariantId={product.id}
+                  productSlug={product.slug}
+                />
+              )} */}
+
               {/* {product?.warranty && (
             <Typography fontWeight="600" fontSize="14px" mb="0.5rem">
               Warranty: {product.warranty}
@@ -315,21 +394,31 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
 
               <Grid style={{ marginTop: "10px" }} container spacing={6}>
                 <Grid item md={7} xs={12} alignItems="center">
-                  <H2
-                    fontSize="20px"
-                    color="customColors.baseFont"
-                    lineHeight="1"
-                  >
-                    AED:{" "}
-                    {warranty_value !== 0 && warranty_type === "PERCENTAGE"
-                      ? (
-                          Number(real_price) +
-                          (Number(real_price) / 100) * warranty_value
-                        ).toFixed(2)
-                      : warranty_value !== 0 && warranty_type === "FIX"
-                      ? (warranty_value + Number(real_price)).toFixed(2)
-                      : Number(real_price).toFixed(2)}
-                  </H2>
+                  {isSpecialBrand ? (
+                    <H2
+                      fontSize="20px"
+                      color="customColors.baseFont"
+                      lineHeight="1"
+                    >
+                      Call for Enquiry
+                    </H2>
+                  ) : (
+                    <H2
+                      fontSize="20px"
+                      color="customColors.baseFont"
+                      lineHeight="1"
+                    >
+                      AED:{" "}
+                      {warranty_value !== 0 && warranty_type === "PERCENTAGE"
+                        ? (
+                            Number(real_price) +
+                            (Number(real_price) / 100) * warranty_value
+                          ).toFixed(2)
+                        : warranty_value !== 0 && warranty_type === "FIX"
+                        ? (warranty_value + Number(real_price)).toFixed(2)
+                        : Number(real_price).toFixed(2)}
+                    </H2>
+                  )}
 
                   <FlexBox
                     justifyContent="space-between"
@@ -625,11 +714,11 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
                         color="primary"
                         style={{
                             color: "white",
-                            cursor: isOutOfStock ? "not-allowed" : "pointer",
-                            backgroundColor: isOutOfStock ? "#ccc" : "#4CAF50",
+                            cursor: isSpecialBrand || isOutOfStock ? "not-allowed" : "pointer",
+                            backgroundColor: isSpecialBrand || isOutOfStock ? "#ccc" : "#4CAF50",
                         }}
                         disabled={
-                            isOutOfStock || amount < 1 || amount > product?.quantity
+                            isSpecialBrand || isOutOfStock || amount < 1 || amount > product?.quantity
                         }
                         onClick={() => handleCartAmountChange(amount)}
                     >
@@ -640,8 +729,9 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
                         >
                             cartLogo
                         </Icon>
-                        Add to Cart
+                        {isSpecialBrand ? "Call for Enquiry" : "Add to Cart"}
                     </Button>
+  {/* <div id="TabbyPromo" /> */}
 
                   {product.product_condition === "null" && (
                     <FlexBox alignItems="center" ml="20px" mt="-0.5rem">

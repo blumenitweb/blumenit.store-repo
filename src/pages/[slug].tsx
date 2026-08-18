@@ -103,20 +103,32 @@ const DynamicPage = ({ type, data, count }: PageProps) => {
     "@context": "https://schema.org/",
     "@type": "Product",
     name: data.title,
-    description: data?.full_description || data?.short_description,
-    image: [data?.thumbnail], 
+    description:  data?.short_description,
+  gtin12: data?.gtin?.length === 12 ? [data.gtin] : [],
+  gtin13: data?.gtin?.length === 13 ? [data.gtin] : [],
+    mpn : data?.mpn || data?.bar_code,
+
+    image: data?.product_images?.[0]?.file, 
     sku: data?.sku,
     brand: {
       "@type": "Brand",
       name: data?.brand?.title,
     },
+    url :`https://blumenit.com/${data?.slug}`,
+    category:{
+        "@type":"Thing",
+        name:data?.product_category?.title
+    },
     offers: {
       "@type": "Offer",
       url: `https://blumenit.com/${data?.slug}`,
       priceCurrency: "AED",
-      price: data?.price,
+      price: `${Number(data?.price).toFixed(2)}`,
       availability: availability,
       itemCondition: "https://schema.org/NewCondition",
+      acceptedPaymentMethod:["http://purl.org/goodrelations/v1#VISA",
+                        "http://purl.org/goodrelations/v1#COD",
+                        "http://purl.org/goodrelations/v1#MasterCard"]
     },
   };
     const [selectedOption, setSelectedOption] = useState("specifications");
@@ -229,7 +241,7 @@ const DynamicPage = ({ type, data, count }: PageProps) => {
                             : data.details?.meta_description
                     }
                 />
-                <meta property="og:image" content="/og-image.jpg" />
+                <meta property="og:image" content={type === "product" && data.product_images?.[0]?.file ? data.product_images[0].file : "/Blumen-IT.png"} />
                 <meta property="og:image:width" content="1200" />
                 <meta property="og:image:height" content="630" />
                 <script      type="application/ld+json"
@@ -257,7 +269,7 @@ const DynamicPage = ({ type, data, count }: PageProps) => {
                     ></div>
 
 
-                    <FlexBox borderBottom="1px solid" borderColor="gray.400" mt="80px" mb="26px" minWidth={0}>
+                    {/* <FlexBox borderBottom="1px solid" borderColor="gray.400" mt="80px" mb="26px" minWidth={0}>
                         <H5 className="cursor-pointer" mr="5px" p="4px 10px"
                             color={selectedOption === "specifications" ? "customColors.base" : "text.muted"}
                             borderBottom={selectedOption === "specifications" && "2px solid"}
@@ -281,12 +293,13 @@ const DynamicPage = ({ type, data, count }: PageProps) => {
                             onClick={handleOptionClick("review")}>
                             Review {data?.product_reviews && `(${data?.product_reviews?.length})`}
                         </H5>
-                    </FlexBox>
+                    </FlexBox> */}
 
                     <Box mb="50px">
-                        {selectedOption === "description" && <ProductDescription {...data} />}
-                        {selectedOption === "review" && <ProductReview {...data} />}
-                        {selectedOption === "specifications" && <ProductSpecification {...data} />}
+                        <ProductSpecification {...data} />
+                         <ProductDescription {...data} />
+                         <ProductReview {...data} />
+
                     </Box>
 
                     <RelatedProducts data={data?.related_products || []} />

@@ -530,7 +530,7 @@ const Navbar: FC<NavbarProps> = ({ navListOpen }) => {
                   </button>
                 </Link>
             )}
-            <Link href={"/pc-builder"}>
+            {/* <Link href={"/pc-builder"}>
               <button className="gaming-pc-button">
                 <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -600,7 +600,7 @@ const Navbar: FC<NavbarProps> = ({ navListOpen }) => {
 
                 <span>PC Builder</span>
               </button>
-            </Link>
+            </Link> */}
           </FlexBox>
         </Container>
       </StyledNavbar>
