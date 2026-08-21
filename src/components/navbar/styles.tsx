@@ -2,7 +2,9 @@ import { getTheme } from "@utils/utils";
 import styled from "styled-components";
 
 const StyledNavbar = styled.div`
-  position: relative;
+  position: sticky;
+  top: 0;
+z-index: 1300; // higher than dropdown's 1200 
   height: 60px;
   // background: ${getTheme("colors.body.paper")};
   background-color:#1E99F8;

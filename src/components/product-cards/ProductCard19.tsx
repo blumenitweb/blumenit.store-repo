@@ -267,32 +267,31 @@ const ProductCard19: FC<SingleProductProps> = (props) => {
               </FlexBox>
               <CardBox mt={"5px"} mb={"6px"}>
                 <CardMedia>
-                    <Link href={`/${slug}`} passHref>
-                        <div className="image-wrapper">
-                            {isLoading && <div className="shimmer" />}
+              <Link href={`/${slug}`} passHref>
+    <div className="image-wrapper">
+        {isLoading && <div className="shimmer" />}
 
-
-                            {thumbnail ? (
-                                <Image
-                                    src={thumbnail}
-                                    width={300}
-                                    height={300}
-                                    alt={title}
-                                    style={{objectFit:"cover"}}
-                                    layout="responsive"
-                                    className="product-img"
-                                    onLoadingComplete={() => setIsLoading(false)}
-                                />
-                            ) : (
-                                <img
-                                    src="/assets/images/placeholder.png"
-                                    alt={title}
-                                    style={{objectFit:"cover", width: "100%", height: "auto"}}
-                                    className="product-img"
-                                />
-                            )}
-                        </div>
-                    </Link>
+        {thumbnail ? (
+            <Image
+                src={thumbnail}
+                width={300}
+                height={300}
+                alt={title}
+                objectFit="contain"
+                layout="responsive"
+                className="product-img"
+                onLoadingComplete={() => setIsLoading(false)}
+            />
+        ) : (
+            <img
+                src="/assets/images/placeholder.png"
+                alt={title}
+                style={{ objectFit: "contain", width: "100%", height: "auto" }}
+                className="product-img"
+            />
+        )}
+    </div>
+</Link>
 
                   <AddToCartButton
                       className="product-actions"

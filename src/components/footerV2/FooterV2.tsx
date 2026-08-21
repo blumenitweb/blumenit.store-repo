@@ -242,6 +242,12 @@ const FooterV2: React.FC = () => {
                                         <a href="/about" className="footer-text">About Us</a>
                                         <a href="/faq" className="footer-text">FAQ</a>
                                         <a href="/contact-us" className="footer-text">Contact Us</a>
+                                         <a href="/brands" className="footer-text">Brands</a>
+                                         <a href="/corporate" className="footer-text">Corporate</a>
+                                         <a href="/blogs" className="footer-text">Blogs</a>
+                                         <a href="/gaming" className="footer-text">Gaming</a>
+
+
                                         {information.map((item, index) => (
                                             <Link key={index} href={`/informations?id=${item?.id}`}>
                                                 <a className="footer-text">{item?.title}</a>

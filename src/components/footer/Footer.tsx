@@ -150,6 +150,11 @@ const Footer: React.FC = () => {
                     <a href="/contact-us" className="footer-text">
                       Contact Us
                     </a>
+                    <a href="/brands" className="footer-text">Brands</a>
+                    <a href="/corporate" className="footer-text">Corporate</a>
+                    <a href="/blogs" className="footer-text">Blogs</a>
+                    <a href="/gaming" className="footer-text">Gaming</a>
+
                     {/*<a href="/" className="footer-text">
                       Help/ Online Service Support
                     </a>*/}
