@@ -7,17 +7,19 @@ const Pagination = ({
                       pageCount,
                       categoriesData,
                       slug,
-                      id,
                       page3,
                       onChange,
+                      disableUrlChange = false,
                     }: any) => {
   const router = useRouter();
+  const isCategoryRoute = disableUrlChange || (typeof slug === "string" && (slug === "category" || slug.startsWith("category/")));
 
   const handlePageChange = (selected) => {
     const newPage = selected.selected + 1;
     onChange && onChange(newPage);
 
-    // ✅ Only show `?page=N` if N > 1
+    if (isCategoryRoute) return;
+
     const url = newPage === 1 ? `/${slug}` : `/${slug}?page=${newPage}`;
     router.push(url);
   };
@@ -26,6 +28,10 @@ const Pagination = ({
     if (!categoriesData?.next) return;
 
     const nextPage = (page3 || 1) + 1;
+    onChange && onChange(nextPage);
+
+    if (isCategoryRoute) return;
+
     const url = nextPage === 1 ? `/${slug}` : `/${slug}?page=${nextPage}`;
     router.push(url);
   };
@@ -34,6 +40,10 @@ const Pagination = ({
     if (!categoriesData?.previous) return;
 
     const prevPage = (page3 || 1) - 1;
+    onChange && onChange(prevPage);
+
+    if (isCategoryRoute) return;
+
     const url = prevPage === 1 ? `/${slug}` : `/${slug}?page=${prevPage}`;
     router.push(url);
   };
