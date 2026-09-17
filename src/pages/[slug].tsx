@@ -95,42 +95,84 @@ type PageProps = (ProductType | CategoryType) & { count: number; page: number };
 
 const DynamicPage = ({ type, data, count }: PageProps) => {
     const availability =
-  data?.quantity > 0
-    ? "https://schema.org/InStock"
-    : "https://schema.org/OutOfStock";
+    data?.quantity > 0
+      ? "https://schema.org/InStock"
+      : "https://schema.org/OutOfStock";
 
-    const jsonLd = {
-    "@context": "https://schema.org/",
-    "@type": "Product",
-    name: data.title,
-    description:  data?.short_description,
-  gtin12: data?.gtin?.length === 12 ? [data.gtin] : [],
-  gtin13: data?.gtin?.length === 13 ? [data.gtin] : [],
-    mpn : data?.mpn || data?.bar_code,
+  let jsonLd;
 
-    image: data?.product_images?.[0]?.file, 
-    sku: data?.sku,
-    brand: {
-      "@type": "Brand",
-      name: data?.brand?.title,
-    },
-    url :`https://blumenit.com/${data?.slug}`,
-    category:{
-        "@type":"Thing",
-        name:data?.product_category?.title
-    },
-    offers: {
-      "@type": "Offer",
+  if (type === "product") {
+    jsonLd = {
+      "@context": "https://schema.org",
+      "@type": "Product",
+
+      name: data?.title,
+      description: data?.short_description,
+
+      ...(data?.gtin?.length === 12 && {
+        gtin12: data.gtin,
+      }),
+
+      ...(data?.gtin?.length === 13 && {
+        gtin13: data.gtin,
+      }),
+
+      ...(data?.mpn || data?.bar_code
+        ? {
+            mpn: data.mpn || data.bar_code,
+          }
+        : {}),
+
+      image: data?.product_images?.[0]?.file,
+
+      sku: data?.sku,
+
+      brand: data?.brand?.title
+        ? {
+            "@type": "Brand",
+            name: data.brand.title,
+          }
+        : undefined,
+
       url: `https://blumenit.com/${data?.slug}`,
-      priceCurrency: "AED",
-      price: `${Number(data?.price).toFixed(2)}`,
-      availability: availability,
-      itemCondition: "https://schema.org/NewCondition",
-      acceptedPaymentMethod:["http://purl.org/goodrelations/v1#VISA",
-                        "http://purl.org/goodrelations/v1#COD",
-                        "http://purl.org/goodrelations/v1#MasterCard"]
-    },
-  };
+
+      category: data?.product_category?.title,
+
+      offers: {
+        "@type": "Offer",
+        url: `https://blumenit.com/${data?.slug}`,
+        priceCurrency: "AED",
+        price: Number(data?.price).toFixed(2),
+        availability,
+        itemCondition: "https://schema.org/NewCondition",
+        acceptedPaymentMethod:["http://purl.org/goodrelations/v1#VISA", "http://purl.org/goodrelations/v1#COD", "http://purl.org/goodrelations/v1#MasterCard"] ,
+      },
+    };
+  } else {
+    jsonLd = {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+
+      name: data?.details?.title,
+
+      url: `https://blumenit.com/${data?.details?.slug}`,
+
+      mainEntity: {
+        "@type": "ItemList",
+
+        numberOfItems: data?.product_list?.length ?? 0,
+
+        itemListElement:
+          data?.product_list?.map((product, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            name: product?.title,
+            url: `https://blumenit.com/${product?.slug}`,
+          })) ?? [],
+      },
+    };
+  }
+
     const [selectedOption, setSelectedOption] = useState("specifications");
     const router = useRouter();
     const shareUrl = `${APP_URL}/${router.query.slug}`;
@@ -517,12 +559,12 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
         const filePath = path.join(process.cwd(), "public", "oldurl_mapping.json");
         const fileContents = fs.readFileSync(filePath, "utf-8");
         const mapping = JSON.parse(fileContents);
-        const newurl = mapping[`https://www.blumenit.com/${slug}`];
-        if (newurl) {
-            console.log(`Redirecting old → /${slug} → ${newurl}`);
+        const newslug = mapping[`${slug}`];
+        if (newslug) {
+            console.log(`Redirecting old → /${slug} → ${slug}`);
             return {
                 redirect: {
-                    destination: newurl,
+                    destination: `https:blumenit.com/${newslug}`,
                     permanent: true,
                 },
             };
