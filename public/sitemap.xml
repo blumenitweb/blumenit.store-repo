@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+    <sitemap>
+        <loc>https://blumenit.com/category_sitemap.xml</loc>
+        <lastmod>2026-09-17</lastmod>
+    </sitemap>
+
+    <sitemap>
+        <loc>https://blumenit.com/product_sitemap.xml</loc>
+        <lastmod>2026-09-17</lastmod>
+    </sitemap>
+
+    <sitemap>
+        <loc>https://blumenit.com/blogs_sitemap.xml</loc>
+        <lastmod>2026-09-17</lastmod>
+
+    </sitemap>
+
+    <sitemap>
+        <loc>https://blumenit.com/pages_sitemap.xml</loc>
+        <lastmod>2026-09-17</lastmod>
+    </sitemap>
+
+</sitemapindex>
