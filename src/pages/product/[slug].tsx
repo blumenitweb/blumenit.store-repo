@@ -17,9 +17,11 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 
         if (newslug) {
             console.log(`Redirecting old product → /product/${slug} → /${newslug}`);
+                const newurl = `https://blumenit.com/${newslug}`
+
             return {
                 redirect: {
-                    destination: `https://blumenit.com/${newslug}`,
+                    destination: newurl,
                     permanent: true,
                 },
             };

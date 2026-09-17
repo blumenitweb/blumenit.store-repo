@@ -562,9 +562,11 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
         const newslug = mapping[`${slug}`];
         if (newslug) {
             console.log(`Redirecting old → /${slug} → ${slug}`);
+            const newurl = `https://blumenit.com/${newslug}`
+
             return {
                 redirect: {
-                    destination: `https:blumenit.com/${newslug}`,
+                    destination: newurl,
                     permanent: true,
                 },
             };
