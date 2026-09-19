@@ -154,7 +154,7 @@ const DynamicPage = ({ type, data, count }: PageProps) => {
       "@type": "CollectionPage",
 
       name: data?.details?.title,
-
+      description: data?.details?.meta_description,
       url: `https://blumenit.com/${data?.details?.slug}`,
 
       mainEntity: {
