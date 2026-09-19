@@ -29,6 +29,8 @@ import { APP_URL, API_BASE_URL } from "./api/hello";
 import fs from "fs";
 import path from "path"
 
+const oldUrlMapping = require("../../public/oldurl_mapping.json") as Record<string, string>;
+
 import {
     setFilteredProducts,
     selectFilteredProducts,
@@ -556,10 +558,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
         }
     }
     try {
-        const filePath = path.join(process.cwd(), "public", "oldurl_mapping.json");
-        const fileContents = fs.readFileSync(filePath, "utf-8");
-        const mapping = JSON.parse(fileContents);
-        const newslug = mapping[`${slug}`];
+        const newslug = oldUrlMapping[slug];
         if (newslug) {
             console.log(`Redirecting old → /${slug} → ${slug}`);
             const newurl = `https://blumenit.com/${newslug}`
