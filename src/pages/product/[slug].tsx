@@ -32,7 +32,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 
     return {
         redirect: {
-            destination: `/${slug}`,
+            destination: `https://blumenit.com/${slug}`,
             permanent: true, // 301
         },
     };
