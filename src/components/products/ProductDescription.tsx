@@ -3,9 +3,11 @@ import { SingleProductProps } from "@redux/types/apiProps";
 import Box from "../Box";
 import Typography, { H3 } from "../Typography";
 
-export interface ProductDescriptionProps {}
+export interface ProductDescriptionProps {
+    hideTitle?: boolean;
+}
 
-const ProductDescription: React.FC<SingleProductProps> = ({ ...product }) => {
+const ProductDescription: React.FC<SingleProductProps & ProductDescriptionProps> = ({ hideTitle, ...product }) => {
     // Function to convert YouTube video link to embed format
     const getYoutubeEmbedUrl = (url) => {
         if (!url) return "";
@@ -20,7 +22,7 @@ const ProductDescription: React.FC<SingleProductProps> = ({ ...product }) => {
             <Box>
                 {product?.full_description && (
                     <>
-                        <H3 mb="1rem">Description:</H3>
+                        {!hideTitle && <H3 mb="1rem">Description:</H3>}
                         <Typography mb="1rem" className="description-section">
                             <div
                                 dangerouslySetInnerHTML={{

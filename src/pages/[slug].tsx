@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import styled from "styled-components";
 import { GetServerSideProps } from "next";
 import Head from "next/head";
 import { useRouter } from "next/router";
@@ -19,7 +20,7 @@ import RelatedProducts from "@component/products/RelatedProducts";
 import Sidenav from "@component/sidenav/Sidenav";
 import Spinner from "@component/Spinner";
 import Pagination from "@component/pagination/Pagination";
-import { H5, H1, H2, Paragraph, SemiSpan } from "@component/Typography";
+import { H1, Paragraph, SemiSpan } from "@component/Typography";
 import ProductCard1List from "@component/products/ProductCard1List";
 import ProductCard9List from "@component/products/ProductCard9List";
 import ProductFilterCardCat from "@component/products/ProductFilterCardCat";
@@ -93,17 +94,46 @@ type CategoryType = {
 
 type PageProps = (ProductType | CategoryType) & { count: number; page: number };
 
+const ProductDetailSection = styled.section`
+    margin-top: 10px;
+    overflow: hidden;
+    border: 1px solid #d5dbe0;
+    border-radius: 7px;
+    background: #fff;
+
+    h3 {
+        display: flex;
+        min-height: 54px;
+        align-items: center;
+        padding: 0 18px;
+        margin: 0;
+        color: #127dc6;
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    .accordion-content {
+        padding: 7px 18px 18px;
+        border-top: 1px solid #e2e6e9;
+    }
+
+    @media (max-width: 600px) {
+        h3 { min-height: 48px; padding: 0 14px; font-size: 15px; }
+        .accordion-content { padding: 7px 14px 14px; }
+    }
+`;
+
 // ------------------------- COMPONENT ---------------------------
 
 const DynamicPage = ({ type, data, count }: PageProps) => {
     const availability =
-    data?.quantity > 0
-      ? "https://schema.org/InStock"
-      : "https://schema.org/OutOfStock";
+        (data as any)?.quantity > 0
+            ? "https://schema.org/InStock"
+            : "https://schema.org/OutOfStock";
 
-  let jsonLd;
+    let jsonLd;
 
-  if (type === "product") {
+    if (type === "product") {
     jsonLd = {
       "@context": "https://schema.org",
       "@type": "Product",
@@ -175,7 +205,6 @@ const DynamicPage = ({ type, data, count }: PageProps) => {
     };
   }
 
-    const [selectedOption, setSelectedOption] = useState("specifications");
     const router = useRouter();
     const shareUrl = `${APP_URL}/${router.query.slug}`;
     const dispatch = useDispatch();
@@ -187,6 +216,7 @@ const DynamicPage = ({ type, data, count }: PageProps) => {
     const [filterStart, setFilterStart] = useState(false);
     const page = Number(router.query.page || 1);
     const slug = router.query.slug as string;
+
 
     // Inject Category Data to Redux on mount
     useEffect(() => {
@@ -212,8 +242,6 @@ const DynamicPage = ({ type, data, count }: PageProps) => {
         if (type === "category") dispatch(restoreFiltering());
     }, [type, data]);
 
-    const handleOptionClick = (opt: string) => () => setSelectedOption(opt);
-    const toggleView = (v) => () => setView(v);
     const [view, setView] = useState("grid");
 
     const pagecount = count && count / 20;
@@ -295,57 +323,35 @@ const DynamicPage = ({ type, data, count }: PageProps) => {
 
             {type === "product" ? (
                 <>
-                    {data.meta_description && (
-                        <Box flex="1 1 100%" minWidth="300px" pb="50px">
-                            <H2 fontSize={16} fontWeight={500} className="product-meta-description">
-                                {data.meta_description}
-                            </H2>
-                        </Box>
-                    )}
-
-                    <ProductIntro {...data} />
-
-                    <div
-                        className="category-info"
-                        dangerouslySetInnerHTML={{
-                            __html: decodeHtml(data.details_1),
-                        }}
-                    ></div>
-
-
-                    {/* <FlexBox borderBottom="1px solid" borderColor="gray.400" mt="80px" mb="26px" minWidth={0}>
-                        <H5 className="cursor-pointer" mr="5px" p="4px 10px"
-                            color={selectedOption === "specifications" ? "customColors.base" : "text.muted"}
-                            borderBottom={selectedOption === "specifications" && "2px solid"}
-                            borderColor="customColors.base"
-                            onClick={handleOptionClick("specifications")}>
-                            Specifications
-                        </H5>
-
-                        <H5 className="cursor-pointer" mr="5px" p="4px 10px"
-                            color={selectedOption === "description" ? "primary.main" : "text.muted"}
-                            borderBottom={selectedOption === "description" && "2px solid"}
-                            borderColor="primary.main"
-                            onClick={handleOptionClick("description")}>
-                            Description
-                        </H5>
-
-                        <H5 className="cursor-pointer" p="4px 10px"
-                            color={selectedOption === "review" ? "primary.main" : "text.muted"}
-                            borderBottom={selectedOption === "review" && "2px solid"}
-                            borderColor="primary.main"
-                            onClick={handleOptionClick("review")}>
-                            Review {data?.product_reviews && `(${data?.product_reviews?.length})`}
-                        </H5>
-                    </FlexBox> */}
-
-                    <Box mb="50px">
-                        <ProductSpecification {...data} />
-                         <ProductDescription {...data} />
-                         <ProductReview {...data} />
-
-                    </Box>
-
+                    <ProductIntro {...data}>
+                        <ProductDetailSection>
+                            <h3>Description</h3>
+                            <div className="accordion-content">
+                                <ProductDescription {...data} hideTitle />
+                                {data.details_1 && (
+                                    <div
+                                        className="category-info"
+                                        dangerouslySetInnerHTML={{
+                                            __html: decodeHtml(data.details_1),
+                                        }}
+                                    />
+                                )}
+                            </div>
+                        </ProductDetailSection>
+                        <ProductDetailSection>
+                            <h3>Specifications</h3>
+                            <div className="accordion-content">
+                                <ProductSpecification {...data} />
+                            </div>
+                        </ProductDetailSection>
+                        <ProductDetailSection>
+                            <h3>Reviews ({data?.product_reviews?.length || 0})</h3>
+                            <div className="accordion-content">
+                                <ProductReview {...data} />
+                            </div>
+                        </ProductDetailSection>
+                    </ProductIntro>
+                                <br/>
                     <RelatedProducts data={data?.related_products || []} />
                 </>
             ) : (
