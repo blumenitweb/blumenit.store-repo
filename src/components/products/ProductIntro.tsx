@@ -6,7 +6,7 @@ import Image from "@component/Image";
 import { changeCartAmount } from "@redux/reducers/cartReducer";
 import Link from "next/link";
 import { useRouter } from "next/router";
-import React, { useEffect, useState,useRef } from "react";
+import React, { useEffect, useState } from "react";
 import Avatar from "../avatar/Avatar";
 import Box from "../Box";
 import Button from "../buttons/Button";
@@ -14,10 +14,9 @@ import FlexBox from "../FlexBox";
 import Grid from "../grid/Grid";
 import Icon from "../icon/Icon";
 import Rating from "../rating/Rating";
-import Typography, { H1, H2, H6, SemiSpan, Small } from "../Typography";
+import Typography, { H1, H2, SemiSpan, Small } from "../Typography";
 import Divider from "@component/Divider";
 import { Chip } from "../Chip";
-import Radio from "../radio/Radio";
 // import Select from "@component/Select";
 // import TextArea from "@component/textarea/TextArea";
 // import Card from "@component/Card";
@@ -32,6 +31,13 @@ import { toast } from "react-toastify";
 import { SingleProductProps } from "@redux/types/apiProps";
 import { addToCompare, addToWishlist } from "@redux/reducers/productReducer";
 import { APP_URL } from "pages/api/hello";
+import { FaWhatsapp } from "react-icons/fa";
+import {
+  FiDownload,
+  FiLink,
+  FiMail,
+  FiPhone,
+} from "react-icons/fi";
 // import Spinner from "@component/Spinner";
 export interface ProductIntroProps {
   imgUrl?: string[];
@@ -40,11 +46,13 @@ export interface ProductIntroProps {
   id?: string | number;
 }
 
-const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
+const ProductIntro: React.FC<SingleProductProps & {
+  children?: React.ReactNode;
+  meta_description?: string;
+  attributes?: any[];
+  product_category_breadcrumb?: { id: number; level: number; title: string }[];
+}> = ({ children, ...product }) => {
   const [selectedImage, setSelectedImage] = useState(0);
-  const [product_warranty, setProductWarranty] = useState(null);
-  const [warranty_value, setWarrantyValue] = useState(0);
-  const [warranty_type, setWarrantyType] = useState("");
   const [showAllAttributes, setShowAllAttributes] = useState(false);
 // const tabbyInitialized = useRef(false);
 // const initTabbyPromo = () => {
@@ -88,18 +96,28 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
       : product.price?.toFixed(2);
 
   const routerId = router.query.id as string;
-  const warranty_real_price =
-    warranty_value !== 0 && warranty_type === "PERCENTAGE"
-      ? Number(real_price) + (Number(real_price) / 100) * warranty_value
-      : warranty_value !== 0 && warranty_type === "FLAT"
-      ? warranty_value * Number(real_price)
-      : Number(real_price);
+  const warranty_real_price = Number(real_price);
 
   const [amount, setAmount] = useState<number>(1);
 
   const handleImageClick = (ind) => () => {
     setSelectedImage(ind);
   };
+
+  const handleImageNavigation = (direction: "prev" | "next") => {
+    const totalImages = product?.product_images?.length || 0;
+
+    if (!totalImages) return;
+
+    setSelectedImage((prev) => {
+      if (direction === "prev") {
+        return prev === 0 ? totalImages - 1 : prev - 1;
+      }
+
+      return prev === totalImages - 1 ? 0 : prev + 1;
+    });
+  };
+
   const dispatch = useDispatch();
 
   const handleCartAmountChange = (amount: number) => {
@@ -114,7 +132,7 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
           imgUrl: product.product_images[0].file,
           id: product.id || routerId,
           total_quantity: product.quantity,
-          product_warranty: product_warranty,
+          product_warranty: null,
           warranty_real_price: warranty_real_price,
           offer_product: product?.offer_discount_id
             ? product?.offer_discount_id
@@ -133,6 +151,15 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
     } catch (e) {
       console.log(e);
     }
+  };
+
+  const handleBuyNow = () => {
+    handleCartAmountChange(amount);
+    router.push("/cart");
+  };
+
+  const handleCallForEnquiry = () => {
+    window.location.href = "tel:+971559398974";
   };
 
   const handleWishList = (amount: number) => {
@@ -180,24 +207,28 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
       progress: undefined,
     });
   };
-  const shareUrl = `${APP_URL}/product/${product.id}/?slug=${router.query.slug}`;
+  const shareUrl = `${APP_URL}/${router.query.slug}`;
 
-  const iconList = [
-    {
-      iconName: "facebook",
-      url: `http://www.facebook.com/sharer.php?u=${shareUrl}`,
-    },
-    {
-      iconName: "whatsapp",
-      url: `https://api.whatsapp.com/send?text=${shareUrl}`,
-    },
-    // {
-    //   iconName: "youtube",
-    //   url: "https://www.youtube.com/channel/UCsIyD-TSO1wQFz-n2Y4i3Rg",
-    // },
-    // { iconName: "google", url: "/" },
-    // { iconName: "instagram", url: "/" },
-  ];
+  const copyProductLink = async () => {
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      toast("Product link copied", { position: "top-right", autoClose: 2000 });
+    } catch {
+      window.prompt("Copy product link", shareUrl);
+    }
+  };
+
+  const downloadProductImage = () => {
+    const imageUrl = product?.product_images?.[selectedImage]?.file;
+    if (!imageUrl) return;
+
+    const link = document.createElement("a");
+    link.href = imageUrl;
+    link.download = `${product.slug || "product"}-image`;
+    link.target = "_blank";
+    link.rel = "noreferrer";
+    link.click();
+  };
 
     const stockStatus = product?.availibility_upcoming_status
         ? "UPCOMING"
@@ -233,37 +264,96 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
 /> */}
 
       {product.id ? (
-        <Box overflow="hidden">
-          <Grid container justifyContent="center" spacing={12}>
-            <Grid item md={6} xs={12} alignItems="center">
-              <Box>
-                {product?.product_category_breadcrumb && product?.product_category_breadcrumb?.length > 0 && (
-                  <FlexBox mb="1rem" alignItems="center">
-                    <Link href="/">
-                      <a style={{ color: "#007bff", textDecoration: "none", cursor: "pointer" }}>
-                        Home
-                      </a>
-                    </Link>
-                    {product?.product_category_breadcrumb
-                      ?.sort((a, b) => a.level - b.level)
-                      ?.map((breadcrumb, index) => (
-                        <span key={breadcrumb.id}>
-                          <span style={{ margin: "0 8px", color: "#666" }}>&gt;</span>
-                          <span style={{ color: "#333" }}>{breadcrumb.title}</span>
-                        </span>
-                      ))}
-                  </FlexBox>
-                )}
+        <>
+        {product?.product_category_breadcrumb?.length > 0 && (
+          <ProductBreadcrumbBar aria-label="Breadcrumb">
+            <Link href="/">
+              <a>Home</a>
+            </Link>
+            { [...product.product_category_breadcrumb]
+              .sort((first, second) => first.level - second.level)
+              .map((breadcrumb) => (
+                <React.Fragment key={breadcrumb.id}>
+                  <span className="separator">&gt;</span>
+                  <span className="current-crumb">{breadcrumb.title}</span>
+                </React.Fragment>
+              ))}
+          </ProductBreadcrumbBar>
+        )}
+        <ProductIntroShell>
+          <ProductDetailLayout>
+            <GalleryColumn>
+              <StickyGallery>
                 <ProductModal
                   handle={
                     <FlexBox justifyContent="center" mb="50px">
-                      <Image
-                        width="100%"
-                        height={600}
-                        src={product?.product_images[selectedImage]?.file}
-                        style={{ objectFit: "contain", cursor: "pointer" }}
-                        alt={product.title}
-                      />
+                      <div style={{ position: "relative", width: "100%" }}>
+                        <Image
+                          width="100%"
+                          height="clamp(260px, 30vw, 420px)"
+                          src={product?.product_images[selectedImage]?.file}
+                          style={{ objectFit: "contain", cursor: "pointer", maxHeight: "420px" }}
+                          alt={product.title}
+                        />
+                        {product?.product_images?.length > 1 && (
+                          <>
+                            <button
+                              type="button"
+                              onClick={(event) => {
+                                event.stopPropagation();
+                                handleImageNavigation("prev");
+                              }}
+                              aria-label="Previous image"
+                              style={{
+                                position: "absolute",
+                                left: "12px",
+                                top: "50%",
+                                transform: "translateY(-50%)",
+                                background: "rgba(255, 255, 255, 0.9)",
+                                border: "none",
+                                borderRadius: "999px",
+                                width: "34px",
+                                height: "34px",
+                                display: "flex",
+                                alignItems: "center",
+                                justifyContent: "center",
+                                cursor: "pointer",
+                                boxShadow: "0 2px 8px rgba(0, 0, 0, 0.2)",
+                                zIndex: 1,
+                              }}
+                            >
+                              <Icon size="16px">chevron-left</Icon>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={(event) => {
+                                event.stopPropagation();
+                                handleImageNavigation("next");
+                              }}
+                              aria-label="Next image"
+                              style={{
+                                position: "absolute",
+                                right: "12px",
+                                top: "50%",
+                                transform: "translateY(-50%)",
+                                background: "rgba(255, 255, 255, 0.9)",
+                                border: "none",
+                                borderRadius: "999px",
+                                width: "34px",
+                                height: "34px",
+                                display: "flex",
+                                alignItems: "center",
+                                justifyContent: "center",
+                                cursor: "pointer",
+                                boxShadow: "0 2px 8px rgba(0, 0, 0, 0.2)",
+                                zIndex: 1,
+                              }}
+                            >
+                              <Icon size="16px">chevron-right</Icon>
+                            </button>
+                          </>
+                        )}
+                      </div>
                     </FlexBox>
                   }
                 >
@@ -275,8 +365,8 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
                 <FlexBox overflow="auto">
                   {product.product_images.map((url, ind) => (
                     <Box
-                      size={70}
-                      minWidth={70}
+                      size={58}
+                      minWidth={58}
                       bg="white"
                       borderRadius="10px"
                       display="flex"
@@ -296,23 +386,68 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
                       }
                       onClick={handleImageClick(ind)}
                     >
-                      <Avatar src={url.file} borderRadius="10px" size={40} />
+                      <Avatar src={url.file} borderRadius="8px" size={32} />
                     </Box>
                   ))}
                 </FlexBox>
-              </Box>
-            </Grid>
+                <MiniPurchaseCard>
+                  <MiniProductName>{product.title}</MiniProductName>
+                  {!isSpecialBrand && (
+                    <>
+                    <MiniPrice>AED {Number(warranty_real_price).toLocaleString("en-AE", { minimumFractionDigits: 2 })}</MiniPrice>
+                  <MiniPurchaseActions>
+                    <QuantityControl aria-label="Product quantity">
+                      <button type="button" onClick={() => setAmount((quantity) => Math.max(1, quantity - 1))} aria-label="Decrease quantity">-</button>
+                      <input
+                        aria-label="Quantity"
+                        type="number"
+                        min={1}
+                        max={product.quantity || undefined}
+                        value={amount}
+                        onChange={(event) => {
+                          const requestedAmount = Math.max(1, Number(event.target.value) || 1);
+                          setAmount(product.quantity ? Math.min(requestedAmount, product.quantity) : requestedAmount);
+                        }}
+                      />
+                      <button type="button" onClick={() => setAmount((quantity) => Math.min(Number(product.quantity) || quantity + 1, quantity + 1))} aria-label="Increase quantity">+</button>
+                    </QuantityControl>
+                    <MiniCartButton
+                      type="button"
+                      onClick={() => handleCartAmountChange(amount)}
+                      disabled={isSpecialBrand || isOutOfStock || amount > Number(product.quantity)}
+                      aria-label="Add to cart"
+                    >
+      <Icon variant="small" mr=".5rem">cartLogo</Icon>
+                    </MiniCartButton>
+                    <MiniBuyButton
+                      type="button"
+                      onClick={handleBuyNow}
+                      disabled={isSpecialBrand || isOutOfStock || amount > Number(product.quantity)}
+                    >
+                       Buy Now
+                    </MiniBuyButton>
+                  </MiniPurchaseActions>
+                    </>
+                  )}
+                </MiniPurchaseCard>
+              </StickyGallery>
+            </GalleryColumn>
 
-            <Grid item md={6} xs={12} alignItems="center">
+            <ProductDetailsColumn>
+              <ProductTopRow>
+            <ProductInfoColumn>
               <Divider bg="gray.300" mb="0.5rem" />
-              <H1 width="85%" mb="0.5rem" fontSize="20px">
+              <H1 width="100%" mb="0.5rem" fontSize="20px" lineHeight="1.3">
                 {product?.title}
               </H1>
+              {product?.meta_description && (
+                <ProductMetaDescription>{product.meta_description}</ProductMetaDescription>
+              )}
               <FlexBox justifyContent="space-between">
-                <Typography fontSize="16px" mt="0.5rem">
+                <Typography fontSize="14px" mt="0.5rem">
                   <Customspan>Brand:</Customspan> {product?.brand?.title}
                 </Typography>
-                <Typography fontSize="16px" mt="0.5rem">
+                <Typography fontSize="14px" mt="0.5rem">
                   <Customspan>SKU:</Customspan> {product?.sku}
                 </Typography>
                 <FlexBox justifyContent="flex-end">
@@ -330,17 +465,20 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
               {/* <H6 mb="0.1rem" fontSize="20px">
                 Key Features
               </H6> */}
-              {product?.attributes?.slice(0, showAllAttributes ? product?.attributes?.length : 5).map(
+              {product?.attributes
+                ?.filter((attribute) => !/warranty/i.test(attribute.attribute || ""))
+                .slice(0, showAllAttributes ? product?.attributes?.length : 5)
+                .map(
                 (at) =>
                
-                    <Typography fontSize="16px" mt="0.5rem" key={at.id}>
+                    <Typography fontSize="14px" mt="0.4rem" key={at.id}>
                       <li>
                         <Customspan>{at.attribute}:</Customspan> {at?.value}
                       </li>
                     </Typography>
                   )
               }
-              {product?.attributes?.length > 5 && (
+              {product?.attributes?.filter((attribute) => !/warranty/i.test(attribute.attribute || "")).length > 5 && (
                 <Button
                   onClick={() => setShowAllAttributes(!showAllAttributes)}
                   style={{
@@ -351,11 +489,34 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
                     padding: "8px 0",
                     fontSize: "14px",
                     textDecoration: "underline",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "4px",
                   }}
                 >
-                  {showAllAttributes ? "See Less" : "See More"}
+                  <Icon size="32px" defaultcolor="auto">
+                    {showAllAttributes ? "chevron-up" : "chevron-down"}
+                  </Icon>
                 </Button>
               )}
+
+                      <ProductActionRow aria-label="Product actions">
+                <ShareIconButton type="button" onClick={copyProductLink} title="Copy product link" aria-label="Copy product link">
+                  <FiLink />
+                </ShareIconButton>
+                <ShareIconButton type="button" onClick={downloadProductImage} title="Download product image" aria-label="Download product image" style={{ background: "#e9590f" }}>
+                  <FiDownload />
+                </ShareIconButton>
+                <ShareIconLink href={`mailto:?subject=${encodeURIComponent(product.title)}&body=${encodeURIComponent(shareUrl)}`} title="Email product" aria-label="Email product" style={{ background: "#0f3460" }}>
+                  <Icon size="16px">mail</Icon>
+                </ShareIconLink>
+                <ShareIconLink href={`https://wa.me/?text=${encodeURIComponent(`${product.title} ${shareUrl}`)}`} target="_blank" rel="noreferrer" title="Share on WhatsApp" aria-label="Share on WhatsApp" style={{ background: "#25d366" }}>
+<FaWhatsapp/>
+                </ShareIconLink>
+         
+              </ProductActionRow>
+              <br/>
+
               <Divider bg="gray.300" mb="0.5rem" />
               
               {/* Product Variants Filter */}
@@ -367,60 +528,21 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
                 />
               )} */}
 
-              {/* {product?.warranty && (
-            <Typography fontWeight="600" fontSize="14px" mb="0.5rem">
-              Warranty: {product.warranty}
-            </Typography>
-          )} */}
-
-              {/* <FlexBox>
-              <H2
-            fontSize="20px"
-            color="customColors.baseFont"
-             lineHeight="1"
-          >
-            AED:{" "}
-            {warranty_value !== 0 && warranty_type === "PERCENTAGE"
-              ? (Number(real_price) + (Number(real_price) / 100) * warranty_value).toFixed(2)
-              : warranty_value !== 0 && warranty_type === "FLAT"
-                ? (warranty_value * Number(real_price)).toFixed(2)
-                : (Number(real_price)).toFixed(2)}
-          </H2>
-          <img  style={{marginLeft:"7%"}}  width="76px" src={product?.brand?.logo} alt="logo" />
-
- 
-
-          </FlexBox> */}
+      
 
               <Grid style={{ marginTop: "10px" }} container spacing={6}>
-                <Grid item md={7} xs={12} alignItems="center">
-                  {isSpecialBrand ? (
+                <Grid item md={12} xs={12} alignItems="center">
+                  {!isSpecialBrand && (
                     <H2
-                      fontSize="20px"
+                      fontSize="18px"
                       color="customColors.baseFont"
                       lineHeight="1"
                     >
-                      Call for Enquiry
-                    </H2>
-                  ) : (
-                    <H2
-                      fontSize="20px"
-                      color="customColors.baseFont"
-                      lineHeight="1"
-                    >
-                      AED:{" "}
-                      {warranty_value !== 0 && warranty_type === "PERCENTAGE"
-                        ? (
-                            Number(real_price) +
-                            (Number(real_price) / 100) * warranty_value
-                          ).toFixed(2)
-                        : warranty_value !== 0 && warranty_type === "FIX"
-                        ? (warranty_value + Number(real_price)).toFixed(2)
-                        : Number(real_price).toFixed(2)}
+                      AED: {Number(real_price).toFixed(2)}
                     </H2>
                   )}
 
-                  <FlexBox
+                  {!isSpecialBrand && <FlexBox
                     justifyContent="space-between"
                     alignItems="center"
                     mb={2}
@@ -440,7 +562,96 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
                         <></>
                       </SemiSpan>
                     )}
-                  </FlexBox>
+                  </FlexBox>}
+
+                  <CommerceActionRow>
+                    {isSpecialBrand ? (
+                      <ActionButton
+                        variant="contained"
+                        size="small"
+                        color="primary"
+                        backgroundColor="#0f3460"
+                        onClick={handleCallForEnquiry}
+                      >
+                        Call for Enquiry
+                      </ActionButton>
+                    ) : (
+                    <PurchaseControls>
+                      <QuantityControl aria-label="Product quantity">
+                        <button
+                          type="button"
+                          onClick={() => setAmount((quantity) => Math.max(1, quantity - 1))}
+                          aria-label="Decrease quantity"
+                        >
+                          -
+                        </button>
+                        <input
+                          aria-label="Quantity"
+                          type="number"
+                          min={1}
+                          max={product.quantity || undefined}
+                          value={amount}
+                          onChange={(event) => {
+                            const requestedAmount = Math.max(1, Number(event.target.value) || 1);
+                            setAmount(product.quantity ? Math.min(requestedAmount, product.quantity) : requestedAmount);
+                          }}
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setAmount((quantity) => Math.min(Number(product.quantity) || quantity + 1, quantity + 1))}
+                          aria-label="Increase quantity"
+                        >
+                          +
+                        </button>
+                      </QuantityControl>
+                       <ActionButton
+      variant="contained"
+      size="small"
+      color="primary"
+      backgroundColor="#1e99f8"
+      onClick={() => handleCartAmountChange(amount)}
+      disabled={isSpecialBrand || isOutOfStock || amount < 1 || amount > Number(product.quantity)}
+    >
+      <Icon variant="small" mr=".5rem">cartLogo</Icon>
+      Add to Cart
+    </ActionButton>
+
+    <ActionButton
+      variant="contained"
+      size="small"
+      color="primary"
+      backgroundColor="#0f3460"
+      onClick={handleBuyNow}
+      disabled={isSpecialBrand || isOutOfStock || amount < 1 || amount > Number(product.quantity)}
+    >
+      {/* <Icon variant="small" mr=".5rem">cartLogo</Icon> */}
+      Buy Now
+    </ActionButton>
+  </PurchaseControls>
+                    )}
+
+  {!isSpecialBrand && <IconActionButton
+    variant="contained"
+    size="small"
+    backgroundColor="#e3e9ef"
+    onClick={() => handleWishList(1)}
+    title="Add to wishlist"
+    aria-label="Add to wishlist"
+  >
+    <Icon size="22px" color="primary">wish</Icon>
+  </IconActionButton>}
+
+  {!isSpecialBrand && <IconActionButton
+    variant="contained"
+    size="small"
+    backgroundColor="#e3e9ef"
+    onClick={handleCompare}
+    title="Add to compare"
+    aria-label="Add to compare"
+  >
+    <Icon size="22px" color="primary">compare</Icon>
+  </IconActionButton>}
+                  </CommerceActionRow>
 
                   <FlexBox justifyContent="space-between">
                     <Typography>
@@ -494,64 +705,8 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
                       BEST SELLER
                     </Chip> */}
                       </FlexBox>
-                      <FlexBox mb="0.5rem">
-                        {product?.vat_type && product?.vat_type ? (
-                          <Typography fontSize="12px" mb="0.5rem" mr="1rem">
-                            {/* <Customspan>VAT:</Customspan>  VAT: &nbsp;{product?.vat} &nbsp;% */}
-                            VAT: &nbsp;{product?.vat} &nbsp;%&nbsp;&nbsp; &nbsp;
-                          </Typography>
-                        ) : (
-                          <Typography fontSize="12px" mb="0.5rem">
-                            Inclusive of VAT.
-                          </Typography>
-                        )}
-                      </FlexBox>
                     </Typography>
 
-                    <Typography style={{ marginTop: "-45px" }}>
-                      <img width="76px" src={product?.brand?.logo} alt="logo" />
-
-                      <Typography mt={3}>
-                        <p
-                          style={{
-                            cursor: "pointer",
-                          }}
-                        >
-                          <Icon
-                            style={{
-                              display: "flex",
-                              justifyContent: "center",
-                            }}
-                            className="favorite-icon"
-                            variant="medium"
-                            onClick={() => handleCompare()}
-                          >
-                            compare
-                          </Icon>
-                        </p>
-
-                        <Typography fontSize="10px">Add to Compare</Typography>
-                      </Typography>
-
-                      <Typography>
-                        <Icon
-                          style={{
-                            marginTop: "10px",
-                            cursor: "pointer",
-                            display: "flex",
-                            justifyContent: "center",
-                          }}
-                          className="favorite-icon outlined-icon"
-                          // color="primary.muted"
-                          variant="medium"
-                          onClick={() => handleWishList(1)}
-                        >
-                          wish
-                        </Icon>
-
-                        <Typography fontSize="10px">Add to WishList</Typography>
-                      </Typography>
-                    </Typography>
                   </FlexBox>
 
                   <FlexBox mt={3} mb="0.5rem">
@@ -570,191 +725,9 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
                     </Typography>
                   </FlexBox>
 
-                  <FlexBox className="flex" mb="1rem">
-                    {iconList.map((item) => (
-                      <a
-                        href={item.url}
-                        target="_blank"
-                        rel="noreferrer noopenner"
-                        key={item.iconName}
-                      >
-                        <Icon size="30px" defaultcolor="auto">
-                          {item.iconName}
-                        </Icon>
-                      </a>
-                    ))}
-                    {/* <Typography fontSize="10px" ml="4.5rem" mb="0.5rem">
-                  Share
-                </Typography> */}
-                  </FlexBox>
                 </Grid>
 
-                <Grid
-                  item
-                  md={5}
-                  xs={12}
-                  mb="1rem"
-                  alignItems="center"
-                  style={{ borderLeft: "1px solid lightgray" }}
-                >
-                  {product?.product_warranties?.length > 0 && (
-                    <>
-                        <Typography fontSize="14px" fontWeight="600" mb="0.5rem">
-                           { product?.product_warranties?.length == 1 ? "Product Warranty" : "Select Your Product Warranty" }
-                        </Typography>
-                      {/* <Radio
-                name="warranty"
-                mb="1.5rem"
-                color="secondary"
-                label={
-                  <Typography ml="6px" fontWeight="300" fontSize="12px">
-                    1 year Manufacturing Warranty - Free
-                  </Typography>
-                }
-              /> */}
-                       {product?.product_warranties ?.length > 1 &&
-                         product?.product_warranties?.map((warranty) => (
-                          console.log("warranty", warranty),
-                          <Radio
-                            value={warranty?.id}
-                            onChange={(e) => (
-                              setProductWarranty(parseInt(e.target.value)),
-                              setWarrantyValue(warranty?.warranty_value),
-                              setWarrantyType(warranty?.warranty_value_type)
-                            )}
-                            mb=".5rem"
-                            color="secondary"
-                            name="warranty"
-                            // checked={warranty?.warranty_value===0 ? true : false}
-                            defaultChecked={
-                              warranty?.warranty_value === 0 ? true : false
-                            }
-                            label={
-                              <Typography
-                                ml="6px"
-                                fontWeight="300"
-                                fontSize="12px"
-                              >
-                                {warranty?.warranty_title} :{" "}
-                                {warranty?.warranty_value === 0
-                                  ? "Free"
-                                  : warranty?.warranty_value}{" "}
-                                {warranty?.warranty_value_type ===
-                                  "PERCENTAGE" && warranty?.warranty_value !== 0
-                                  ? "%"
-                                  : warranty?.warranty_value_type === "" &&
-                                    warranty?.warranty_value !== 0
-                                  ? "FIX"
-                                  : ""}
-                              </Typography>
-                            }
-                          />
-                       ))}
-                        {product?.product_warranties?.length === 1 && (
-                            <Typography ml="6px" fontWeight="300" fontSize="12px">
-                                {product?.product_warranties[0]?.warranty_title} :{" "}
-                                {product?.product_warranties[0]?.warranty_value === 0
-                                    ? "Free"
-                                    : product?.product_warranties[0]?.warranty_value}{" "}
-                                {product?.product_warranties[0]?.warranty_value_type === "PERCENTAGE" &&
-                                product?.product_warranties[0]?.warranty_value !== 0
-                                    ? "%"
-                                    : product?.product_warranties[0]?.warranty_value_type === "FIX" &&
-                                    product?.product_warranties[0]?.warranty_value !== 0
-                                        ? "FIX"
-                                        : ""}
-                            </Typography>
-                        )}
-                      {/* <Typography fontSize="14px" fontWeight="600" mb="1rem">
-                Additional Warranty - Free
-              </Typography>
-              <Select
-                placeholder="Order Status"
-                options={WarrantyList}
-                mb="1rem"
-              /> */}
-                      {/* <TextArea
-                defaultValue=""
-                rows={4}
-                mb="2rem"
-                borderRadius={10}
-                fullwidth
-              /> */}
-                    </>
-                  )}
-                </Grid>
               </Grid>
-
-              <Divider mt={4} bg="gray.300" mb="0.5rem" />
-
-              <div
-                style={{
-                  display: "flex",
-                  marginBottom: "15px",
-                }}
-              >
-                <input
-                  type="number"
-                  value={amount}
-                  onChange={(e) => setAmount(parseInt(e.target.value))}
-                  style={{
-                    width: "50px",
-                    height: "40px",
-                    textAlign: "center",
-                    borderRadius: "5px",
-                    border: "0.5px solid #e0e0e0",
-                    marginRight: "15px",
-                  }}
-                />
-
-                <FlexBox>
-                    <Button
-                        variant="contained"
-                        size="small"
-                        color="primary"
-                        style={{
-                            color: "white",
-                            cursor: isSpecialBrand || isOutOfStock ? "not-allowed" : "pointer",
-                            backgroundColor: isSpecialBrand || isOutOfStock ? "#ccc" : "#4CAF50",
-                        }}
-                        disabled={
-                            isSpecialBrand || isOutOfStock || amount < 1 || amount > product?.quantity
-                        }
-                        onClick={() => handleCartAmountChange(amount)}
-                    >
-                        <Icon
-                            className="favorite-icon outlined-icon"
-                            variant="small"
-                            mr=".5rem"
-                        >
-                            cartLogo
-                        </Icon>
-                        {isSpecialBrand ? "Call for Enquiry" : "Add to Cart"}
-                    </Button>
-  {/* <div id="TabbyPromo" /> */}
-
-                  {product.product_condition === "null" && (
-                    <FlexBox alignItems="center" ml="20px" mt="-0.5rem">
-                      <Icon
-                        className="favorite-icon outlined-icon"
-                        variant="small"
-                        mr=".5rem"
-                        color="primary-muted"
-                      >
-                        condition
-                      </Icon>
-                      <SemiSpan>Condition:</SemiSpan>
-                      <Link href="/shop/fdfdsa">
-                        <a>
-                          <H6 lineHeight="1" ml="8px">
-                            {product.product_condition}
-                          </H6>
-                        </a>
-                      </Link>
-                    </FlexBox>
-                  )}
-                </FlexBox>
-              </div>
 
               {/* <FlexBox alignItems="center" mb="36px">
             <Button
@@ -846,9 +819,34 @@ const ProductIntro: React.FC<SingleProductProps> = ({ ...product }) => {
               </Card>
             </Grid>
           </Grid> */}
-            </Grid>
-          </Grid>
-        </Box>
+            </ProductInfoColumn>
+
+            <SalesColumn>
+              <SalesSpecialist>
+                <h2>For any Inquiry<br /> Contact our sales expert</h2>
+                <p className="subtitle">Our Sales Expert</p>
+                {/* <p className="name">Name: <strong>Anjalina</strong></p> */}
+                <a className="contact-row whatsapp" href="https://wa.me/971559398974">
+                  <span className="contact-icon"><FaWhatsapp /></span>
+                  <span>+971 559 398 974</span>
+                </a>
+                <a className="contact-row email" href="mailto:info@blumenit.com">
+                  <span className="contact-icon"><FiMail /></span>
+                  <span>info@blumenit.com</span>
+                </a>
+                <a className="contact-row phone" href="tel:+971559398974">
+                  
+                  <span className="contact-icon"><FiPhone /></span>
+                  <span>+971 559 398 974</span>
+                </a>
+              </SalesSpecialist>
+            </SalesColumn>
+              </ProductTopRow>
+              <ProductSections>{children}</ProductSections>
+            </ProductDetailsColumn>
+          </ProductDetailLayout>
+        </ProductIntroShell>
+        </>
       ) : null}
     </>
   );
@@ -901,4 +899,381 @@ const Customspan = Styled.span`
   font-weight:bold;
   font-size:16px
 `;
+
+const ACTION_HEIGHT = "40px";
+const ActionButton = Styled(Button)`
+  && {
+    height: ${ACTION_HEIGHT};
+    min-height: ${ACTION_HEIGHT};
+    padding-top: 0;
+    padding-bottom: 0;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+`;
+
+const IconActionButton = Styled(ActionButton)`
+  && {
+    width: ${ACTION_HEIGHT};
+    min-width: ${ACTION_HEIGHT};
+    padding-left: 0;
+    padding-right: 0;
+    flex: 0 0 ${ACTION_HEIGHT};
+    border-radius: 50%;
+  }
+`;
+const ProductIntroShell = Styled.div`
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 20px 24px 0;
+
+  @media (max-width: 768px) {
+    padding: 14px 14px 0;
+  }
+`;
+
+const ProductBreadcrumbBar = Styled.nav`
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 32px 0;
+  color: #333;
+  font-size: 14px;
+
+  a {
+    color: #007bff;
+    text-decoration: none;
+  }
+
+  .separator { color: #666; }
+
+  @media (max-width: 768px) {
+    padding: 10px 16px 0;
+    font-size: 12px;
+  }
+`;
+
+const ProductDetailLayout = Styled.div`
+  display: grid;
+  grid-template-columns: minmax(280px, 0.82fr) minmax(0, 1.6fr);
+  align-items: stretch;
+  gap: 24px;
+
+  @media (max-width: 900px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+`;
+
+const GalleryColumn = Styled.div`
+  min-width: 0;
+`;
+
+const ProductDetailsColumn = Styled.div`
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+`;
+
+const ProductTopRow = Styled.div`
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 0.4fr);
+  align-items: start;
+  gap: 22px;
+
+  @media (max-width: 1150px) {
+    grid-template-columns: minmax(0, 1fr) minmax(200px, 0.46fr);
+    gap: 16px;
+  }
+
+  @media (max-width: 700px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+`;
+
+const ProductInfoColumn = Styled.div`
+  min-width: 0;
+`;
+
+const SalesColumn = Styled.div`
+  min-width: 0;
+`;
+
+const ProductSections = Styled.div`
+  width: 100%;
+  margin-top: 24px;
+`;
+
+const StickyGallery = Styled.div`
+  position: sticky;
+  top: 82px;
+  align-self: flex-start;
+
+  @media (max-width: 768px) {
+    position: static;
+  }
+`;
+
+const MiniPurchaseCard = Styled.div`
+  margin-top: 16px;
+  padding: 13px 14px;
+  border: 1px solid #d8dde2;
+  border-radius: 6px;
+  background: #eef0f2;
+  box-shadow: 0 2px 8px rgba(16, 40, 60, 0.08);
+`;
+
+const MiniProductName = Styled.p`
+  margin: 0 0 7px;
+  color: #252b31;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+`;
+
+const MiniPrice = Styled.p`
+  margin: 0 0 9px;
+  color: #17222c;
+  font-size: 18px;
+  font-weight: 700;
+`;
+
+const MiniPurchaseActions = Styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  @media (max-width: 420px) {
+    gap: 5px;
+  }
+`;
+
+const QuantityControl = Styled.div`
+  display: flex;
+  align-items: center;
+  height: ${ACTION_HEIGHT};
+  border-radius: 6px;
+  overflow: hidden;
+  background: #fff;
+
+  button {
+    width: 34px;
+    height: 36px;
+    border: 0;
+    background: #e9590f;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  input {
+    width: 42px;
+    height: 36px;
+    border: 0;
+    text-align: center;
+    font: inherit;
+    background: #fff;
+    appearance: textfield;
+  }
+
+  input::-webkit-inner-spin-button,
+  input::-webkit-outer-spin-button {
+    margin: 0;
+    appearance: none;
+  }
+`;
+
+const MiniCartButton = Styled.button`
+  display: grid;
+  place-items: center;
+  flex: 0 0 42px;
+  height: 40px;
+  border: 1px solid #d0d5d9;
+  border-radius: 7px;
+  background: #fff;
+  color: #202a32;
+  font-size: 18px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+
+  &:disabled { cursor: not-allowed; opacity: 0.55; }
+`;
+
+const MiniBuyButton = Styled.button`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 112px;
+  height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 7px;
+  background: #0f3460;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+
+  &:hover:not(:disabled) { background: #0874d5; }
+  &:disabled { cursor: not-allowed; opacity: 0.55; }
+
+  @media (max-width: 420px) {
+    min-width: 100px;
+    padding: 0 9px;
+    font-size: 12px;
+  }
+`;
+
+const ProductMetaDescription = Styled.p`
+  margin: 0 0 12px;
+  color: #59636d;
+  font-size: 12px;
+  line-height: 1.5;
+`;
+
+const CommerceActionRow = Styled.div`
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0 16px;
+`;
+
+const PurchaseControls = Styled.div`
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  button:not([aria-label]) {
+    min-width: 112px;
+  }
+
+  @media (max-width: 480px) {
+    width: 100%;
+    gap: 8px;
+
+    button:not([aria-label]) {
+      min-width: 0;
+      flex: 1 1 120px;
+    }
+  }
+`;
+
+const ProductActionRow = Styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  width: 100%;
+  margin-top: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar { display: none; }
+
+  @media (max-width: 1100px) {
+    justify-content: flex-end;
+    max-width: 100%;
+  }
+`;
+
+const ShareIconButton = Styled.button`
+  display: grid;
+  place-items: center;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: #1e99f8;
+  color: #fff;
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(20, 70, 110, 0.2);
+
+  &:hover { background: #0874d5; }
+`;
+
+const ShareIconLink = Styled.a`
+  display: grid;
+  place-items: center;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: #1e99f8;
+  color: #fff;
+  font-size: 15px;
+  text-decoration: none;
+  box-shadow: 0 2px 6px rgba(20, 70, 110, 0.2);
+
+  &:hover { background: #0874d5; }
+`;
+
+const SalesSpecialist = Styled.aside`
+  position: sticky;
+  top: 82px;
+  padding: 16px;
+  border: 2px solid #0f3460;
+  border-radius: 18px;
+  color: #15232f;
+
+  h2 {
+    margin: 0 0 8px;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  p { margin: 0; }
+  .subtitle { margin-bottom: 14px; color: #63707b; font-size: 13px; }
+  .name { margin-bottom: 12px; color: #68737c; font-size: 13px; }
+  .name strong { color: #147fe5; }
+
+  .contact-row {
+    display: flex;
+    align-items: center;
+    min-height: 42px;
+    margin-top: 8px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #e9edf0;
+    color: #16232d;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.65;
+    text-decoration: none;
+  }
+
+  .contact-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 42px;
+    align-self: stretch;
+    color: #fff;
+    font-size: 18px;
+  }
+
+  .contact-row > span:last-child { padding: 7px 10px; overflow-wrap: anywhere; }
+  .whatsapp .contact-icon { background: #1dcc68; }
+  .email .contact-icon { background: #1515e8; }
+  .phone .contact-icon { background: #2183e7; }
+
+  @media (max-width: 1024px) {
+    position: static;
+  }
+`;
+
+
+
 export default ProductIntro;
