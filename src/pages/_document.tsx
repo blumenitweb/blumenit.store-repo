@@ -101,7 +101,7 @@ export default class extends Document {
                 height="1"
                 width="1"
                 style={{ display: "none" }}
-                src="https://www.facebook.com/tr?id=582475690532473&ev=PageView&noscript=1"
+                src="https://www.facebook.com/tr?id=1069875788828351&ev=PageView&noscript=1"
             />
           </noscript>
           <link
