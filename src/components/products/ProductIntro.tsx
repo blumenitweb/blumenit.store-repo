@@ -31,6 +31,7 @@ import { toast } from "react-toastify";
 import { SingleProductProps } from "@redux/types/apiProps";
 import { addToCompare, addToWishlist } from "@redux/reducers/productReducer";
 import { APP_URL } from "pages/api/hello";
+import { generateEventId, pushToDataLayer } from "lib/gtm";
 import { FaWhatsapp } from "react-icons/fa";
 import {
   FiDownload,
@@ -122,11 +123,33 @@ const ProductIntro: React.FC<SingleProductProps & {
 
   const handleCartAmountChange = (amount: number) => {
     try {
-      dispatch(
-        changeCartAmount({
+      const eventId = generateEventId();
+      const itemPrice = Number(real_price);
+      const itemId = product.id || routerId;
+
+      pushToDataLayer({
+        event: "add_to_cart",
+        event_id: eventId,
+        ecommerce: {
+          currency: "AED",
+          value: itemPrice * amount,
+          items: [
+            {
+              item_id: product?.sku || product?.id,
+              item_name: product?.title || "",
+              item_brand: product?.brand?.title || "Blumenit",
+              price: itemPrice,
+              quantity: amount,
+            },
+          ],
+        },
+      });
+
+      const cartAction = changeCartAmount({
           qty: amount,
           name: product.title,
           price: real_price,
+          item_brand: product?.brand?.title || "Blumenit",
           real_price: product?.offer_discount_id ? product?.price : null,
           vat: product?.vat && product?.vat,
           imgUrl: product.product_images[0].file,
@@ -137,8 +160,8 @@ const ProductIntro: React.FC<SingleProductProps & {
           offer_product: product?.offer_discount_id
             ? product?.offer_discount_id
             : null,
-        })
-      );
+        });
+      dispatch({ ...cartAction, meta: { analyticsTracked: true } });
       toast(`Added to cart`, {
         position: "top-right",
         autoClose: 2000,
