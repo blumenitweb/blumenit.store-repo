@@ -18,6 +18,15 @@ import { addToCompare, addToWishlist } from "@redux/reducers/productReducer";
 // import { changeCartAmount } from "@redux/reducers/cartReducer";
 
 import { IoIosHeartEmpty, IoMdHeart, IoIosGitCompare  } from "react-icons/io";
+import { pushToDataLayer,generateEventId } from "lib/gtm";
+
+interface Product {
+  id: string;
+  name: string;
+  price: number;
+  category?: string;
+  sku?:string;
+}
 
 const CardMainContainer = styled(Box)({
   backgroundColor: "white",
@@ -91,6 +100,7 @@ const ProductCard19: FC<SingleProductProps> = (props) => {
     offer_discount_price_type,
     id,
     slug,
+    sku,
   } = props;
 
   const item = props;
@@ -170,6 +180,26 @@ const ProductCard19: FC<SingleProductProps> = (props) => {
         }
     );
   };
+  const trackProductOpen = () => {
+    const eventId = generateEventId();
+    const itemPrice = Number(real_price);
+
+    pushToDataLayer({
+      event: "view_item",
+      event_id: eventId,
+      ecommerce: {
+        currency: "AED",
+        value: itemPrice,
+        items: [
+          {
+            item_id: sku,
+            item_name: title,
+            price: itemPrice,
+          },
+        ],
+      },
+    });
+  };
 
   const handleCompare = () => {
     dispatch(addToCompare(item && item?.id));
@@ -189,8 +219,13 @@ const ProductCard19: FC<SingleProductProps> = (props) => {
 
   // const router = useRouter();
   return (
-      <Link href={`/${slug}`}>
-        <a style={{ cursor: "pointer", minWidth:0}}
+      <Link href={`/${slug}`}
+
+>
+
+        <a
+          onClick={trackProductOpen}
+          style={{ cursor: "pointer", minWidth:0}}
             className="card-hover">
           <Fragment>
             <CardMainContainer

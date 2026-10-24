@@ -91,7 +91,7 @@ export default class extends Document {
                 t.src=v;s=b.getElementsByTagName(e)[0];
                 s.parentNode.insertBefore(t,s)}(window, document,'script',
                 'https://connect.facebook.net/en_US/fbevents.js');
-                fbq('init', '582475690532473');
+                fbq('init', '1069875788828351');
                 fbq('track', 'PageView');
               `,
               }}
@@ -144,9 +144,10 @@ export default class extends Document {
               new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
               j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
               'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-            })(window,document,'script','dataLayer','GTM-WQV953R9');`,
+            })(window,document,'script','dataLayer','GTM-WTTKPHDW');`,
               }}
           />
+
           {/* End Google Tag Manager */}
 
         </Head>
