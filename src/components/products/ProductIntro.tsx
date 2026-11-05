@@ -311,13 +311,15 @@ const ProductIntro: React.FC<SingleProductProps & {
                   handle={
                     <FlexBox justifyContent="center" mb="50px">
                       <div style={{ position: "relative", width: "100%" }}>
-                        <Image
-                          width="100%"
-                          height="clamp(260px, 30vw, 420px)"
-                          src={product?.product_images[selectedImage]?.file}
-                          style={{ objectFit: "contain", cursor: "pointer", maxHeight: "420px" }}
-                          alt={product.title}
-                        />
+<Image
+  width="100%"
+  height="clamp(260px, 30vw, 420px)"
+  src={product?.product_images?.[selectedImage]?.file}
+  style={{ objectFit: "contain", cursor: "pointer", maxHeight: "420px" }}
+  alt={product.title}
+  loading="eager"
+  decoding="async"
+/>
                         {product?.product_images?.length > 1 && (
                           <>
                             <button

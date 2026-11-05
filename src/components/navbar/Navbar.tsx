@@ -616,7 +616,7 @@ import FlexBox from "../FlexBox";
 import { Button } from "../new-home-page/buttons";
 import Container from "../Container";
 import Typography, { Span } from "../Typography";
-import Categories from "../categories/Categories";
+// import Categories from "../categories/Categories";
 import StyledNavbar from "./styles";
 import navbarNavigations from "@data/navbarNavigations";
 import Link from "next/link";
@@ -803,24 +803,10 @@ useEffect(() => {
           alignItems="center"
           justifyContent="space-between"
         >
-          {/* Categories Button */}
-          <Categories open={navListOpen}>
-            <Button width="278px" height="40px" bg="#F73F00" variant="text">
-              <Icon defaultcolor="#FFFFFF">categories</Icon>
-              <Typography
-                ml="10px"
-                flex="1 1 0"
-                fontWeight="600"
-                textAlign="left"
-                color="white"
-              >
-                Categories
-              </Typography>
-              <Icon className="dropdown-icon" defaultcolor="#FFFFFF" variant="small">
-                chevron-right
-              </Icon>
-            </Button>
-          </Categories>
+          <Box
+            aria-hidden="true"
+            style={{ width: "278px", flex: "0 0 278px" }}
+          />
 
           {/* Nav Items */}
           <FlexBox style={{ gap: 4 }} alignItems="center">
