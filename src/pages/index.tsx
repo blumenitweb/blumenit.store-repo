@@ -8,7 +8,7 @@ import {
   // SingleProductProps,
 } from "@redux/types/apiProps";
 import { useDispatch } from "react-redux";
-import { storeCategoryList } from "@redux/reducers/categoryReducer";
+// import { storeCategoryList } from "@redux/reducers/categoryReducer";
 import { useEffect } from "react";
 import {
   getselectedPopularProduct,
@@ -45,7 +45,7 @@ InferGetServerSidePropsType<typeof getServerSideProps>) => {
     try {
       const [resCate, resCompare] = await Promise.all([
         // fetch(`${API_BASE_URL}/brand-list/1000/`),
-        fetch(`${API_BASE_URL}/store-category-list/`),
+        // fetch(`${API_BASE_URL}/store-category-list/`),
         fetch(`${API_BASE_URL}/product-list-for-home-compare/`),
       ]);
 
@@ -53,7 +53,7 @@ InferGetServerSidePropsType<typeof getServerSideProps>) => {
       // const dataBrand: BrandProps[] = await resBrand.json();
       const dataCompare: SingleProductProps[] = await resCompare.json();
       dispatch(setCompares(dataCompare));
-      dispatch(storeCategoryList(dataCate));
+      // dispatch(storeCategoryList(dataCate));
       // dispatch(setBrands(dataBrand));
     } catch (error) {
       console.log(error);

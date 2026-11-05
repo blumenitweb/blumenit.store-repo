@@ -25,22 +25,22 @@ const CategoryDropdown: React.FC<CategoryDropdownProps> = ({
   open,
   position,
 }) => {
-  const callApis = async () => {
-    try {
-      const [resCate] = await Promise.all([
-        fetch(`${API_BASE_URL}/store-category-list/`),
-      ]);
+  // const callApis = async () => {
+  //   try {
+  //     const [resCate] = await Promise.all([
+  //       fetch(`${API_BASE_URL}/store-category-list/`),
+  //     ]);
 
-      const dataCate: CategoriesProps[] = await resCate.json();
-      dispatch(storeCategoryList(dataCate));
-    } catch (error) {
-      console.log(error);
-    }
-  };
+  //     const dataCate: CategoriesProps[] = await resCate.json();
+  //     dispatch(storeCategoryList(dataCate));
+  //   } catch (error) {
+  //     console.log(error);
+  //   }
+  // };
 
-  useEffect(() => {
-    callApis();
-  }, []);
+  // useEffect(() => {
+  //   callApis();
+  // }, []);
 
   const categoryList = useAppSelector(selectCategoryList);
   const dispatch = useDispatch();
