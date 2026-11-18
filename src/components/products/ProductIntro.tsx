@@ -7,7 +7,7 @@ import { changeCartAmount } from "@redux/reducers/cartReducer";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import React, { useEffect, useState } from "react";
-import Avatar from "../avatar/Avatar";
+// import Avatar from "../avatar/Avatar";
 import Box from "../Box";
 import Button from "../buttons/Button";
 import FlexBox from "../FlexBox";
@@ -22,7 +22,13 @@ import { Chip } from "../Chip";
 // import Card from "@component/Card";
 // import TextField from "@component/text-field/TextField";
 import ProductModal from "./productModal/ProductModal";
-import ModalCarousel from "@component/products/productModal/ModalCarousel";
+import dynamic from "next/dynamic";
+// Only rendered when the image modal is opened, so load it on demand. It pulls
+// in the carousel library and @emotion/styled.
+const ModalCarousel = dynamic(
+  () => import("@component/products/productModal/ModalCarousel"),
+  { ssr: false }
+);
 // import ProductVariantsFilter from "./ProductVariantsFilter";
 import Styled from "styled-components";
 // import { useAppSelector } from "@redux/hooks";
@@ -39,6 +45,8 @@ import {
   FiMail,
   FiPhone,
 } from "react-icons/fi";
+import VariantImage from "@component/VariantImage";
+import ProductAvatar from "@component/avatar/ProductAvatar";
 // import Spinner from "@component/Spinner";
 export interface ProductIntroProps {
   imgUrl?: string[];
@@ -311,15 +319,23 @@ const ProductIntro: React.FC<SingleProductProps & {
                   handle={
                     <FlexBox justifyContent="center" mb="50px">
                       <div style={{ position: "relative", width: "100%" }}>
-<Image
+<Box
+  position="relative"
   width="100%"
   height="clamp(260px, 30vw, 420px)"
-  src={product?.product_images?.[selectedImage]?.file}
-  style={{ objectFit: "contain", cursor: "pointer", maxHeight: "420px" }}
+>
+ {product?.product_images?.[selectedImage]?.file && (
+ <VariantImage
+  src={product.product_images[selectedImage].file}
+  variantSizes={[400, 800, 1200]}
+  defaultSize={800}
   alt={product.title}
-  loading="eager"
-  decoding="async"
-/>
+  highPriority
+  sizes="(max-width: 900px) calc(100vw - 28px), (max-width: 1360px) 32vw, 440px"
+  style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "contain" }}
+ />
+ )}
+</Box>
                         {product?.product_images?.length > 1 && (
                           <>
                             <button
@@ -411,8 +427,11 @@ const ProductIntro: React.FC<SingleProductProps & {
                       }
                       onClick={handleImageClick(ind)}
                     >
-                      <Avatar src={url.file} borderRadius="8px" size={32} />
-                    </Box>
+<ProductAvatar
+  src={url.file}
+  borderRadius="8px"
+  size={32}
+/>                    </Box>
                   ))}
                 </FlexBox>
                 <MiniPurchaseCard>

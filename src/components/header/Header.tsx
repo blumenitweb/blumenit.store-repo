@@ -10,7 +10,7 @@ import { logoutAction } from "@redux/reducers/authReducer";
 import { selectCart } from "@redux/reducers/cartReducer";
 import { compareState } from "@redux/reducers/productReducer";
 import { wishlistState } from "@redux/reducers/productReducer";
-
+import { generateEventId,pushToDataLayer } from "lib/gtm";
 // import { useSelector } from "react-redux";
 // import Box from "../Box";
 import Categories from "../categories/Categories";
@@ -55,9 +55,9 @@ const Header: React.FC<HeaderProps> = ({ isFixed, className }) => {
   const compareList = useAppSelector(compareState);
   const wishList = useAppSelector(wishlistState);
 
-  const link = `https://api.whatsapp.com/send?phone=${homeinfo[0]?.whats_app_number}`;
+  const link = `https://api.whatsapp.com/send?phone=$+971559398974`;
 
-  const emaiLlink = `https://mail.google.com/mail/?view=cm&fs=1&to=${homeinfo[0]?.email}&su=SUBJECT&body=BODY`;
+  const emaiLlink = `https://mail.google.com/mail/?view=cm&fs=1&to=info@blumenit.com&su=SUBJECT&body=BODY`;
 
   const cartHandle = (
     <FlexBox mx={2} alignItems="flex-start">

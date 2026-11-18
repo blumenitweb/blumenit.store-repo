@@ -1,9 +1,9 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import styled from "styled-components";
 import { GetServerSideProps } from "next";
 import Head from "next/head";
+import dynamic from "next/dynamic";
 import { useRouter } from "next/router";
-import Carousel from "@component/carousel/Carousel";
 import Box from "@component/Box";
 import FlexBox from "@component/FlexBox";
 import Grid from "@component/grid/Grid";
@@ -14,23 +14,27 @@ import Card from "@component/Card";
 import NavbarLayout from "@component/layout/NavbarLayout";
 import ProductDescription from "@component/products/ProductDescription";
 import ProductIntro from "@component/products/ProductIntro";
-import ProductReview from "@component/products/ProductReview";
 import ProductSpecification from "@component/products/ProductSpecification";
-import RelatedProducts from "@component/products/RelatedProducts";
 import Sidenav from "@component/sidenav/Sidenav";
 import Spinner from "@component/Spinner";
 import Pagination from "@component/pagination/Pagination";
 import { H1, Paragraph, SemiSpan } from "@component/Typography";
-import ProductCard1List from "@component/products/ProductCard1List";
-import ProductCard9List from "@component/products/ProductCard9List";
-import ProductFilterCardCat from "@component/products/ProductFilterCardCat";
-import useWindowSize from "@hook/useWindowSize";
+import usePersistRehydrated from "@hook/usePersistRehydrated";
 import { useDispatch, useSelector } from "react-redux";
 import { APP_URL, API_BASE_URL } from "./api/hello";
 import fs from "fs";
-import path from "path"
+import path from "path";
 
-const oldUrlMapping = require("../../public/oldurl_mapping.json") as Record<string, string>;
+// Split into separate chunks so product pages don't download category-only
+// code (MUI filter card, banner carousel) and vice versa. They still render on
+// the server; only the JavaScript is loaded separately.
+const Carousel = dynamic(() => import("@component/carousel/Carousel"));
+const ProductCard1List = dynamic(() => import("@component/products/ProductCard1List"));
+const ProductCard9List = dynamic(() => import("@component/products/ProductCard9List"));
+const ProductFilterCardCat = dynamic(() => import("@component/products/ProductFilterCardCat"));
+// Below the fold on product pages: ProductReview pulls in formik + yup.
+const ProductReview = dynamic(() => import("@component/products/ProductReview"));
+const RelatedProducts = dynamic(() => import("@component/products/RelatedProducts"));
 
 import {
     setFilteredProducts,
@@ -92,7 +96,34 @@ type CategoryType = {
     };
 };
 
-type PageProps = (ProductType | CategoryType) & { count: number; page: number };
+type PageProps = (ProductType | CategoryType) & {
+  count: number;
+  page: number;
+};
+
+// Cleans CMS HTML once per value. Runs at module scope so it isn't recreated on
+// every render.
+const decodeHtml = (html: string): string => {
+    if (!html || typeof html !== "string") return "";
+
+    // Step 1: Basic entity decode (SSR-safe)
+    let clean = html
+        .replace(/&amp;/g, "&")
+        .replace(/&quot;/g, '"')
+        .replace(/&#39;/g, "'")
+        .replace(/&nbsp;/g, " ");
+
+    // Step 2: Strip <span> wrappers but keep inner HTML
+    clean = clean
+        .replace(/<(span)\b[^>]*>/gi, "")   // remove opening <span ...>
+        .replace(/<\/span>/gi, "");         // remove closing </span>
+
+    // Step 3: Strip style attributes (prevents broken font-family)
+    clean = clean.replace(/ style="[^"]*"/gi, "");
+
+    // Step 4: Normalize extra whitespace
+    return clean.replace(/\s+/g, " ").trim();
+};
 
 const ProductDetailSection = styled.section`
     margin-top: 10px;
@@ -208,8 +239,7 @@ const DynamicPage = ({ type, data, count }: PageProps) => {
     const router = useRouter();
     const shareUrl = `${APP_URL}/${router.query.slug}`;
     const dispatch = useDispatch();
-    const width = useWindowSize();
-    const isTablet = width < 1025;
+    const rehydrated = usePersistRehydrated();
 
     const { sortBy } = useSelector(selectCategoryItems);
     const [filterOption, setFilterOption] = useState<any>([]);
@@ -217,16 +247,25 @@ const DynamicPage = ({ type, data, count }: PageProps) => {
     const page = Number(router.query.page || 1);
     const slug = router.query.slug as string;
 
-
-    // Inject Category Data to Redux on mount
+    // Inject category data into Redux. This page renders before redux-persist
+    // restores saved state (skipPersistGate), and the `category` slice is
+    // persisted, so wait for rehydration or the restored state would overwrite
+    // these dispatches.
     useEffect(() => {
+        if (!rehydrated) return;
         if (type === "category" && "product_list" in data) {
             dispatch(setFilteredProducts(data.product_list));
             dispatch(setCatSelected(data));
+            dispatch(restoreFiltering());
         }
-    }, [type, data, dispatch]);
+    }, [rehydrated, type, data, dispatch]);
     const { filteredProducts, loading } = useSelector(selectFilteredProducts);
-    
+
+    const details1Html = useMemo(
+        () => decodeHtml(type === "product" ? data.details_1 : data.details?.details_1),
+        [type, data]
+    );
+
     useEffect(() => {
         if (type === "category") {
             fetch(`${API_BASE_URL}/filtering-attributes/${slug}/category/`)
@@ -238,39 +277,9 @@ const DynamicPage = ({ type, data, count }: PageProps) => {
         }
     }, [slug]);
 
-    useEffect(() => {
-        if (type === "category") dispatch(restoreFiltering());
-    }, [type, data]);
-
     const [view, setView] = useState("grid");
 
     const pagecount = count && count / 20;
-
-    const decodeHtml = (html: string): string => {
-        if (!html || typeof html !== "string") return "";
-
-        // Step 1: Basic entity decode (SSR-safe)
-        let clean = html
-            .replace(/</g, "<")
-            .replace(/>/g, ">")
-            .replace(/&amp;/g, "&")
-            .replace(/&quot;/g, '"')
-            .replace(/&#39;/g, "'")
-            .replace(/&nbsp;/g, " ");
-
-        // Step 2: Strip <span> wrappers but keep inner HTML
-        clean = clean
-            .replace(/<(span)\b[^>]*>/gi, "")   // remove opening <span ...>
-            .replace(/<\/span>/gi, "");         // remove closing </span>
-
-        // Step 3: Strip style attributes (prevents broken font-family)
-        clean = clean.replace(/ style="[^"]*"/gi, "");
-
-        // Step 4: Optional — normalize extra whitespace
-        clean = clean.replace(/\s+/g, " ").trim();
-
-        return clean;
-    };
 
     return (
         <div>
@@ -332,7 +341,7 @@ const DynamicPage = ({ type, data, count }: PageProps) => {
                                     <div
                                         className="category-info"
                                         dangerouslySetInnerHTML={{
-                                            __html: decodeHtml(data.details_1),
+                                            __html: details1Html,
                                         }}
                                     />
                                 )}
@@ -420,7 +429,7 @@ const DynamicPage = ({ type, data, count }: PageProps) => {
                                         color: "#666",
                                         outline: "none",
                                     }}
-                                    value={sortBy}
+                                    value={sortBy ?? 0}
                                     onChange={(e) => {
                                         setFilterStart(true);
                                         dispatch(setSortBy(e.target.value));
@@ -451,7 +460,9 @@ const DynamicPage = ({ type, data, count }: PageProps) => {
                                 </Icon>
                             </IconButton>
 
-                            {isTablet && (
+                            {/* CSS-only breakpoint: same markup on server and client,
+                                so no hydration mismatch or layout shift. */}
+                            <Hidden up={1024}>
                                 <Sidenav
                                     position="left"
                                     scroll
@@ -468,7 +479,8 @@ const DynamicPage = ({ type, data, count }: PageProps) => {
                                         titleData={data}
                                     />
                                 </Sidenav>
-                            )}
+                            </Hidden>
+
                         </FlexBox>
                     </FlexBox>
 
@@ -482,7 +494,11 @@ const DynamicPage = ({ type, data, count }: PageProps) => {
                             />
                         </Hidden>
 
-                        {loading ? (
+                        {/* `loading` starts true in the store before any client effect
+                            runs, so only show the spinner once a filter request has
+                            started. Otherwise the server would render a spinner
+                            instead of the product grid. */}
+                        {loading && filterStart ? (
                             <CenteredDiv><Spinner /></CenteredDiv>
                         ) : (
                             <Grid item lg={9} xs={12}>
@@ -491,7 +507,7 @@ const DynamicPage = ({ type, data, count }: PageProps) => {
                                 <div
                                     className="category-info"
                                     dangerouslySetInnerHTML={{
-                                        __html: decodeHtml(data.details?.details_1),
+                                        __html: details1Html,
                                     }}
                                 ></div>
 
@@ -511,10 +527,42 @@ const DynamicPage = ({ type, data, count }: PageProps) => {
                 </Box>
             )}
         </div>
+        
     );
 };
 
 DynamicPage.layout = NavbarLayout;
+// Server-render real content instead of the PersistGate spinner (see _app.tsx).
+DynamicPage.skipPersistGate = true;
+
+// Loaded once per server process instead of on every request. Kept out of the
+// top-level imports so it can never end up in the browser bundle.
+let oldUrlMappingCache: Record<string, string> | null = null;
+const getOldUrlMapping = (): Record<string, string> => {
+    if (!oldUrlMappingCache) {
+        const filePath = path.join(process.cwd(), "public", "oldurl_mapping.json");
+        oldUrlMappingCache = JSON.parse(fs.readFileSync(filePath, "utf-8"));
+    }
+    return oldUrlMappingCache;
+};
+
+// Old category URLs, indexed by "pathname + search" for O(1) lookup.
+let oldCategoryMappingCache: Map<string, string> | null = null;
+const getOldCategoryMapping = (): Map<string, string> => {
+    if (!oldCategoryMappingCache) {
+        const filePath = path.join(process.cwd(), "public", "old_category_mapping.json");
+        const mapping = JSON.parse(fs.readFileSync(filePath, "utf-8")) as Record<string, string>;
+        const index = new Map<string, string>();
+        for (const [key, value] of Object.entries(mapping)) {
+            const from = new URL(key);
+            const to = new URL(value);
+            const fromPath = from.pathname + from.search;
+            if (!index.has(fromPath)) index.set(fromPath, to.pathname + to.search);
+        }
+        oldCategoryMappingCache = index;
+    }
+    return oldCategoryMappingCache;
+};
 
 
 
@@ -529,22 +577,9 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
     // 🔹 Check for old category redirect
     if (slug === "category" && id && type) {
         try {
-            const filePath = path.join(process.cwd(), "public", "old_category_mapping.json");
-            const fileContents = fs.readFileSync(filePath, "utf-8");
-            const mapping = JSON.parse(fileContents);
-
             // Construct current path relative to host
             const currentPath = `/category?id=${id}&type=${type}&page=${page}`;
-            let redirectUrl: string | null = null;
-
-            for (const [key, value] of Object.entries(mapping)) {
-                const urlObj = new URL(key);
-                if (urlObj.pathname + urlObj.search === currentPath) {
-                    const dest = new URL(value as string);
-                    redirectUrl = dest.pathname + dest.search;
-                    break;
-                }
-            }
+            const redirectUrl = getOldCategoryMapping().get(currentPath) ?? null;
 
             if (redirectUrl) {
                 console.log(`Redirecting old → ${currentPath} → ${redirectUrl}`);
@@ -564,7 +599,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
         }
     }
     try {
-        const newslug = oldUrlMapping[slug];
+        const newslug = getOldUrlMapping()[slug];
         if (newslug) {
             console.log(`Redirecting old → /${slug} → ${slug}`);
             const newurl = `https://blumenit.com/${newslug}`
@@ -594,9 +629,11 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 
     try {
         const res = await fetch(apiUrl);
+
         if (!res.ok) throw new Error("Not found");
 
         const json = await res.json();
+
         const type = json.type || json.results?.type;
         const data = json.data || json.results?.data;
         const count = json.count || null;

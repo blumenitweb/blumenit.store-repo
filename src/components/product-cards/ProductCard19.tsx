@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import VariantImage from "@component/VariantImage";
 import styled from "styled-components";
 import Box from "@component/Box";
 
@@ -307,15 +307,17 @@ const ProductCard19: FC<SingleProductProps> = (props) => {
         {isLoading && <div className="shimmer" />}
 
         {thumbnail ? (
-            <Image
+            <VariantImage
                 src={thumbnail}
+                variantSizes={[400, 800]}
+                // Cards: ~230-280px on desktop, half width on tablets, up to full width on phones.
+                sizes="(max-width: 425px) 100vw, (max-width: 1024px) 50vw, 280px"
                 width={300}
                 height={300}
                 alt={title}
-                objectFit="contain"
-                layout="responsive"
+                style={{ display: "block", width: "100%", height: "auto", aspectRatio: "1 / 1", objectFit: "contain" }}
                 className="product-img"
-                onLoadingComplete={() => setIsLoading(false)}
+                onLoaded={() => setIsLoading(false)}
             />
         ) : (
             <img

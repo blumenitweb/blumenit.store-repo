@@ -153,7 +153,7 @@ const FooterV2: React.FC = () => {
     }, [router.isReady, slug]);
 
     const homeInfo = useAppSelector((state) => state.homeData.homeInfo);
-    const emailLink = `https://mail.google.com/mail/?view=cm&fs=1&to=${homeInfo[0]?.email}&su=SUBJECT&body=BODY`;
+    const emailLink = `https://mail.google.com/mail/?view=cm&fs=1&to=info@blumenit.com&su=SUBJECT&body=BODY`;
 
     let date = new Date();
 
@@ -290,22 +290,22 @@ const FooterV2: React.FC = () => {
                                             </Grid>
                                             <Grid item lg={10} md={10} sm={10} xs={10}>
                                                 <div style={{ color: "white", fontSize: "14px" }}>
-                                                    {homeInfo[0]?.shop_address}
-                                                </div>
+Al Souq Al Kabeer Building 01, 
+Office No: 36. SOUK AL KABEER, 
+COMPUTER STREET. Bur Dubai. UAE                                                                        </div>
                                             </Grid>
                                         </Grid>
                                     </Typography>
 
-                                    <Typography py="0.3rem" mb="1rem" color="gray.500">
+                                    <Typography py="0.3rem" color="gray.500">
                                         <Grid container spacing={12}>
                                             <Grid item lg={2} md={2} sm={2} xs={2}>
                                                 <img src="/assets/images/phone.png" alt="phone" />
                                             </Grid>
                                             <Grid item lg={10} md={10} sm={10} xs={10}>
-                                                <a href={`tel:${homeInfo[0]?.phone}`}>
-                                                    <div style={{ color: "#FF5300", fontSize: "20px" }}>
-                                                        {homeInfo[0]?.phone}
-                                                    </div>
+                                                <a href="tel:+971559398974">
+                                                    <div style={{ color: "#FF5300" }}>
++971559398974                                                    </div>
                                                 </a>
                                             </Grid>
                                         </Grid>
@@ -318,8 +318,8 @@ const FooterV2: React.FC = () => {
                                             </Grid>
                                             <Grid item lg={10} md={10} sm={10} xs={10}>
                                                 <a href={emailLink} target="_blank" rel="noopener noreferrer">
-                                                    <div style={{ color: "#FF5300", fontSize: "20px" }}>
-                                                        {homeInfo[0]?.email}
+                                                    <div style={{ color: "#FF5300"}}>
+                                                        info@blumenit.com
                                                     </div>
                                                 </a>
                                                 Morning: 10AM–2PM, <br />
@@ -512,7 +512,7 @@ const FooterV2: React.FC = () => {
             </FooterTop>
             <noscript>
                 <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WQV953R9"
-                        height="0" width="0" style="display:none;visibility:hidden"></iframe>
+                        height="0" width="0" style={{ display: "none", visibility: "hidden" }}></iframe>
             </noscript>
         </>
     );
