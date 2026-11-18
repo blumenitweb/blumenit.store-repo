@@ -79,7 +79,7 @@ const ContactUs: React.FC = () => {
     });
 
 
-    const emaiLlink = `https://mail.google.com/mail/?view=cm&fs=1&to=${homeInfo[0]?.email}&su=SUBJECT&body=BODY`
+    const emaiLlink = `https://mail.google.com/mail/?view=cm&fs=1&to=info@blumenit.com&su=SUBJECT&body=BODY`
 
 
     
@@ -116,7 +116,10 @@ const ContactUs: React.FC = () => {
                                             Dubai
                                         </Paragraph>
                                         <Paragraph mt={2} fontSize={12}>
-                                            {homeInfo[0]?.shop_address}
+                                            Al Souq Al Kabeer Building 01, 
+                                            Office No: 36. SOUK AL KABEER, 
+                                            COMPUTER STREET. Bur Dubai. UAE
+
                                         </Paragraph>
                                         <Paragraph mb={4} mt={4} borderBottom="1px solid #CCCCE3"></Paragraph>
                                     </Typography>
@@ -128,10 +131,10 @@ const ContactUs: React.FC = () => {
                                     </Icon>
                                     <Typography width="100%" ml={4}>
                                         <Paragraph mt={2} fontSize={12}>
-                                            WhatsApp: {homeInfo[0]?.whats_app_number}
+                                            WhatsApp: +971559398974
                                         </Paragraph>
                                         <Paragraph mt={2} fontSize={12}>
-                                            Phone: {homeInfo[0]?.phone}
+                                            Phone: +971559398974
                                         </Paragraph>
                                         <Paragraph mb={4} mt={4} borderBottom="1px solid #CCCCE3"></Paragraph>
                                     </Typography>
@@ -146,7 +149,7 @@ const ContactUs: React.FC = () => {
                                             Our mail address
                                         </Paragraph>
                                         <Paragraph mt={2} fontSize={12}>
-                                            {homeInfo[0]?.email}</Paragraph>
+                                            info@blumenit.com</Paragraph>
                                     </Typography>
 
                                 </FlexBox>
@@ -275,7 +278,7 @@ const ContactUs: React.FC = () => {
                             </Grid>
                             <Grid item lg={4} md={6} xs={12} sm={12}>
 
-                                <a href= {`tel:${homeInfo[0]?.phone && homeInfo[0][0]?.phone}`}>
+                                <a href="tel:+971559398974" >
                                     <HELPTag>
                                         <Icon ml="35%" mr="35%" size="60px">call</Icon>
                                         <Paragraph fontSize={22}>

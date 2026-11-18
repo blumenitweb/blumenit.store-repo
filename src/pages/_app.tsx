@@ -3,7 +3,6 @@ import Script from 'next/script';
 import Router from "next/router";
 import NProgress from "nprogress";
 import React, { Fragment, FC, useEffect, useState } from "react";
-import TawkMessengerReact from "@tawk.to/tawk-messenger-react";
 import { ThemeProvider } from "styled-components";
 import { Provider } from "react-redux";
 import { GlobalStyles } from "../utils/globalStyles";
@@ -47,9 +46,47 @@ const App: FC<AppProps> = ({ Component, pageProps }: any) => {
   }, []);
 
   return (
+    <>
+      {/* Facebook Pixel: loaded after the page is idle so it doesn't compete
+          with the page's own JS and images. Moved from _document.tsx. */}
+      <Script id="facebook-pixel" strategy="lazyOnload">
+        {`!function(f,b,e,v,n,t,s)
+        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+        n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t,s)}(window, document,'script',
+        'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', '1069875788828351');
+        fbq('track', 'PageView');`}
+      </Script>
       <Provider store={store}>
-        <PersistGate
-            loading={
+        {/*
+          Pages that set `Component.skipPersistGate = true` are server-rendered with
+          real content instead of a spinner. Redux state from localStorage is
+          rehydrated in the background after mount. Such pages must wait for
+          rehydration before dispatching to persisted slices (see usePersistRehydrated).
+          Function children keep the tree shape identical on server and client,
+          so nothing remounts when navigating between gated and ungated pages.
+        */}
+        <PersistGate persistor={persistor}>
+          {(bootstrapped: boolean) => (
+          <ThemeProvider theme={theme}>
+            <Head>
+              {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+              <meta property="og:url" content={canonicalUrl} />
+              <link rel="stylesheet" href="/css/style.css" />
+            </Head>
+            <GlobalStyles />
+            {bootstrapped || Component.skipPersistGate ? (
+              <>
+                <ToastContainer containerId="checkout3Toast" draggable={false} />
+                <Layout>
+                  <Component {...pageProps} />
+                </Layout>
+              </>
+            ) : (
               <Spinner
                   style={{
                     position: "absolute",
@@ -57,32 +94,12 @@ const App: FC<AppProps> = ({ Component, pageProps }: any) => {
                     left: "50%",
                   }}
               />
-            }
-            persistor={persistor}
-        >
-          <ThemeProvider theme={theme}>
-            <Head>
-              {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
-              <meta property="og:url" content={canonicalUrl} />
-
-              {/* new meta tags  */}
-
-              <div className="App">
-                <TawkMessengerReact propertyId="property_id" widgetId="default" />
-              </div>
-              <link rel="stylesheet" href="/css/style.css" />
-            </Head>
-            <GlobalStyles />
-            <Provider store={store}>
-              <ToastContainer containerId="checkout3Toast" draggable={false} />
-
-              <Layout>
-                <Component {...pageProps} />
-              </Layout>
-            </Provider>
+            )}
           </ThemeProvider>
+          )}
         </PersistGate>
       </Provider>
+      </>
   );
 };
 

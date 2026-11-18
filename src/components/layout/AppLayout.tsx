@@ -1,8 +1,12 @@
-import Footer from "@component/footer/Footer";
-import FloatingWhatsApp from "@component/floatingWhatsApp/FloatingWhatsApp";
-import FooterV2 from "@component/footerV2/FooterV2";
+import dynamic from "next/dynamic";
 import Header from "@component/header/Header";
-import Section12 from "@component/home-1/Section12";
+
+// Below the fold: split into their own chunks. They still server-render; only
+// their JavaScript is loaded separately. Each page needs only one of the two footers.
+const Footer = dynamic(() => import("@component/footer/Footer"));
+const FooterV2 = dynamic(() => import("@component/footerV2/FooterV2"));
+const Section12 = dynamic(() => import("@component/home-1/Section12"));
+const FloatingWhatsApp = dynamic(() => import("@component/floatingWhatsApp/FloatingWhatsApp"));
 import MobileNavigationBar from "@component/mobile-navigation/MobileNavigationBar";
 import Sticky from "@component/sticky/Sticky";
 import Topbar from "@component/topbar/Topbar";

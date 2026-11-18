@@ -59,7 +59,7 @@ const Footer: React.FC = () => {
 
   const homeInfo = useAppSelector((state) => state.homeData.homeInfo);
 
-  const emaiLlink = `https://mail.google.com/mail/?view=cm&fs=1&to=${homeInfo[0]?.email}&su=SUBJECT&body=BODY`;
+  const emaiLlink = `https://mail.google.com/mail/?view=cm&fs=1&to=info@blumenit.com&su=SUBJECT&body=BODY`;
 
   let date = new Date();
   const subscribeHandler = async (e) => {
@@ -230,8 +230,9 @@ const Footer: React.FC = () => {
                               fontSize: "14px",
                             }}
                         >
-                          {homeInfo[0]?.shop_address}
-                        </div>
+Al Souq Al Kabeer Building 01, 
+Office No: 36. SOUK AL KABEER, 
+COMPUTER STREET. Bur Dubai. UAE                        </div>
                       </Grid>
                     </Grid>
                   </Typography>
@@ -243,7 +244,7 @@ const Footer: React.FC = () => {
                       </Grid>
                       <Grid item lg={10} md={10} sm={10} xs={10} className="footer-text">
                         <a
-                            href={`tel:${homeInfo[0]?.phone && homeInfo[0]?.phone}`}
+                            href="tel:+971559398974"
                         >
                           <div
                               style={{
@@ -252,7 +253,7 @@ const Footer: React.FC = () => {
                                 fontSize: "14px",
                               }}
                           >
-                            {homeInfo[0]?.phone}
+                            +971559398974
                           </div>
                         </a>
                       </Grid>
@@ -277,7 +278,7 @@ const Footer: React.FC = () => {
                                 fontSize: "14px",
                               }}
                           >
-                            {homeInfo[0]?.email}{" "}
+                            info@blumenit.com
                           </div>
                         </a>
                         Morning: 10AM–2PM, <br />
@@ -479,7 +480,7 @@ const Footer: React.FC = () => {
       </FooterTop>
       <noscript>
         <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WQV953R9"
-                height="0" width="0" style="display:none;visibility:hidden"></iframe>
+                height="0" width="0" style={{ display: "none", visibility: "hidden" }}></iframe>
       </noscript>
     </>
   );
