@@ -2,7 +2,6 @@ import Box from "@component/Box";
 import IconButton from "@component/buttons/IconButton";
 import Card from "@component/Card";
 
-import Carousel from "@component/carousel/Carousel";
 import FlexBox from "@component/FlexBox";
 import Grid from "@component/grid/Grid";
 import Hidden from "@component/hidden/Hidden";
@@ -36,10 +35,8 @@ import {
     restoreFiltering,
     selectCategoryItems,
 } from "@redux/reducers/categoryReducer";
-import { CenteredDiv } from "@component/home-1/Section1";
+import { CenteredDiv } from "@component/CenteredDiv";
 import { useRouter } from "next/dist/client/router";
-import Typography from "@component/Typography";
-import { StyledCarouselCard1CAT } from "@component/carousel-cards/CarouselCardStyle";
 
 const ProductSearchResult = ({
          categoriesData,
@@ -98,39 +95,6 @@ const ProductSearchResult = ({
     return (
         <Box mt="-48px">
             {/* <ToastContainer containerId="g" draggable={false} /> */}
-            {titleData?.category_banner_data && (
-                <Carousel
-                    totalSlides={titleData?.category_banner_data?.length}
-                    visibleSlides={1}
-                    infinite={true}
-                    autoPlay={true}
-                    showDots={true}
-                    showArrow={false}
-                    spacing="0px"
-                >
-                    {titleData?.category_banner_data?.map((item: any, ind: any) => (
-                        <StyledCarouselCard1CAT key={ind}>
-                            <div
-                                className="image-holder"
-                                style={{
-                                    backgroundImage: `url(${item?.file && item?.file})`,
-
-                                }}
-                            >
-                                <div>
-
-                                    <Typography color="white" mb="1.35rem" ml="30px">
-
-                                    </Typography>
-
-                                </div>
-                            </div>
-
-
-                        </StyledCarouselCard1CAT>
-                    ))}
-                </Carousel>
-            )}
             <FlexBox
                 p="1.25rem"
                 flexWrap="wrap"

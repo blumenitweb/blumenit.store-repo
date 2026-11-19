@@ -8,7 +8,6 @@ const FloatingWhatsApp: React.FC = () => {
 
     return (
         <>
-            <link rel="stylesheet" type="text/css" href="../css/style.css" />
             <a
                 href={homeInfo[0]?.whatsapp}
                 target="_blank"

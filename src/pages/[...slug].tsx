@@ -11,8 +11,6 @@ import ProductCard1List from "@component/products/ProductCard1List";
 import ProductCard9List from "@component/products/ProductCard9List";
 import ProductFilterCardCat from "@component/products/ProductFilterCardCat";
 import Pagination from "@component/pagination/Pagination";
-import Carousel from "@component/carousel/Carousel";
-import { StyledCarouselCard1CAT } from "@component/carousel-cards/CarouselCardStyle";
 import { H1, H5, SemiSpan, Paragraph } from "@component/Typography";
 import IconButton from "@component/buttons/IconButton";
 import Icon from "@component/icon/Icon";
@@ -40,7 +38,7 @@ import {
     selectCategoryItems,
 } from "@redux/reducers/categoryReducer";
 
-import { CenteredDiv } from "@component/home-1/Section1";
+import { CenteredDiv } from "@component/CenteredDiv";
 
 type PageProps = {
     type: string;
@@ -185,29 +183,6 @@ const DynamicMultiSlugPage = ({ type, data, count, page }: PageProps) => {
                 </>
             ) : (
                 <Box mt="40px">
-                    {data?.category_banner_data?.length > 0 && (
-                        <Carousel
-                            totalSlides={data?.category_banner_data?.length}
-                            visibleSlides={1}
-                            infinite={true}
-                            autoPlay={true}
-                            showDots={true}
-                            showArrow={false}
-                            spacing="0px"
-                        >
-                            {data.category_banner_data.map((item: any, ind: number) => (
-                                <StyledCarouselCard1CAT key={ind}>
-                                    <div
-                                        className="image-holder"
-                                        style={{
-                                            backgroundImage: `url(${item?.file})`,
-                                        }}
-                                    ></div>
-                                </StyledCarouselCard1CAT>
-                            ))}
-                        </Carousel>
-                    )}
-
                     <FlexBox
                         p="1.25rem"
                         flexWrap="wrap"

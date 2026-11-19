@@ -196,7 +196,6 @@ const FooterV2: React.FC = () => {
 
     return (
         <>
-            <link rel="stylesheet" type="text/css" href="../css/style.css" />
             <FooterTop style={{ overflowX: "hidden" }}>
                 <Box bg="#0F3460">
                     <Container color="white">
