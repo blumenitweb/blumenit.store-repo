@@ -11,8 +11,14 @@ import { persistor, store } from "../redux/store";
 import { AppProps } from "next/app";
 import { PersistGate } from "redux-persist/integration/react";
 import Spinner from "@component/Spinner";
-import { ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.min.css";
+import dynamic from "next/dynamic";
+// Bundled with the app CSS (hashed, long cache) instead of a separate
+// render-blocking <link> to /css/style.css.
+import "../styles/style.css";
+
+// Toasts only appear after user actions, so the container and its CSS are
+// loaded after hydration instead of blocking the first paint.
+const ToastProvider = dynamic(() => import("@component/ToastProvider"), { ssr: false });
 
 //Binding events.
 Router.events.on("routeChangeStart", () => NProgress.start());
@@ -76,12 +82,11 @@ const App: FC<AppProps> = ({ Component, pageProps }: any) => {
             <Head>
               {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
               <meta property="og:url" content={canonicalUrl} />
-              <link rel="stylesheet" href="/css/style.css" />
             </Head>
             <GlobalStyles />
             {bootstrapped || Component.skipPersistGate ? (
               <>
-                <ToastContainer containerId="checkout3Toast" draggable={false} />
+                <ToastProvider />
                 <Layout>
                   <Component {...pageProps} />
                 </Layout>

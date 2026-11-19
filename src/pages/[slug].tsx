@@ -28,7 +28,6 @@ import path from "path";
 // Split into separate chunks so product pages don't download category-only
 // code (MUI filter card, banner carousel) and vice versa. They still render on
 // the server; only the JavaScript is loaded separately.
-const Carousel = dynamic(() => import("@component/carousel/Carousel"));
 const ProductCard1List = dynamic(() => import("@component/products/ProductCard1List"));
 const ProductCard9List = dynamic(() => import("@component/products/ProductCard9List"));
 const ProductFilterCardCat = dynamic(() => import("@component/products/ProductFilterCardCat"));
@@ -46,9 +45,7 @@ import {
     restoreFiltering,
     selectCategoryItems,
 } from "@redux/reducers/categoryReducer";
-import { CenteredDiv } from "@component/home-1/Section1";
-import Typography from "@component/Typography";
-import { StyledCarouselCard1CAT } from "@component/carousel-cards/CarouselCardStyle";
+import { CenteredDiv } from "@component/CenteredDiv";
 
 // ---------------------------- TYPES ----------------------------
 
@@ -365,39 +362,6 @@ const DynamicPage = ({ type, data, count }: PageProps) => {
                 </>
             ) : (
                 <Box mt="40px">
-                    {data?.category_banner_data && (
-                        <Carousel
-                            totalSlides={data?.category_banner_data?.length}
-                            visibleSlides={1}
-                            infinite={true}
-                            autoPlay={true}
-                            showDots={true}
-                            showArrow={false}
-                            spacing="0px"
-                        >
-                            {data?.category_banner_data?.map((item: any, ind: any) => (
-                                <StyledCarouselCard1CAT key={ind}>
-                                    <div
-                                        className="image-holder"
-                                        style={{
-                                            backgroundImage: `url(${item?.file && item?.file})`,
-        
-                                        }}
-                                    >
-                                        <div>
-        
-                                            <Typography color="white" mb="1.35rem" ml="30px">
-        
-                                            </Typography>
-        
-                                        </div>
-                                    </div>
-        
-        
-                                </StyledCarouselCard1CAT>
-                            ))}
-                        </Carousel>
-                    )}
                     <FlexBox
                         p="1.25rem"
                         flexWrap="wrap"
