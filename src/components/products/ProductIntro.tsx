@@ -438,6 +438,9 @@ const ProductIntro: React.FC<SingleProductProps & {
   src={url.file}
   borderRadius="8px"
   size={32}
+  // The first thumbnails are visible on load; lazy-loading them delays
+  // their paint (and Speed Index) until after layout.
+  loading={ind < 5 ? "eager" : "lazy"}
 />                    </Box>
                   ))}
                 </FlexBox>

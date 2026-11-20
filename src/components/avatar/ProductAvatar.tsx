@@ -7,6 +7,8 @@ export interface ProductAvatarProps extends BorderProps, ColorProps {
   src?: string;
   size?: number;
   children?: any;
+  /** "eager" for thumbnails visible on load. Default: lazy. */
+  loading?: "eager" | "lazy";
   [key: string]: any;
 }
 
@@ -14,6 +16,7 @@ const ProductAvatar: React.FC<ProductAvatarProps> = ({
   src,
   size = 48,
   children,
+  loading,
   ...props
 }) => {
   return (
@@ -25,6 +28,7 @@ const ProductAvatar: React.FC<ProductAvatarProps> = ({
           variantSizes={[160]}
           sizes={`${size}px`}
           alt="Product thumbnail"
+          loading={loading}
           style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "contain" }}
         />
       ) : (

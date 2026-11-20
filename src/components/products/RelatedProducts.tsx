@@ -1,7 +1,6 @@
 import React from "react";
 import Box from "../Box";
 import Grid from "../grid/Grid";
-import ProductCard1 from "../product-cards/ProductCard1";
 import { H3 } from "../Typography";
 import ProductCard19 from "@component/product-cards/ProductCard19";
 

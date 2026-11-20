@@ -1,9 +1,69 @@
 import Document, { Head, Html, Main, NextScript } from "next/document";
 import { ServerStyleSheet } from "styled-components";
-// import fs from "fs";
-// import path from "path";
+import fs from "fs";
+import path from "path";
 import React from "react";
 import Image from "@component/Image";
+
+// ---------------------------------------------------------------------------
+// Inline the global CSS (src/styles/style.css, imported in _app.tsx) into the
+// HTML instead of linking it. It's ~10 KB raw / ~3 KB gzipped, so a separate
+// render-blocking request costs far more (a full round trip, ~400 ms on mobile)
+// than the extra bytes in the document.
+//
+// Only CSS shared by every page (the _app bundle) is inlined. Page-level and
+// dynamic-import CSS still goes through Next's normal <link> handling, which
+// the client router relies on during navigation.
+// In development, Next injects CSS via JS, so nothing is changed there.
+// File contents are read once per server process (the hashed names change on
+// every build, and `next start` restarts on deploy).
+// ---------------------------------------------------------------------------
+const inlineCssCache = new Map<string, string | null>();
+
+function readBuiltCss(file: string): string | null {
+  if (inlineCssCache.has(file)) return inlineCssCache.get(file)!;
+  let css: string | null = null;
+  try {
+    css = fs.readFileSync(path.join(process.cwd(), ".next", file), "utf8");
+  } catch {
+    css = null; // fall back to a normal <link> below
+  }
+  inlineCssCache.set(file, css);
+  return css;
+}
+
+class InlineCssHead extends Head {
+  getCssLinks(files: any): any {
+    if (process.env.NODE_ENV !== "production") {
+      return super.getCssLinks(files);
+    }
+
+    const shared = new Set<string>(files.sharedFiles);
+    const inlined: React.ReactElement[] = [];
+    const inlinedFiles = new Set<string>();
+
+    for (const file of files.allFiles as string[]) {
+      if (!file.endsWith(".css") || !shared.has(file)) continue;
+      const css = readBuiltCss(file);
+      if (css == null) continue;
+      inlinedFiles.add(file);
+      inlined.push(
+        <style
+          key={file}
+          data-n-inline-css={file}
+          dangerouslySetInnerHTML={{ __html: css }}
+        />
+      );
+    }
+
+    const rest = super.getCssLinks({
+      ...files,
+      allFiles: files.allFiles.filter((f: string) => !inlinedFiles.has(f)),
+    });
+
+    return [...inlined, ...(rest || [])];
+  }
+}
 
 // Static routes that should NOT use slug page og:image
 const STATIC_ROUTES = [
@@ -81,7 +141,7 @@ export default class extends Document {
 
     return (
       <Html lang="en">
-        <Head>
+        <InlineCssHead>
           {/* Facebook Pixel is loaded (delayed) by the GTM/pixel script below */}
           <noscript>
             <Image
@@ -91,11 +151,15 @@ export default class extends Document {
                 src="https://www.facebook.com/tr?id=1069875788828351&ev=PageView&noscript=1"
             />
           </noscript>
-          <link rel="preconnect" href="https://fonts.googleapis.com" />
-          <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+          {/* Montserrat is self-hosted (@font-face in src/styles/style.css).
+              Preloading the latin file starts it with the HTML instead of after
+              the CSS, so the text swap happens early (or not at all). */}
           <link
-            href="https://fonts.googleapis.com/css2?family=Montserrat&display=swap"
-            rel="stylesheet"
+            rel="preload"
+            href="/fonts/montserrat-400-latin.woff2"
+            as="font"
+            type="font/woff2"
+            crossOrigin="anonymous"
           />
 
           {/* Slug (product/category) pages allow pinch-zoom for accessibility
@@ -171,7 +235,7 @@ export default class extends Document {
               }}
           />
 
-        </Head>
+        </InlineCssHead>
         <body>
           <Main />
           <NextScript />
