@@ -9,7 +9,6 @@ import { useFormik } from "formik";
 import * as yup from "yup";
 import { API_BASE_URL } from "pages/api/hello";
 import { toast } from "react-toastify";
-import { authFetch } from "lib/api";
 
 /**
  * "Write a review" form. Split out of ProductReview so formik + yup are only
@@ -22,7 +21,7 @@ const ReviewForm: React.FC<{ productId: number; token?: string }> = ({ productId
     //add product id to values
     values.product = productId;
     //post values to api
-    const response = await authFetch(`${API_BASE_URL}/create-product-review/`, {
+    const response = await fetch(`${API_BASE_URL}/create-product-review/`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
