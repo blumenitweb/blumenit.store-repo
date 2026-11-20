@@ -385,6 +385,7 @@ const DynamicPage = ({ type, data, count }: PageProps) => {
 
                             <Box mr="1.75rem" minWidth="150px" maxWidth="200px" width="100%">
                                 <select
+                                    aria-label="Sort products by"
                                     style={{
                                         width: "100%",
                                         height: "40.5px",
@@ -414,13 +415,13 @@ const DynamicPage = ({ type, data, count }: PageProps) => {
                                 View:
                             </Paragraph>
 
-                            <IconButton size="small" onClick={() => setView("grid")}>
+                            <IconButton size="small" onClick={() => setView("grid")} aria-label="Grid view" aria-pressed={view === "grid"}>
                                 <Icon variant="small" color={view === "grid" ? "primary" : "inherit"}>
                                     grid
                                 </Icon>
                             </IconButton>
 
-                            <IconButton size="small" onClick={() => setView("list")}>
+                            <IconButton size="small" onClick={() => setView("list")} aria-label="List view" aria-pressed={view === "list"}>
                                 <Icon variant="small" color={view === "list" ? "primary" : "inherit"}>
                                     menu
                                 </Icon>
@@ -433,7 +434,7 @@ const DynamicPage = ({ type, data, count }: PageProps) => {
                                     position="left"
                                     scroll
                                     handle={
-                                        <IconButton size="small">
+                                        <IconButton size="small" aria-label="Show filters">
                                             <Icon>options</Icon>
                                         </IconButton>
                                     }

@@ -61,7 +61,7 @@ const Header: React.FC<HeaderProps> = ({ isFixed, className }) => {
 
   const cartHandle = (
     <FlexBox mx={2} alignItems="flex-start">
-      <IconButton bg="#f3f5f9" p="11px" style={{ borderRadius: "100%" }}>
+      <IconButton bg="#f3f5f9" p="11px" style={{ borderRadius: "100%" }} aria-label="Open cart">
         <Icon size="20px">bag</Icon>
       </IconButton>
 
@@ -122,16 +122,17 @@ const Header: React.FC<HeaderProps> = ({ isFixed, className }) => {
               bg="#f3f5f9"
               p="7px"
               style={{ borderRadius: "100%" }}
+              aria-label={isLoggedIn ? "My account" : "Log in"}
             >
               {!isLoggedIn ? (
                 <Link href="/login">
-                  <a>
+                  <a aria-label="Log in">
                     <Icon size="28px">user</Icon>
                   </a>
                 </Link>
               ) : (
                 <Link href="/profile">
-                  <a>
+                  <a aria-label="My account">
                     <Icon size="28px">user</Icon>
                   </a>
                 </Link>
@@ -143,6 +144,7 @@ const Header: React.FC<HeaderProps> = ({ isFixed, className }) => {
                   bg="#f3f5f9"
                   p="11px"
                   style={{ borderRadius: "100%" }}
+                  aria-label="Wishlist"
                 >
                   <Icon size="20px">heart</Icon>
                 </IconButton>
@@ -172,6 +174,7 @@ const Header: React.FC<HeaderProps> = ({ isFixed, className }) => {
                   bg="#f3f5f9"
                   p="11px"
                   style={{ borderRadius: "100%" }}
+                  aria-label="Compare products"
                 >
                   <Icon size="20px">compareIcon</Icon>
                 </IconButton>
@@ -213,8 +216,8 @@ const Header: React.FC<HeaderProps> = ({ isFixed, className }) => {
               // left: "-20%",
             }}
           >
-            <IconButton ml="3rem" bg="#f3f5f9" p="14px">
-              <a href="/wish-list">
+            <IconButton ml="3rem" bg="#f3f5f9" p="14px" aria-label="Wishlist">
+              <a href="/wish-list" aria-label="Wishlist">
                 <Icon size="14px">heart</Icon>
               </a>
             </IconButton>
@@ -247,7 +250,7 @@ const Header: React.FC<HeaderProps> = ({ isFixed, className }) => {
               <MobileNav>
                 <Div className="navbar">
                   <Div className="dropdown">
-                    <button className="dropbtn">
+                    <button className="dropbtn" aria-label="Open menu">
                       <Icon style={{ color: "black" }}>categoryIcon</Icon>
 
                       <i className="fa fa-caret-down"></i>

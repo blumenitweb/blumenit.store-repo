@@ -448,7 +448,7 @@ COMPUTER STREET. Bur Dubai. UAE                                                 
                                             />
                                         </Scroll>
 
-                                        <Scroll href="#top" id="btn">
+                                        <Scroll href="#top" id="btn" aria-label="Back to top">
                                             <Icon
                                                 className="arrowUp"
                                                 size="25px"

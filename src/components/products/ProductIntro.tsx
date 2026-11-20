@@ -516,18 +516,22 @@ const ProductIntro: React.FC<SingleProductProps & {
               {/* <H6 mb="0.1rem" fontSize="20px">
                 Key Features
               </H6> */}
-              {keyFeatures
-                .slice(0, showAllAttributes ? keyFeatures.length : KEY_FEATURES_LIMIT)
-                .map((kf, i) => (
-                  <Typography fontSize="14px" mt="0.4rem" key={kf.id ?? i}>
-                    <li>
-                      <Customspan>{kf.key}:</Customspan> {kf?.value}
-                    </li>
-                  </Typography>
-                ))}
+              {keyFeatures.length > 0 && (
+                <ul style={{ margin: 0, padding: 0 }}>
+                  {keyFeatures
+                    .slice(0, showAllAttributes ? keyFeatures.length : KEY_FEATURES_LIMIT)
+                    .map((kf, i) => (
+                      <Typography as="li" fontSize="14px" mt="0.4rem" key={kf.id ?? i}>
+                        <Customspan>{kf.key}:</Customspan> {kf?.value}
+                      </Typography>
+                    ))}
+                </ul>
+              )}
               {keyFeatures.length > KEY_FEATURES_LIMIT && (
                 <Button
                   onClick={() => setShowAllAttributes(!showAllAttributes)}
+                  aria-label={showAllAttributes ? "Show fewer key features" : "Show all key features"}
+                  aria-expanded={showAllAttributes}
                   style={{
                     background: "none",
                     border: "none",

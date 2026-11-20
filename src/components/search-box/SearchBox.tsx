@@ -60,7 +60,7 @@ const SearchBox: React.FC<SearchBoxProps> = () => {
         />
         <FlexBox alignItems="center">
         <Link href={search!=="" ? `/search?search=${search}&page=1` : "/" }>
-          <button className="search-button">
+          <button className="search-button" aria-label="Search">
             <FaSearch />
           </button>
         </Link>

@@ -1,4 +1,5 @@
 import ReactPaginate from "react-paginate";
+import { useEffect, useRef } from "react";
 import { useRouter } from "next/router";
 import styled from "styled-components";
 import Icon from "@component/icon/Icon";
@@ -12,6 +13,18 @@ const Pagination = ({
                       disableUrlChange = false,
                     }: any) => {
   const router = useRouter();
+  const containerRef = useRef<HTMLElement>(null);
+
+  // react-paginate 8.x hardcodes role="navigation" + aria-label on its <ul>,
+  // which turns the list into a landmark and leaves its <li>s orphaned
+  // (Lighthouse "listitem" / "aria-allowed-role"). The <nav> wrapper below is
+  // the landmark now, so strip those attributes from the <ul> after mount.
+  useEffect(() => {
+    const ul = containerRef.current?.querySelector("ul.pagination");
+    ul?.removeAttribute("role");
+    ul?.removeAttribute("aria-label");
+  });
+
   const isCategoryRoute = disableUrlChange || (typeof slug === "string" && (slug === "category" || slug.startsWith("category/")));
 
   const handlePageChange = (selected) => {
@@ -49,8 +62,8 @@ const Pagination = ({
   };
 
   return (
-      <StyledPaginateContainer>
-        <button className="prev-btn" onClick={prevHandler}>
+      <StyledPaginateContainer as="nav" aria-label="Pagination" ref={containerRef}>
+        <button className="prev-btn" onClick={prevHandler} aria-label="Previous page">
           <Icon variant="small">chevron-left</Icon>
         </button>
 
@@ -67,7 +80,7 @@ const Pagination = ({
             activeClassName={"active"}
         />
 
-        <button className="next-btn" onClick={nextHandler}>
+        <button className="next-btn" onClick={nextHandler} aria-label="Next page">
           <Icon variant="small">chevron-right</Icon>
         </button>
       </StyledPaginateContainer>
