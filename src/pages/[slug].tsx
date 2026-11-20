@@ -14,7 +14,7 @@ import Card from "@component/Card";
 import NavbarLayout from "@component/layout/NavbarLayout";
 import ProductDescription from "@component/products/ProductDescription";
 import ProductIntro from "@component/products/ProductIntro";
-import ProductSpecification from "@component/products/ProductSpecification";
+import ProductSpecification, { hasOtherSpecifications } from "@component/products/ProductSpecification";
 import Sidenav from "@component/sidenav/Sidenav";
 import Spinner from "@component/Spinner";
 import Pagination from "@component/pagination/Pagination";
@@ -344,12 +344,14 @@ const DynamicPage = ({ type, data, count }: PageProps) => {
                                 )}
                             </div>
                         </ProductDetailSection>
-                        <ProductDetailSection>
-                            <h3>Specifications</h3>
-                            <div className="accordion-content">
-                                <ProductSpecification {...data} />
-                            </div>
-                        </ProductDetailSection>
+                        {hasOtherSpecifications(data) && (
+                            <ProductDetailSection>
+                                <h3>Specifications</h3>
+                                <div className="accordion-content">
+                                    <ProductSpecification {...data} />
+                                </div>
+                            </ProductDetailSection>
+                        )}
                         <ProductDetailSection>
                             <h3>Reviews ({data?.product_reviews?.length || 0})</h3>
                             <div className="accordion-content">
