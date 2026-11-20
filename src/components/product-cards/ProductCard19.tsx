@@ -90,7 +90,15 @@ const FavouriteButton = styled(IconButton)({
 // };
 // ==============================================================
 
-const ProductCard19: FC<SingleProductProps> = (props) => {
+type ProductCard19Props = SingleProductProps & {
+  /**
+   * Above-the-fold cards: "high" = eager + fetchpriority high (the LCP image),
+   * "eager" = eager load without the priority hint. Default: lazy.
+   */
+  imagePriority?: "high" | "eager";
+};
+
+const ProductCard19: FC<ProductCard19Props> = (props) => {
   const {
     discount_amount,
     thumbnail,
@@ -101,6 +109,7 @@ const ProductCard19: FC<SingleProductProps> = (props) => {
     id,
     slug,
     sku,
+    imagePriority,
   } = props;
 
   const item = props;
@@ -317,6 +326,8 @@ const ProductCard19: FC<SingleProductProps> = (props) => {
                 alt={title}
                 style={{ display: "block", width: "100%", height: "auto", aspectRatio: "1 / 1", objectFit: "contain" }}
                 className="product-img"
+                highPriority={imagePriority === "high"}
+                loading={imagePriority ? "eager" : "lazy"}
                 onLoaded={() => setIsLoading(false)}
             />
         ) : (
@@ -332,6 +343,7 @@ const ProductCard19: FC<SingleProductProps> = (props) => {
 
                   <AddToCartButton
                       className="product-actions"
+                      aria-label={`Quick view ${title}`}
                       // onClick={() =>}
                   >
                     <Icon size="18px">eye</Icon>
@@ -340,6 +352,8 @@ const ProductCard19: FC<SingleProductProps> = (props) => {
                   <FavouriteButton
                       style={{ cursor: "pointer" }}
                       className="product-actions"
+                      aria-label={isFavorite ? `Remove ${title} from wishlist` : `Add ${title} to wishlist`}
+                      aria-pressed={isFavorite}
                       onClick={() => {
                         const isRemoving = isFavorite;
                         setIsFavorite(!isFavorite);
