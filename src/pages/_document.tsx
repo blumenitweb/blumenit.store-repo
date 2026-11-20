@@ -128,13 +128,13 @@ export default class extends Document {
             Google Tag Manager + Facebook Pixel, delayed.
             The dataLayer and fbq queues are created immediately, so events pushed
             early (e.g. src/lib/gtm.ts ecommerce events) are kept and processed
-            once the scripts arrive. The scripts themselves are injected:
-              - mobile/touch: on the first user interaction (scroll, tap, key)
-              - desktop: after window load, when the browser is idle
+            once the scripts arrive. The scripts are injected on whichever comes
+            first:
+              - the first user interaction (scroll, tap, click, key), or
+              - TRACKING_DELAY_MS after the page has fully loaded.
             This keeps ~500 KB of third-party JS (GTM, GA4, Clarity, fbevents)
             off the main thread during page load.
           */}
-          {/* TEMP (perf test): tracking disabled to measure its impact. Uncomment to restore.
           <script
               dangerouslySetInnerHTML={{
                 __html: `(function(w,d){
@@ -154,16 +154,13 @@ export default class extends Document {
   }
   var EV=['scroll','touchstart','pointerdown','mousedown','keydown','wheel'];
   var OPT={passive:true};
-  var mobile=w.matchMedia&&(w.matchMedia('(max-width: 1024px)').matches||w.matchMedia('(pointer: coarse)').matches);
+  var TRACKING_DELAY_MS=3000;
   EV.forEach(function(e){w.addEventListener(e,load,OPT);});
-  if(!mobile){
-    var idle=function(){(w.requestIdleCallback||function(cb){setTimeout(cb,1)})(load);};
-    if(d.readyState==='complete')idle();else w.addEventListener('load',idle);
-  }
+  var later=function(){setTimeout(load,TRACKING_DELAY_MS);};
+  if(d.readyState==='complete')later();else w.addEventListener('load',later);
 })(window,document);`,
               }}
           />
-          */}
 
         </Head>
         <body>
