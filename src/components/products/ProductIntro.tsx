@@ -980,16 +980,30 @@ const ProductIntroShell = Styled.div`
   }
 `;
 
+// Kept on a single line with a fixed line-height so its height never changes.
+// With flex-wrap, the swap from the fallback font to Montserrat (wider) made
+// the last crumb wrap, growing the bar by ~26px and pushing the whole product
+// block down (CLS ~0.17 on mobile). Overflow scrolls sideways instead.
 const ProductBreadcrumbBar = Styled.nav`
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 8px;
   width: 100%;
   box-sizing: border-box;
   padding: 12px 32px 0;
   color: #333;
   font-size: 14px;
+  line-height: 18px;
+  white-space: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+
+  &::-webkit-scrollbar { display: none; }
+
+  > * { flex-shrink: 0; }
 
   a {
     color: #007bff;
