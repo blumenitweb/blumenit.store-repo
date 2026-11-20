@@ -39,7 +39,10 @@ import { addToCompare, addToWishlist } from "@redux/reducers/productReducer";
 import { APP_URL } from "pages/api/hello";
 import { generateEventId, pushToDataLayer } from "lib/gtm";
 import { FaWhatsapp } from "react-icons/fa";
+import { isKeyFeaturesGroup } from "./ProductSpecification";
 import {
+  FiChevronsDown,
+  FiChevronsUp,
   FiDownload,
   FiLink,
   FiMail,
@@ -63,6 +66,10 @@ const ProductIntro: React.FC<SingleProductProps & {
 }> = ({ children, ...product }) => {
   const [selectedImage, setSelectedImage] = useState(0);
   const [showAllAttributes, setShowAllAttributes] = useState(false);
+  const KEY_FEATURES_LIMIT = 9;
+  const keyFeatures = (product?.product_specification || [])
+    .filter((spec) => isKeyFeaturesGroup(spec?.title_name))
+    .flatMap((spec) => spec?.specification_values || []);
 // const tabbyInitialized = useRef(false);
 // const initTabbyPromo = () => {
 //   if (
@@ -509,20 +516,16 @@ const ProductIntro: React.FC<SingleProductProps & {
               {/* <H6 mb="0.1rem" fontSize="20px">
                 Key Features
               </H6> */}
-              {product?.attributes
-                ?.filter((attribute) => !/warranty/i.test(attribute.attribute || ""))
-                .slice(0, showAllAttributes ? product?.attributes?.length : 5)
-                .map(
-                (at) =>
-               
-                    <Typography fontSize="14px" mt="0.4rem" key={at.id}>
-                      <li>
-                        <Customspan>{at.attribute}:</Customspan> {at?.value}
-                      </li>
-                    </Typography>
-                  )
-              }
-              {product?.attributes?.filter((attribute) => !/warranty/i.test(attribute.attribute || "")).length > 5 && (
+              {keyFeatures
+                .slice(0, showAllAttributes ? keyFeatures.length : KEY_FEATURES_LIMIT)
+                .map((kf, i) => (
+                  <Typography fontSize="14px" mt="0.4rem" key={kf.id ?? i}>
+                    <li>
+                      <Customspan>{kf.key}:</Customspan> {kf?.value}
+                    </li>
+                  </Typography>
+                ))}
+              {keyFeatures.length > KEY_FEATURES_LIMIT && (
                 <Button
                   onClick={() => setShowAllAttributes(!showAllAttributes)}
                   style={{
@@ -538,9 +541,7 @@ const ProductIntro: React.FC<SingleProductProps & {
                     gap: "4px",
                   }}
                 >
-                  <Icon size="32px" defaultcolor="auto">
-                    {showAllAttributes ? "chevron-up" : "chevron-down"}
-                  </Icon>
+                  {showAllAttributes ? <FiChevronsUp size={28} /> : <FiChevronsDown size={28} />}
                 </Button>
               )}
 
