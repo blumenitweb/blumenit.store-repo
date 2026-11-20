@@ -1,5 +1,4 @@
 import Head from "next/head";
-import Script from 'next/script';
 import Router from "next/router";
 import NProgress from "nprogress";
 import React, { Fragment, FC, useEffect, useMemo, useState } from "react";
@@ -55,20 +54,7 @@ const App: FC<AppProps> = ({ Component, pageProps }: any) => {
 
   return (
     <>
-      {/* Facebook Pixel: loaded after the page is idle so it doesn't compete
-          with the page's own JS and images. Moved from _document.tsx. */}
-      <Script id="facebook-pixel" strategy="lazyOnload">
-        {`!function(f,b,e,v,n,t,s)
-        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-        n.queue=[];t=b.createElement(e);t.async=!0;
-        t.src=v;s=b.getElementsByTagName(e)[0];
-        s.parentNode.insertBefore(t,s)}(window, document,'script',
-        'https://connect.facebook.net/en_US/fbevents.js');
-        fbq('init', '1069875788828351');
-        fbq('track', 'PageView');`}
-      </Script>
+      {/* GTM and the Facebook Pixel are loaded (delayed) from _document.tsx. */}
       <Provider store={store}>
         {/*
           Pages that set `Component.skipPersistGate = true` are server-rendered with

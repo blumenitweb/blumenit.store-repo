@@ -80,7 +80,7 @@ export default class extends Document {
     return (
       <Html lang="en">
         <Head>
-          {/* Facebook Pixel is loaded with next/script (lazyOnload) in _app.tsx */}
+          {/* Facebook Pixel is loaded (delayed) by the GTM/pixel script below */}
           <noscript>
             <Image
                 height="1"
@@ -124,18 +124,46 @@ export default class extends Document {
           <meta name="theme-color" content="#ffffff" />
           <meta name="google-site-verification" content="E9c4NFIiXhIy-he-0fxNw_SdGcinhhO9ih5Yur9imDE" />
 
-          {/* Google Tag Manager */}
+          {/*
+            Google Tag Manager + Facebook Pixel, delayed.
+            The dataLayer and fbq queues are created immediately, so events pushed
+            early (e.g. src/lib/gtm.ts ecommerce events) are kept and processed
+            once the scripts arrive. The scripts themselves are injected:
+              - mobile/touch: on the first user interaction (scroll, tap, key)
+              - desktop: after window load, when the browser is idle
+            This keeps ~500 KB of third-party JS (GTM, GA4, Clarity, fbevents)
+            off the main thread during page load.
+          */}
+          {/* TEMP (perf test): tracking disabled to measure its impact. Uncomment to restore.
           <script
               dangerouslySetInnerHTML={{
-                __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-              new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-              j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-              'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-            })(window,document,'script','dataLayer','GTM-WTTKPHDW');`,
+                __html: `(function(w,d){
+  w.dataLayer=w.dataLayer||[];
+  w.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+  if(!w.fbq){var n=w.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!w._fbq)w._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];}
+  w.fbq('init','1069875788828351');
+  w.fbq('track','PageView');
+  var done=false;
+  function add(src){var s=d.createElement('script');s.async=true;s.src=src;d.head.appendChild(s);}
+  function load(){
+    if(done)return;done=true;
+    EV.forEach(function(e){w.removeEventListener(e,load,OPT);});
+    add('https://www.googletagmanager.com/gtm.js?id=GTM-WTTKPHDW');
+    add('https://connect.facebook.net/en_US/fbevents.js');
+  }
+  var EV=['scroll','touchstart','pointerdown','mousedown','keydown','wheel'];
+  var OPT={passive:true};
+  var mobile=w.matchMedia&&(w.matchMedia('(max-width: 1024px)').matches||w.matchMedia('(pointer: coarse)').matches);
+  EV.forEach(function(e){w.addEventListener(e,load,OPT);});
+  if(!mobile){
+    var idle=function(){(w.requestIdleCallback||function(cb){setTimeout(cb,1)})(load);};
+    if(d.readyState==='complete')idle();else w.addEventListener('load',idle);
+  }
+})(window,document);`,
               }}
           />
-
-          {/* End Google Tag Manager */}
+          */}
 
         </Head>
         <body>
