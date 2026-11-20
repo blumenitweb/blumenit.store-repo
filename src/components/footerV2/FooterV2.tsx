@@ -1,8 +1,24 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useAppSelector } from "@redux/hooks";
 import Link from "next/link";
-import { useRouter } from "next/router";
 import { API_BASE_URL } from "pages/api/hello";
+import { useFooterSeo } from "@context/FooterSeoContext";
+
+// Same output on server and client (a DOM-based decoder would differ between
+// the two and cause a hydration mismatch now that the footer is server-rendered).
+const HTML_ENTITIES: Record<string, string> = {
+    amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ",
+};
+const decodeHtml = (html: string): string =>
+    (html || "").replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (match, code: string) => {
+        if (code[0] === "#") {
+            const num = code[1].toLowerCase() === "x"
+                ? parseInt(code.slice(2), 16)
+                : parseInt(code.slice(1), 10);
+            return Number.isFinite(num) ? String.fromCodePoint(num) : match;
+        }
+        return HTML_ENTITIES[code.toLowerCase()] ?? match;
+    });
 import { toast } from "react-toastify";
 import styled from "styled-components";
 import Box from "../Box";
@@ -15,16 +31,10 @@ import StyledSearchBox from "@component/search-box/SearchBoxStyle";
 import TextField from "@component/text-field/TextField";
 
 const FooterV2: React.FC = () => {
-    const router = useRouter();
     const [email, setEmail] = useState("");
     const [customerService, setCustomerService] = useState<any[]>([]);
     const [information, setInformation] = useState<any[]>([]);
-    const [details2, setDetails2] = useState<string>("");
-    const [relatedLinks, setRelatedLinks] = useState<{ href: string; text: string }[]>([]);
-
-    // Build slug based on current path
-    // Remove leading slash, remove query params, keep pathname as slug for API
-    const slug = router.asPath.split("?")[0].replace(/^\/|\/$/g, ""); // remove leading/trailing slash
+    const { details2, relatedLinksHtml } = useFooterSeo();
 
     const parseRelatedLinks = (htmlString: string) => {
         if (!htmlString?.trim()) return [];
@@ -101,56 +111,28 @@ const FooterV2: React.FC = () => {
     };
 
 
-    // API URL
-    const apiUrl = slug
-        ? `${API_BASE_URL}/page/${slug}/`
-        : null;
-
-    const callApis = async () => {
-        try {
-            const [footerRes, pageRes] = await Promise.all([
-                fetch(`${API_BASE_URL}/footer-data/`),
-                apiUrl ? fetch(apiUrl) : Promise.resolve(null),
-            ]);
-
-            const footerData = await footerRes.json();
-            setCustomerService(footerData?.customer_service || []);
-            setInformation(footerData?.info_pages || []);
-
-            if (pageRes && pageRes.ok) {
-                const pageData = await pageRes.json();
-
-                let details2Value = "";
-                let relatedLinksHtml = "";
-
-                // ✅ Detect: Product (flat structure)
-                if (pageData.type === "product") {
-                    details2Value = pageData.data?.details_2 || "";
-                    relatedLinksHtml = pageData.data?.related_links || "";
-                }
-                // ✅ Detect: Category (paginated structure)
-                else if (pageData.results && pageData.results.type === "category") {
-                    details2Value = pageData.results.data?.details?.details_2 || "";
-                    relatedLinksHtml = pageData.results.data?.details?.related_links || "";
-                }
-
-                setDetails2(details2Value);
-                setRelatedLinks(parseRelatedLinks(relatedLinksHtml));
-            } else {
-                setDetails2("");
-                setRelatedLinks([]);
-            }
-        } catch (error) {
-            console.error("API fetch error:", error);
-            setDetails2("");
-            setRelatedLinks([]);
-        }
-    };
+    // details_2 / related_links come from the page's getServerSideProps data
+    // (via FooterSeoContext), so they are server-rendered and no second
+    // /page/{slug}/ request is made from the browser.
+    const relatedLinks = useMemo(
+        () => parseRelatedLinks(relatedLinksHtml),
+        [relatedLinksHtml]
+    );
+    const details2Html = useMemo(() => cleanHtml(details2), [details2]);
 
     useEffect(() => {
-        if (!router.isReady) return; // wait for router to be ready
-        callApis();
-    }, [router.isReady, slug]);
+        const loadFooterData = async () => {
+            try {
+                const footerRes = await fetch(`${API_BASE_URL}/footer-data/`);
+                const footerData = await footerRes.json();
+                setCustomerService(footerData?.customer_service || []);
+                setInformation(footerData?.info_pages || []);
+            } catch (error) {
+                console.error("Footer data fetch error:", error);
+            }
+        };
+        loadFooterData();
+    }, []);
 
     const homeInfo = useAppSelector((state) => state.homeData.homeInfo);
     const emailLink = `https://mail.google.com/mail/?view=cm&fs=1&to=info@blumenit.com&su=SUBJECT&body=BODY`;
@@ -179,21 +161,6 @@ const FooterV2: React.FC = () => {
 
     //const currentYear = new Date().getFullYear();
 
-    const decodeHtml = (html: string): string => {
-        if (typeof window !== "undefined") {
-            const txt = document.createElement("textarea");
-            txt.innerHTML = html;
-            return txt.value;
-        }
-        // SSR fallback
-        return html
-            .replace(/</g, "<")
-            .replace(/>/g, ">")
-            .replace(/&amp;/g, "&")
-            .replace(/&quot;/g, '"')
-            .replace(/&#39;/g, "'");
-    };
-
     return (
         <>
             <FooterTop style={{ overflowX: "hidden" }}>
@@ -205,7 +172,7 @@ const FooterV2: React.FC = () => {
                                     {details2 ? (
                                         <div
                                             className="footer-category-info"
-                                            dangerouslySetInnerHTML={{ __html: cleanHtml(details2) }}
+                                            dangerouslySetInnerHTML={{ __html: details2Html }}
                                         ></div>
                                     ) : (
                                         <p>No details available</p>

@@ -2,7 +2,8 @@ import Head from "next/head";
 import Script from 'next/script';
 import Router from "next/router";
 import NProgress from "nprogress";
-import React, { Fragment, FC, useEffect, useState } from "react";
+import React, { Fragment, FC, useEffect, useMemo, useState } from "react";
+import { FooterSeoContext, getFooterSeo } from "@context/FooterSeoContext";
 import { ThemeProvider } from "styled-components";
 import { Provider } from "react-redux";
 import { GlobalStyles } from "../utils/globalStyles";
@@ -29,6 +30,7 @@ NProgress.configure({ showSpinner: false });
 
 const App: FC<AppProps> = ({ Component, pageProps }: any) => {
   let Layout = Component.layout || Fragment;
+  const footerSeo = useMemo(() => getFooterSeo(pageProps), [pageProps]);
 
   const [canonicalUrl, setCanonicalUrl] = useState("");
 
@@ -87,9 +89,11 @@ const App: FC<AppProps> = ({ Component, pageProps }: any) => {
             {bootstrapped || Component.skipPersistGate ? (
               <>
                 <ToastProvider />
-                <Layout>
-                  <Component {...pageProps} />
-                </Layout>
+                <FooterSeoContext.Provider value={footerSeo}>
+                  <Layout>
+                    <Component {...pageProps} />
+                  </Layout>
+                </FooterSeoContext.Provider>
               </>
             ) : (
               <Spinner
