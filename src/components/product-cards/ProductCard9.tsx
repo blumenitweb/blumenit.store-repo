@@ -3,6 +3,7 @@ import { Chip } from "@component/Chip";
 // import Divider from "@component/Divider";
 // import Image from "@component/Image";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import React, { useCallback, useState } from "react";
 import Box from "../Box";
 import Card from "../Card";
@@ -23,6 +24,19 @@ import { useDispatch } from "react-redux";
 import { toast } from "react-toastify";
 // import { SingleProductProps } from "@redux/types/apiProps";
 import { addToCompare, addToWishlist } from "@redux/reducers/productReducer";
+import { pushToDataLayer,generateEventId } from "lib/gtm";
+
+// Enquiry form: only downloaded when the user hovers/clicks the enquiry button.
+const loadEnquiryDialog = () => import("@component/products/EnquiryDialog");
+const EnquiryDialog = dynamic(loadEnquiryDialog, { ssr: false });
+
+interface Product {
+  id: string;
+  name: string;
+  price: number;
+  category?: string;
+  brand?: string;
+}
 
 const ProductCard9: React.FC<any> = ({
   title,
@@ -43,6 +57,38 @@ const ProductCard9: React.FC<any> = ({
   }, []);
 
   const dispatch = useDispatch();
+
+  // Enquiry products show the enquiry button instead of price + cart.
+  const hidePrice = !!props?.enquiry;
+  const [enquiryOpen, setEnquiryOpen] = useState(false);
+  const closeEnquiry = useCallback(() => setEnquiryOpen(false), []);
+  const handleEnquiryClick = () => {
+    setEnquiryOpen(true);
+  };
+  const enquiryButton = (
+    <button
+      type="button"
+      onClick={handleEnquiryClick}
+      onMouseEnter={loadEnquiryDialog}
+      onFocus={loadEnquiryDialog}
+      aria-label={`Enquire about ${title}`}
+      style={{
+        width: "180px",
+        backgroundColor: "#0f3460",
+        color: "#FFFFFF",
+        border: "none",
+        borderRadius: "5px",
+        padding: "10px 12px",
+        fontSize: "15px",
+        fontWeight: 700,
+        cursor: "pointer",
+        whiteSpace: "nowrap",
+      }}
+    >
+      Enquire Now
+    </button>
+  );
+
   const real_price =
     props?.offer_discount_price && props?.offer_discount_price_type === "percentage" || props?.offer_discount_price && props?.offer_discount_price_type === "%"
       ? (price - (price * props.offer_discount_price) / 100).toFixed(2)
@@ -321,6 +367,9 @@ const ProductCard9: React.FC<any> = ({
                 </Grid>
 
 
+                {hidePrice ? (
+                  <FlexBox py="10px" mb="1.5rem">{enquiryButton}</FlexBox>
+                ) : (<>
                 <div
                   style={{
                     paddingTop: "10px",
@@ -369,6 +418,8 @@ const ProductCard9: React.FC<any> = ({
 
                
                </AddButton>
+                </FlexBox>
+                </>)}
 
                   {/* <AddButton
                     style={{ width: "180px" }}
@@ -385,7 +436,6 @@ const ProductCard9: React.FC<any> = ({
                       Add To Cart
                     </Paragraph>
                   </AddButton> */}
-                </FlexBox>
               </FlexBox>
             </Hidden>
           </FlexBox>
@@ -437,6 +487,9 @@ const ProductCard9: React.FC<any> = ({
             </Grid>
 
 
+            {hidePrice ? (
+              <FlexBox pt="40px" pb="10px">{enquiryButton}</FlexBox>
+            ) : (<>
             <div
               style={{
                 paddingTop: "40px",
@@ -487,6 +540,7 @@ const ProductCard9: React.FC<any> = ({
                 </Paragraph>
               </AddButton>
             </FlexBox>
+            </>)}
           </FlexBox>
         </Hidden>
       </Grid>
@@ -511,6 +565,10 @@ const ProductCard9: React.FC<any> = ({
           </Box>
         </Card>
       </Modal>
+
+      {enquiryOpen && (
+        <EnquiryDialog productId={id} productTitle={title} onClose={closeEnquiry} />
+      )}
     </StyledProductCard9>
   );
 };

@@ -29,6 +29,9 @@ const ModalCarousel = dynamic(
   () => import("@component/products/productModal/ModalCarousel"),
   { ssr: false }
 );
+// Enquiry form: only downloaded when the user hovers/clicks an enquiry button.
+const loadEnquiryDialog = () => import("@component/products/EnquiryDialog");
+const EnquiryDialog = dynamic(loadEnquiryDialog, { ssr: false });
 // import ProductVariantsFilter from "./ProductVariantsFilter";
 import Styled from "styled-components";
 // import { useAppSelector } from "@redux/hooks";
@@ -196,8 +199,11 @@ const ProductIntro: React.FC<SingleProductProps & {
     router.push("/cart");
   };
 
+  const [enquiryOpen, setEnquiryOpen] = useState(false);
+  const closeEnquiry = React.useCallback(() => setEnquiryOpen(false), []);
+  // Enquiry products open the enquiry form.
   const handleCallForEnquiry = () => {
-    window.location.href = "tel:+971559398974";
+    setEnquiryOpen(true);
   };
 
   const handleWishList = (amount: number) => {
@@ -287,7 +293,8 @@ const ProductIntro: React.FC<SingleProductProps & {
         product?.quantity === null ||
         product?.quantity === 0;
 
-  const isSpecialBrand = product?.brand?.id === 381;
+  // Enquiry products show no price/cart: only the enquiry button.
+  const hidePrice = !!product?.enquiry;
 
     useEffect(() => {
     setAmount(1);
@@ -446,7 +453,7 @@ const ProductIntro: React.FC<SingleProductProps & {
                 </FlexBox>
                 <MiniPurchaseCard>
                   <MiniProductName>{product.title}</MiniProductName>
-                  {!isSpecialBrand && (
+                  {!hidePrice && (
                     <>
                     <MiniPrice>AED {Number(warranty_real_price).toLocaleString("en-AE", { minimumFractionDigits: 2 })}</MiniPrice>
                   <MiniPurchaseActions>
@@ -468,7 +475,7 @@ const ProductIntro: React.FC<SingleProductProps & {
                     <MiniCartButton
                       type="button"
                       onClick={() => handleCartAmountChange(amount)}
-                      disabled={isSpecialBrand || isOutOfStock || amount > Number(product.quantity)}
+                      disabled={hidePrice || isOutOfStock || amount > Number(product.quantity)}
                       aria-label="Add to cart"
                     >
       <Icon variant="small" mr=".5rem">cartLogo</Icon>
@@ -476,7 +483,7 @@ const ProductIntro: React.FC<SingleProductProps & {
                     <MiniBuyButton
                       type="button"
                       onClick={handleBuyNow}
-                      disabled={isSpecialBrand || isOutOfStock || amount > Number(product.quantity)}
+                      disabled={hidePrice || isOutOfStock || amount > Number(product.quantity)}
                     >
                        Buy Now
                     </MiniBuyButton>
@@ -584,7 +591,7 @@ const ProductIntro: React.FC<SingleProductProps & {
 
               <Grid style={{ marginTop: "10px" }} container spacing={6}>
                 <Grid item md={12} xs={12} alignItems="center">
-                  {!isSpecialBrand && (
+                  {!hidePrice && (
                     <H2
                       fontSize="18px"
                       color="customColors.baseFont"
@@ -594,7 +601,7 @@ const ProductIntro: React.FC<SingleProductProps & {
                     </H2>
                   )}
 
-                  {!isSpecialBrand && <FlexBox
+                  {!hidePrice && <FlexBox
                     justifyContent="space-between"
                     alignItems="center"
                     mb={2}
@@ -617,15 +624,17 @@ const ProductIntro: React.FC<SingleProductProps & {
                   </FlexBox>}
 
                   <CommerceActionRow>
-                    {isSpecialBrand ? (
+                    {hidePrice ? (
                       <ActionButton
                         variant="contained"
                         size="small"
                         color="primary"
                         backgroundColor="#0f3460"
                         onClick={handleCallForEnquiry}
+                        onMouseEnter={loadEnquiryDialog}
+                        onFocus={loadEnquiryDialog}
                       >
-                        Call for Enquiry
+                        Enquire Now
                       </ActionButton>
                     ) : (
                     <PurchaseControls>
@@ -662,7 +671,7 @@ const ProductIntro: React.FC<SingleProductProps & {
       color="primary"
       backgroundColor="#1e99f8"
       onClick={() => handleCartAmountChange(amount)}
-      disabled={isSpecialBrand || isOutOfStock || amount < 1 || amount > Number(product.quantity)}
+      disabled={hidePrice || isOutOfStock || amount < 1 || amount > Number(product.quantity)}
     >
       <Icon variant="small" mr=".5rem">cartLogo</Icon>
       Add to Cart
@@ -674,7 +683,7 @@ const ProductIntro: React.FC<SingleProductProps & {
       color="primary"
       backgroundColor="#0f3460"
       onClick={handleBuyNow}
-      disabled={isSpecialBrand || isOutOfStock || amount < 1 || amount > Number(product.quantity)}
+      disabled={hidePrice || isOutOfStock || amount < 1 || amount > Number(product.quantity)}
     >
       {/* <Icon variant="small" mr=".5rem">cartLogo</Icon> */}
       Buy Now
@@ -682,7 +691,15 @@ const ProductIntro: React.FC<SingleProductProps & {
   </PurchaseControls>
                     )}
 
-  {!isSpecialBrand && <IconActionButton
+  {enquiryOpen && (
+    <EnquiryDialog
+      productId={product.id}
+      productTitle={product.title}
+      onClose={closeEnquiry}
+    />
+  )}
+
+  {!hidePrice && <IconActionButton
     variant="contained"
     size="small"
     backgroundColor="#e3e9ef"
@@ -693,7 +710,7 @@ const ProductIntro: React.FC<SingleProductProps & {
     <Icon size="22px" color="primary">wish</Icon>
   </IconActionButton>}
 
-  {!isSpecialBrand && <IconActionButton
+  {!hidePrice && <IconActionButton
     variant="contained"
     size="small"
     backgroundColor="#e3e9ef"
