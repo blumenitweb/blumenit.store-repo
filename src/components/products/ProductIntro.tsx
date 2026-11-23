@@ -634,7 +634,7 @@ const ProductIntro: React.FC<SingleProductProps & {
                         onMouseEnter={loadEnquiryDialog}
                         onFocus={loadEnquiryDialog}
                       >
-                        Enquire Now
+                        Enquiry Now
                       </ActionButton>
                     ) : (
                     <PurchaseControls>

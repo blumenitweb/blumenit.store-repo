@@ -429,7 +429,7 @@ const ProductCard19: FC<ProductCard19Props> = (props) => {
                             whiteSpace: "nowrap",
                           }}
                         >
-                          Enquire Now
+                          Enquiry Now
                         </button>
                       ) : (
                         <>

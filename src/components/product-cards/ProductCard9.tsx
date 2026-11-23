@@ -85,7 +85,7 @@ const ProductCard9: React.FC<any> = ({
         whiteSpace: "nowrap",
       }}
     >
-      Enquire Now
+      Enquiry Now
     </button>
   );
 
