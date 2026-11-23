@@ -1,4 +1,5 @@
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import VariantImage from "@component/VariantImage";
 import styled from "styled-components";
 import Box from "@component/Box";
@@ -6,7 +7,7 @@ import Box from "@component/Box";
 import Icon from "@component/icon/Icon";
 import FlexBox from "@component/FlexBox";
 
-import { FC, useState, Fragment } from "react";
+import React, { FC, useState, useCallback, Fragment } from "react";
 import { IconButton } from "@component/new-home-page/buttons";
 import { H3, H4, Paragraph } from "@component/Typography";
 
@@ -19,6 +20,10 @@ import { addToCompare, addToWishlist } from "@redux/reducers/productReducer";
 
 import { IoIosHeartEmpty, IoMdHeart, IoIosGitCompare  } from "react-icons/io";
 import { pushToDataLayer,generateEventId } from "lib/gtm";
+
+// Enquiry form: only downloaded when the user hovers/clicks the enquiry button.
+const loadEnquiryDialog = () => import("@component/products/EnquiryDialog");
+const EnquiryDialog = dynamic(loadEnquiryDialog, { ssr: false });
 
 interface Product {
   id: string;
@@ -114,7 +119,8 @@ const ProductCard19: FC<ProductCard19Props> = (props) => {
 
   const item = props;
   const [isFavorite, setIsFavorite] = useState(false);
-  const isSpecialBrand = item?.brand?.id === 381;
+  // Enquiry products show the enquiry button instead of a price.
+  const hidePrice = !!item?.enquiry;
   // const [open, setOpen] = useState(false);
   // const toggleDialog = useCallback(() => {
   //   setOpen((open) => !open);
@@ -225,9 +231,19 @@ const ProductCard19: FC<ProductCard19Props> = (props) => {
 
   const [isCompared, setIsCompared] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  const [enquiryOpen, setEnquiryOpen] = useState(false);
+  const closeEnquiry = useCallback(() => setEnquiryOpen(false), []);
+
+  // The card is a link: keep the click from navigating.
+  const handleEnquiryClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setEnquiryOpen(true);
+  };
 
   // const router = useRouter();
   return (
+    <>
       <Link href={`/${slug}`}
 
 >
@@ -389,12 +405,32 @@ const ProductCard19: FC<ProductCard19Props> = (props) => {
                       mb="1rem"
                       mt="15px"
                   >
-<div style={{whiteSpace: item.is_new ? "normal" : "nowrap",
- }}>
-                      {isSpecialBrand ? (
-                        <H4 fontWeight={500}>
-                          Call for Enquiry
-                        </H4>
+<div style={hidePrice ? { width: "100%" } : { whiteSpace: item.is_new ? "normal" : "nowrap" }}>
+                      {hidePrice ? (
+                        <button
+                          type="button"
+                          className="enquiry-btn"
+                          onClick={handleEnquiryClick}
+                          onMouseEnter={loadEnquiryDialog}
+                          onFocus={loadEnquiryDialog}
+                          aria-label={`Enquire about ${title}`}
+                          style={{
+                            display: "block",
+                            width: "100%",
+                            backgroundColor: "#0f3460",
+                            color: "#FFFFFF",
+                            border: "none",
+                            borderRadius: "5px",
+                            padding: "10px 12px",
+                            fontSize: "15px",
+                            fontWeight: 700,
+                            lineHeight: 1.2,
+                            cursor: "pointer",
+                            whiteSpace: "nowrap",
+                          }}
+                        >
+                          Enquire Now
+                        </button>
                       ) : (
                         <>
                           <H4 fontWeight={500}>
@@ -417,7 +453,7 @@ const ProductCard19: FC<ProductCard19Props> = (props) => {
                         </>
                       )}
                     </div>
-                    {item.is_new ? (
+                    {item.is_new && !hidePrice ? (
                         <button
                             style={{
                               backgroundColor: "#1E99F8",
@@ -440,6 +476,12 @@ const ProductCard19: FC<ProductCard19Props> = (props) => {
           </Fragment>
         </a>
       </Link>
+      {/* Outside the <Link>: portal events still bubble through the React
+          tree and would otherwise trigger the card's navigation. */}
+      {enquiryOpen && (
+        <EnquiryDialog productId={id} productTitle={title} onClose={closeEnquiry} />
+      )}
+    </>
   );
 };
 

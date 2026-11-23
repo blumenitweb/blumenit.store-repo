@@ -3,6 +3,8 @@ export interface SingleProductProps {
   title?: string;
   slug?: string;
   is_new?: boolean;
+  // Product enquiry form enabled (admin/vendor toggle).
+  enquiry?: boolean;
   sku?: string;
   warranty?: string;
   avg_rating?: number;
