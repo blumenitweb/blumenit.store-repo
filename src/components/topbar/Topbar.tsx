@@ -45,7 +45,7 @@ const Topbar: FC = () => {
 
           <FlexBox alignItems="center" ml="20px">
             <Icon size="14px">mail</Icon>
-            <span>info@blumenit.com</span>
+            <span>connect@blumenit.com</span>
           </FlexBox>
         </FlexBox>
 

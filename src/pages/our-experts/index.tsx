@@ -24,8 +24,8 @@ const expertImages = {
     arman: "/assets/images/experts/arman_gaming_pc_expert_uae.jpg",
     mahtab: "/assets/images/experts/mahtab_motherboard_expert_uae.jpg",
     tariq: "/assets/images/experts/tariq_networking_specialist_dubai.jpg",
-    osman: "/assets/images/experts/osman_server_specialist_dubai.jpg",
-    tamarah: "/assets/images/experts/tamarah_logistic_expert.jpg",
+    osman: "/assets/images/experts/1.jpg",
+    tamarah: "/assets/images/experts/1.jpg",
     ahmed: "/assets/images/experts/ahmed_laptop_specialist_dubai.jpg",
     aqib: "/assets/images/experts/aqib_gaming_cooling_expert.jpg",
 };
@@ -64,7 +64,7 @@ const experts = [
         name: "Mr. Osman",
         title: "Server, Storage & Cooling Expert",
         desc: "Dell PowerEdge, ASUS servers, data storage solutions, cooling systems, and also supports networking and export logistics.",
-        whatsapp: "+971 50 846 3523",
+        whatsapp: "",
         href: "/our-experts/osman-server-cooling-networking-specialist",
         alt: "Mr. Osman server specialist dubai",
     },
@@ -73,7 +73,7 @@ const experts = [
         name: "Ms. Tamarah",
         title: "Customer Service & Export Support",
         desc: "Your go-to for sales, export logistics, client support, plus expert advice on CPUs, motherboards, and gaming monitors.",
-        whatsapp: "+880 1722-053170",
+        whatsapp: "",
         href: "/our-experts/tamarah-customer-service-export-support",
         alt: "Ms. Tamarah logistic expert",
     },
@@ -187,18 +187,19 @@ const About = () => {
                                 <Typography variant="body2" color="text.secondary" paragraph>
                                     {expert.desc}
                                 </Typography>
-                                <Typography variant="body2" sx={{ mt: 1 }}>
-
-                                    <Link
-                                        href={`https://wa.me/${expert.whatsapp.replace(/\D/g, "")}`}
-                                        target="_blank"
-                                        rel="noopener"
-                                        color="inherit"
-                                        underline="hover"
-                                    >
-                                        Call / WhatsApp: {expert.whatsapp}
-                                    </Link>
-                                </Typography>
+                                {expert.whatsapp && (
+                                    <Typography variant="body2" sx={{ mt: 1 }}>
+                                        <Link
+                                            href={`https://wa.me/${expert.whatsapp.replace(/\D/g, "")}`}
+                                            target="_blank"
+                                            rel="noopener"
+                                            color="inherit"
+                                            underline="hover"
+                                        >
+                                            Call / WhatsApp: {expert.whatsapp}
+                                        </Link>
+                                    </Typography>
+                                )}
                             </CardContent>
                             {/* Optional: Add social icons */}
                             <Box sx={{ px: 2, pb: 2 }}>

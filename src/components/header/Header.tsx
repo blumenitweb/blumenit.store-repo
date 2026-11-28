@@ -57,7 +57,7 @@ const Header: React.FC<HeaderProps> = ({ isFixed, className }) => {
 
   const link = `https://api.whatsapp.com/send?phone=$+971559398974`;
 
-  const emaiLlink = `https://mail.google.com/mail/?view=cm&fs=1&to=info@blumenit.com&su=SUBJECT&body=BODY`;
+  const emaiLlink = `https://mail.google.com/mail/?view=cm&fs=1&to=connect@blumenit.com&su=SUBJECT&body=BODY`;
 
   const cartHandle = (
     <FlexBox mx={2} alignItems="flex-start">

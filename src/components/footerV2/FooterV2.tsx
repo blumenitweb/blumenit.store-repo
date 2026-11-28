@@ -135,7 +135,7 @@ const FooterV2: React.FC = () => {
     }, []);
 
     const homeInfo = useAppSelector((state) => state.homeData.homeInfo);
-    const emailLink = `https://mail.google.com/mail/?view=cm&fs=1&to=info@blumenit.com&su=SUBJECT&body=BODY`;
+    const emailLink = `https://mail.google.com/mail/?view=cm&fs=1&to=connect@blumenit.com&su=SUBJECT&body=BODY`;
 
     let date = new Date();
 
@@ -285,7 +285,7 @@ COMPUTER STREET. Bur Dubai. UAE                                                 
                                             <Grid item lg={10} md={10} sm={10} xs={10}>
                                                 <a href={emailLink} target="_blank" rel="noopener noreferrer">
                                                     <div style={{ color: "#FF5300"}}>
-                                                        info@blumenit.com
+                                                        connect@blumenit.com
                                                     </div>
                                                 </a>
                                                 Morning: 10AM–2PM, <br />

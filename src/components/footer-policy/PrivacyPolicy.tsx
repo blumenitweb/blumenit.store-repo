@@ -484,7 +484,7 @@ The security of Your Personal Data is important to Us, but remember that no meth
         </Typography>
  
         <Typography fontSize={16} fontWeight="regular" pt={3} >
-        If you have any questions about this Privacy Policy, You can contact us: By Email: info@blumenit.com & phone number: +971 56 664 4965
+        If you have any questions about this Privacy Policy, You can contact us: By Email: connect@blumenit.com & phone number: +971 56 664 4965
         </Typography>
         
  

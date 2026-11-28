@@ -78,8 +78,8 @@ export const experts: Expert[] = [
         title: "Customer Service & Export Support Specialist | BlumenIT Dubai UAE",
         metaDescription:
             "Meet Ms. Tamarah from BlumenIT, your trusted Customer Service & Export Support Specialist in Dubai, UAE. Expert in sales, export logistics, gaming PCs, monitors, CPUs, and motherboards.",
-        whatsapp: "+880 1722-053170",
-        whatsappLink: "https://wa.me/8801722053170",
+        whatsapp: "",
+        whatsappLink: "",
         meetText: "Customer Service & Export Support Specialist in Dubai, Sharjah, Abu Dhabi UAE",
         titleSecond: "Gaming PCs, Custom Builds, and Expert Advice - Dubai UAE",
         alt: "Ms. Tamarah logistic expert",
@@ -155,8 +155,8 @@ export const experts: Expert[] = [
         title: "Server, Cooling & Networking Expert | BlumenIT Dubai UAE",
         metaDescription:
             "Mr. Osman designs enterprise server rooms, cooling solutions, and office networks in Dubai UAE. Dell/ASUS server expert with export logistics support to Qatar/Turkey/Sudan.",
-        whatsapp: "+971 50 846 3523",
-        whatsappLink: "https://wa.me/971508463523",
+        whatsapp: "",
+        whatsappLink: "",
         meetText: "Your Server & Data Storage, Cooling & Networking Expert in Dubai UAE",
         titleSecond: "Enterprise Solutions for UAE's Harsh Climate",
         alt: "Mr. Osman server specialist dubai",
