@@ -59,7 +59,7 @@ const Footer: React.FC = () => {
 
   const homeInfo = useAppSelector((state) => state.homeData.homeInfo);
 
-  const emaiLlink = `https://mail.google.com/mail/?view=cm&fs=1&to=info@blumenit.com&su=SUBJECT&body=BODY`;
+  const emaiLlink = `https://mail.google.com/mail/?view=cm&fs=1&to=connect@blumenit.com&su=SUBJECT&body=BODY`;
 
   let date = new Date();
   const subscribeHandler = async (e) => {
@@ -278,7 +278,7 @@ COMPUTER STREET. Bur Dubai. UAE                        </div>
                                 fontSize: "14px",
                               }}
                           >
-                            info@blumenit.com
+                            connect@blumenit.com
                           </div>
                         </a>
                         Morning: 10AM–2PM, <br />

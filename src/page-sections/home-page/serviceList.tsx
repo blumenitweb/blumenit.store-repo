@@ -59,13 +59,13 @@ const serviceList = [
     image: "/assets/images/icon2.png",
     title: "QUOTE FOR CORPORATE",
     // description: `${homeInfo[0]?.email}`,
-    description: "info@blumenit.com",
+    description: "connect@blumenit.com",
     link: "/corporate",
   },
   {
     image: "/assets/images/icon3.png",
     title: "B2B",
-    description: "blumencomputer@gmail.com",
+    description: "connect@blumenit.com",
     link: "/request-quote",
   },
   {

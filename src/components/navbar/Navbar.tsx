@@ -803,10 +803,40 @@ useEffect(() => {
           alignItems="center"
           justifyContent="space-between"
         >
+          {/* Fixed-width slot (keeps the menu aligned as in the committed layout); Gaming sits at its right edge, next to the first menu item */}
           <Box
-            aria-hidden="true"
-            style={{ width: "278px", flex: "0 0 278px" }}
-          />
+            style={{
+              width: "278px",
+              flex: "0 0 278px",
+              height: "100%",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "flex-end",
+            }}
+          >
+            <Link href="/gaming">
+              <a
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  padding: "0 12px",
+                  height: "100%",
+                  fontSize: "16px",
+                  fontWeight: "600",
+                  color: router.pathname === "/gaming" ? "#F73F00" : "#fff",
+                  textDecoration: "none",
+                  whiteSpace: "nowrap",
+                  borderBottom:
+                    router.pathname === "/gaming"
+                      ? "2px solid #F73F00"
+                      : "2px solid transparent",
+                  transition: "color 0.15s ease",
+                }}
+              >
+                Gaming
+              </a>
+            </Link>
+          </Box>
 
           {/* Nav Items */}
           <FlexBox style={{ gap: 4 }} alignItems="center">

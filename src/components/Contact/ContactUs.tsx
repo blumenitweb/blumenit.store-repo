@@ -79,7 +79,7 @@ const ContactUs: React.FC = () => {
     });
 
 
-    const emaiLlink = `https://mail.google.com/mail/?view=cm&fs=1&to=info@blumenit.com&su=SUBJECT&body=BODY`
+    const emaiLlink = `https://mail.google.com/mail/?view=cm&fs=1&to=connect@blumenit.com&su=SUBJECT&body=BODY`
 
 
     
@@ -149,7 +149,7 @@ const ContactUs: React.FC = () => {
                                             Our mail address
                                         </Paragraph>
                                         <Paragraph mt={2} fontSize={12}>
-                                            info@blumenit.com</Paragraph>
+                                            connect@blumenit.com</Paragraph>
                                     </Typography>
 
                                 </FlexBox>

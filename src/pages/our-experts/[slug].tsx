@@ -212,8 +212,8 @@ const ExpertDetailPage = ({ expert }: { expert: Expert }) => {
         arman: "/assets/images/experts/arman_gaming_pc_expert_uae.jpg",
         mahtab: "/assets/images/experts/mahtab_motherboard_expert_uae.jpg",
         tariq: "/assets/images/experts/tariq_networking_specialist_dubai.jpg",
-        osman: "/assets/images/experts/osman_server_specialist_dubai.jpg",
-        tamarah: "/assets/images/experts/tamarah_logistic_expert.jpg",
+        osman: "/assets/images/experts/1.jpg",
+        tamarah: "/assets/images/experts/1.jpg",
         ahmed: "/assets/images/experts/ahmed_laptop_specialist_dubai.jpg",
         aqib: "/assets/images/experts/aqib_gaming_cooling_expert.jpg",
     };
@@ -300,6 +300,7 @@ const ExpertDetailPage = ({ expert }: { expert: Expert }) => {
                                 className="common-para expert-details"
                                 dangerouslySetInnerHTML={{ __html: expert.content.intro }}
                             ></p>
+                            {expert.whatsapp && (
                             <Stack direction="row" spacing={2} sx={{ mt: 2 }}>
                                 <MuiLink
                                     href={expert.whatsappLink}
@@ -347,6 +348,7 @@ const ExpertDetailPage = ({ expert }: { expert: Expert }) => {
                                     Call: {expert.whatsapp}
                                 </MuiLink>
                             </Stack>
+                            )}
 
                         </Grid>
                         <Grid item xs={12} md={6}>
@@ -755,6 +757,7 @@ const ExpertDetailPage = ({ expert }: { expert: Expert }) => {
                 <Grid container spacing={3} sx={{ mt: 1, justifyContent: "center" }}>
                     <Grid item xs={12} sm={6} md={4}>
                         <ContactInfoBox>
+                            {expert.whatsapp && (
                             <Box className="info-item">
                                 <PhoneIcon size={20} />
                                 <Box>
@@ -764,6 +767,7 @@ const ExpertDetailPage = ({ expert }: { expert: Expert }) => {
                                     </MuiLink>
                                 </Box>
                             </Box>
+                            )}
                             <Box className="info-item">
                                 <LocationOnIcon size={20} />
                                 <Box>

@@ -899,9 +899,9 @@ const ProductIntro: React.FC<SingleProductProps & {
                   <span className="contact-icon"><FaWhatsapp /></span>
                   <span>+971 559 398 974</span>
                 </a>
-                <a className="contact-row email" href="mailto:info@blumenit.com">
+                <a className="contact-row email" href="mailto:connect@blumenit.com">
                   <span className="contact-icon"><FiMail /></span>
-                  <span>info@blumenit.com</span>
+                  <span>connect@blumenit.com</span>
                 </a>
                 <a className="contact-row phone" href="tel:+971559398974">
                   

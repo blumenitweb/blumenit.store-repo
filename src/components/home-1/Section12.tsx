@@ -22,13 +22,13 @@ const Section12: React.FC = () => {
     {
       image: "/assets/images/icon2.png",
       title: "QUOTE FOR CORPORATE",
-      description: `info@blumenit.com`,
+      description: `connect@blumenit.com`,
       link:"/corporate"
     },
     {
       image: "/assets/images/icon3.png",
       title: "B2B",
-      description: "info@blumenit.com",
+      description: "connect@blumenit.com",
       link:"/request-quote"
 
     },
